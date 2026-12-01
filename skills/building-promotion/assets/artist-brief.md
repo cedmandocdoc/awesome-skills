@@ -138,7 +138,7 @@ Give every key moment a row. **Whose call** is one of:
 Reply in ≤ 10 lines: the render, its history entry id, the sheets folder, the pre-flight in one line, two lines on what you made, and what you're unsure of.
 {{FILM ONLY: "## 8. The full film
 
-- **Plan first.** Before building, reply with the film's parts in order, each with its length and what it does, where its peaks land, and where each fact of part 1 lands. A voiced film's plan also carries its lines. The director cuts the track to your plan and sends the cut, its grid and its music moments (each section change, and what your picture should do on it), and the placed takes for a voiced film.
+- **Plan first.** Before building, reply with the film's parts in order, each with its length and what it does, where its peaks land, and where each fact of part 1 lands. A voiced film's plan also carries its lines, word for word, each with its intended read: the mood in 2–3 words, the one stressed word, and any pause inside it. The director cuts the track to your plan and sends the cut, its grid and its music moments (each section change, and what your picture should do on it), and the placed takes for a voiced film.
 - **Keep what the client liked,** in their words: <the user's words about the pitch>.
 - **Length:** <the Brief's length range>; take the time the reads need.
 - After each re-time, check again what lands on each music moment.

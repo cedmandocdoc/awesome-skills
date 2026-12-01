@@ -37,7 +37,7 @@ Fill each field from the request's framing ("promote that we can build an app li
 | Placement | Where it plays, only as the user or a wrapper steers it; the skill never picks a platform. For a video: the master and where it's watched (empty → a 16:9 master watched on a phone), sound-on or muted-first, organic or paid. For a still: its ratios, the master first ([promotion-contract.md](./promotion-contract.md) → **Frame sizes and safe zones**) |
 | Length | A video's: hard (a guard the runtime meets) or suggested, in seconds; empty → 45–60 s |
 | Breadth | A video's other modules: up to 3 screens of the source, as material the artist may show, and the fact they land ("it runs the whole clinic"); empty → none |
-| Voice | A video's default voice: none, key lines or narrated ([directing-voice.md](./directing-voice.md) → **Coverage**); the user is asked for each film at the track gate; empty → none, with every word on screen |
+| Voice | A video's default voice: none, key lines or narrated ([directing-voice.md](./directing-voice.md) → **Coverage**); the user is asked for each film at the track gate; empty → none, with every word on screen. Also the seller voice's character, when the seller names one ("premium, engaging English"), which every casting line follows |
 | Who it's for | The cue that selects the right viewer ("for the owner of a …"), needed when the trade's own customers might read the film as being for them |
 | Markets | Where it runs |
 | Language and address | The language of the words on screen and any voice, the UI language, the form of address, who checks the words natively |
