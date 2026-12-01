@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  building-promotion pitch board. The director copies this to <promotions-root>/pitches/board.html and refreshes it after every change.
+  One <article class="pitch"> per active pitch, in the Active section; set-aside pitches go in the Set aside section (same block);
+  each film's renders go in the Films section. Video paths are relative to pitches/.
+  Each pitch's tabs list its versions, newest first selected: <button data-src="p<NN>-slug/renders/v<N>.mp4">v<N></button>.
+  Card rows come from the pitch's making-of.md; the stranger line from its stranger.md; the plan from its making-of.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PRODUCT}} — pitch board</title>
+<style>
+  :root { --ground: #101114; --panel: #191b20; --line: #2a2d35; --text: #eceef2; --muted: #9aa0ab; --accent: #8fa3ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 28px 32px 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; font-weight: 650; }
+  header p { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
+  h2.section { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 8px 32px 0; font-weight: 600; }
+  .controls button, .tabs button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .controls button:hover, .tabs button:hover { border-color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; padding: 16px 32px 32px; }
+  .pitch { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .aside .pitch { opacity: .75; }
+  .pitch video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+  .body { padding: 16px 18px 20px; display: grid; gap: 10px; }
+  .letter { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h3 { margin: 0; font-size: 19px; }
+  .idea, .lane { margin: 0; }
+  .lane { color: var(--muted); }
+  .stranger { font-size: 14px; }
+  details summary { cursor: pointer; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 6px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>{{PRODUCT}}: pitch board</h1>
+    <p>Each pitch is the opening of a different film, in its own lane. Give notes on any pitch, with a time when you can; combine, drop or ask for more; or name the pitches to grow into films. Nothing is deleted: dropped pitches wait under Set aside, and every version stays playable.</p>
+  </div>
+  <div class="controls"><button id="all">Play the active pitches, muted</button></div>
+</header>
+
+<h2 class="section">Active</h2>
+<main class="grid active">
+  <!-- one block per active pitch -->
+  <article class="pitch">
+    <video src="{{p<NN>-slug}}/renders/{{v<N>}}.mp4" controls preload="metadata"></video>
+    <div class="body">
+      <div class="letter">Pitch {{NN}}</div>
+      <h3>{{PITCH NAME}}</h3>
+      <div class="tabs">
+        <button data-src="{{p<NN>-slug}}/renders/{{v<N>}}.mp4" aria-pressed="true">{{v<N>}}: {{THE NOTE IT ANSWERED}}</button>
+        <button data-src="{{p<NN>-slug}}/renders/v1.mp4" aria-pressed="false">v1</button>
+      </div>
+      <p class="lane">Lane: {{MEDIUM}} · {{ENERGY}} · {{STORY SHAPE}} · {{TONE}}</p>
+      <p class="idea">{{THE ARTIST'S IDEA IN ONE LINE}}</p>
+      <div class="stranger">A stranger took away: {{WHAT IT IS, WHO IT'S FOR, WHAT IT DOES, IN ONE LINE}}{{; fixed: …}}</div>
+      <details>
+        <summary>The rest of the film: the artist's plan</summary>
+        <p class="note">{{ONE LINE PER PART AFTER THE PITCH}}</p>
+      </details>
+      <details>
+        <summary>Making-of: who decided each moment</summary>
+        <table>
+          <tr><th>Time</th><th>What happens</th><th>Whose call</th></tr>
+          <tr><td>{{0.0–2.5}}</td><td>{{WHAT HAPPENS}}</td><td>{{ARTIST / LANE / TEST / BRAND / CLIENT}}</td></tr>
+        </table>
+      </details>
+    </div>
+  </article>
+</main>
+
+<h2 class="section">Set aside</h2>
+<section class="grid aside">
+  <!-- set-aside pitches: the same block as above -->
+</section>
+
+<h2 class="section">Films</h2>
+<section class="grid films">
+  <!-- one block per film -->
+  <article class="pitch">
+    <video src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" controls preload="metadata"></video>
+    <div class="body">
+      <div class="letter">Film {{NN}} · from {{p<NN> v<N>}} · {{IN PROGRESS / APPROVED}}</div>
+      <div class="tabs">
+        <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" aria-pressed="true">latest</button>
+        <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}-v1.mp4" aria-pressed="false">v1</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  document.querySelectorAll(".pitch").forEach((card) => {
+    const video = card.querySelector("video");
+    card.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+      card.querySelectorAll(".tabs button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      video.src = b.dataset.src; video.play();
+    }));
+  });
+  const videos = [...document.querySelectorAll("video")];
+  videos.forEach((v) => v.addEventListener("play", () => {
+    if (!v.muted) videos.forEach((o) => { if (o !== v) o.pause(); });
+  }));
+  document.getElementById("all").addEventListener("click", () => {
+    document.querySelectorAll(".active video").forEach((v) => { v.muted = true; v.currentTime = 0; v.play(); });
+  });
+</script>
+</body>
+</html>

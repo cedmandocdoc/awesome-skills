@@ -2,7 +2,7 @@
 
 ## Overview
 
-How a still looks and is built: the presets, what a still keeps from a video's picture rules, type and contrast at still sizes, the brand on a still, template tells, and the frame pages and their render. The structure is in [choosing-layout.md](./choosing-layout.md); the words in [writing-copy.md](./writing-copy.md).
+How a still looks and is built: the presets, what a still keeps from a video's rules, the disclosure on a still, type and contrast at still sizes, the brand on a still, template tells, and the frame pages and their render. The structure is in [choosing-layout.md](./choosing-layout.md); the words in [writing-copy.md](./writing-copy.md).
 
 ## Guidelines
 
@@ -22,12 +22,40 @@ Each preset is one look around one focal device; every other choice stays plain.
 | 8 | **Notes-app Lo-fi** | A phone-native note or list | Listicle, Pain call-out | A native UI look with no device frame, in licensed font files · the app's proof in the last frame or a corner | Ad-resistant viewers |
 | 9 | **Offer Block** | The offer, large, on the seller's colour | Offer card | Flat colour · heavy type · one app crop | Warm, retargeted only |
 
-### What a still keeps from a video
+### What a still keeps from a video's rules
 
-These sections of [directing-picture.md](./directing-picture.md) apply as written: **Looks and worlds** (≤ 2 worlds in a single, ≤ 3 in a carousel; the two-brands rule), **UI treatments** that hold still (phone, full-bleed UI, browser window + crops, laptop + phone, exploded, data-as-type, before / after split, card stack, macro close-up, tabletop stage), **Brand kit** and **Disclosure on screen**. Motion, camera, transitions and sound don't apply.
-
-- **The UI is the app's own.** Each screen comes from the source's HTML and sample data, per [promotion-contract.md](./promotion-contract.md) → **Honesty rules**. A crop shows a real part of a real screen.
+- **Worlds:** ≤ 2 in a single, ≤ 3 in a carousel (the old way → the product → the seller's), each entered through an object.
+- **Two brands.** The product world uses the product's design tokens exactly. The seller owns the headline type, the sold line, the disclosure line and the end card, in one type system across every world; the seller's colour marks only those. A word may take the product's status colour when it names the status ("missed" in the app's warning colour). When the product is the seller's own, both are one palette.
+- **The UI is the app's own.** Each screen comes from the source's HTML and sample data, per [promotion-contract.md](./promotion-contract.md) → **Honesty rules**. A crop shows a real part of a real screen. Frame it in the source's own device: a desktop web app in a neutral browser window, a phone app in a neutral phone, a website in a laptop with its phone view overlapping.
 - Carry one datum (a name, a number, an item) from the input to the result when a frame or a carousel shows both.
+- The brand: [promotion-contract.md](./promotion-contract.md) → **Brand kit**.
+
+UI treatments that hold still:
+
+| Treatment | Recipe | Fit; risk |
+| --- | --- | --- |
+| Browser window + crops | The desktop screen in a neutral browser window, or a crop of the region that acts | Web apps. Risk: a whole 1440-wide screen renders its text below the floor; the whole window is context, the crop is the read |
+| Phone | The phone filling the frame, or a 2–3× crop of the tap | Phone apps. Risk: a small phone on empty ground reads as a template |
+| Full-bleed UI | No device; the UI is the frame | Best legibility |
+| Laptop + phone | The site in a laptop, its phone view overlapping one corner | One website on both devices. Risk: two small screens with nothing readable |
+| Exploded UI | Components lifted out of the screen, large, over the dimmed phone | 3–4 features fast. Risk: the viewer loses where the pieces came from |
+| Data-as-type | The number is the hero at 60–90 % of the width; the screen appears as proof | Totals, counts |
+| Before / after split | Old-way chaos vs the app's order, with a sweeping edge | Problem and solution in one frame |
+| Card stack | Records cascade, shuffle or swipe | Orders arriving |
+| Macro close-up | 4–8× on one chip, the rest blurred | Punctuation between demos |
+| Tabletop stage | The device on a real counter, top-down, props around | A tactile small-business world |
+
+### Disclosure on a still
+
+What the disclosure says and where it goes: [promotion-contract.md](./promotion-contract.md) → **Disclosure**. How it looks on a still:
+
+| Element | Look |
+| --- | --- |
+| "Sample" chip | The app's own chip style in the app's header, beside the app's name, its text 28–32 px at the app's scale. Quiet: never a big dark pill or a badge outside the app |
+| Disclosure line | One line in the seller's type, weight 600, in open space near the top of the read area |
+| In a crop without the chip | The disclosure line, small, in a corner of the read area |
+| "Illustrative" | Muted text at the chip's size, beside an AI result |
+| End card | The disclosure line as one of the card's lines, at its secondary size |
 
 ### Type and contrast
 
@@ -46,7 +74,7 @@ These sections of [directing-picture.md](./directing-picture.md) apply as writte
 
 - The mark sits in the same corner of every frame, its symbol 48–72 px tall (a stacked lockup's name adds to that), inside the read area.
 - A single closes on a CTA strip along the bottom of the read area: the offer, the CTA's verb and channel, and the disclosure line, in the seller's type.
-- A carousel's last frame is the end card: the mark, the sold line or the seller's name, the offer, the CTA as a button, and the disclosure line, ≤ 20 words ([directing-picture.md](./directing-picture.md) → **End card**, Brand card layout).
+- A carousel's last frame is the end card: the mark, the sold line or the seller's name, the offer, the CTA as a button, and the disclosure line, ≤ 20 words. It holds the same words in the same order in every promotion; its look takes the still's world.
 
 ### Template tells
 

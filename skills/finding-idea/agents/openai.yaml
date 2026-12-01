@@ -1,4 +1,4 @@
 interface:
   display_name: "Finding Idea"
-  short_description: "Search an industry's real problems and propose ranked app ideas with core features and a hero flow"
-  default_prompt: "Use $finding-idea only when the user names this skill."
+  short_description: "Find the system a trade needs: its own words checked against saved pages, the market's size and money, ranked problems, and systems with their loop, modules, hand-offs, wedge, hero flow and angles"
+  default_prompt: "Use $finding-idea only when the user names this skill or references a file under a marked idea root (idea.md)."

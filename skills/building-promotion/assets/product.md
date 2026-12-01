@@ -15,15 +15,18 @@ studied: {{YYYY-MM-DD}}
 - Offer: "{{THE WORDS THE FILM SAYS}}"
 - CTA and destination: {{ACTION}} → {{DESTINATION}}
 - Objective: {{AWARENESS / CONSIDERATION / ACTION}}
-- Placement: {{SOUND-ON OR MUTED-FIRST; SKIP WINDOW; LENGTH NORM OR CAP}}
+- Placement: {{FROM THE STEER ONLY: MASTER RATIO AND WHERE IT'S WATCHED; SOUND-ON OR MUTED-FIRST; ORGANIC OR PAID}}, or empty
 - Length: {{S}} s, {{HARD / SUGGESTED}}, or empty
+- Breadth: {{UP TO 3 SOURCE SCREENS}}; the fact they land: {{FACT}}; or empty
+- Voice: {{NONE / KEY LINES / NARRATED}}, or empty
 - Who it's for: {{THE CUE THAT SELECTS THE RIGHT VIEWER}}
 - Markets: {{WHERE}}
-- Language and address: {{VOICE AND CAPTION LANGUAGE, CODE-SWITCH}}; UI {{UI LANGUAGE}}; address {{FORM}}; native check by {{WHO}}
+- Language and address: {{VOICE AND CAPTION LANGUAGE}}; UI {{UI LANGUAGE}}; address {{FORM}}; native check by {{WHO}}
 - Trust and proof: {{REAL PROOF}}; never claim {{WHAT}}
 - Never say: {{WORDS, OFFERS, TOPICS}}
 - Disclosure wording: "{{SAMPLE LINE}}"; end card "{{END-CARD LINE}}"
-- Brand kit: mark {{FILE}}; colours {{HEXES}}; type {{FONT, WEIGHT}}; end card {{LAYOUT}}; sonic cue {{FILE OR NONE}}
+- Brand kit: mark {{FILE}}; colours {{HEXES}}; type {{FONT, WEIGHT}}; end card {{LAYOUT}}; end composition {{FILE AND LENGTH, OR NONE}}; sonic cue {{FILE OR NONE}}
+- Preferred lines: sold "{{LINE}}"; who "{{LINE}}"; offer "{{LINE}}"; close "{{LINE}}"; the brand said {{HOW}}; or empty
 
 ## Study
 
@@ -35,16 +38,11 @@ studied: {{YYYY-MM-DD}}
 
 - Who exactly: {{ROLE, BUSINESS TYPE, SIZE, LOCATION}}; they call themselves "{{LABEL}}"
 - Pain in their own words:
-  - "{{QUOTE}}" — {{SOURCE URL}}
-- Context: {{VENDOR, ACADEMIC OR NEWS SOURCE}} — {{URL}}
-- Trigger: {{WHAT MAKES IT URGENT NOW}}
+  - "{{QUOTE}}" — {{SOURCE}}
 - Old way: {{WORKAROUND}}, on {{ARTIFACT}}
-- Awareness: {{UNAWARE / PROBLEM-AWARE / SOLUTION-AWARE}}
-- Digital literacy: {{LOW / MODERATE / FLUENT}}; age band: {{AGES}}; speaks / reads: {{LANGUAGES}}
-- Risk class: {{MONEY / HEALTH / LEGAL / RECORDS / NONE}}
+- Awareness: {{UNAWARE / PROBLEM-AWARE / SOLUTION-AWARE}}; literacy {{LOW / MODERATE / FLUENT}}; ages {{BAND}}; reads {{LANGUAGES}}; risk class {{MONEY / HEALTH / LEGAL / RECORDS / NONE}}
 - Objections: {{WHAT WOULD STOP THEM ACTING}}
 - Who sees vs who decides: {{VIEWER}} / {{BUYER}}
-- Disqualifiers: {{WHO LOOKS LIKE THEM BUT ISN'T}}
 
 ### Features to show
 
@@ -52,21 +50,29 @@ studied: {{YYYY-MM-DD}}
 | --- | --- | --- | --- | --- |
 | {{FEATURE}} | {{INPUT}} → {{RESULT}} | {{SCREEN FILES}} | {{DATUM}} | {{PAIN}} |
 
-### Alternatives
-
-| Alternative | Why they'd switch |
-| --- | --- |
-| {{TOOL, HABIT, OR DOING NOTHING}} | {{DIFFERENCE}} |
+Other modules, for the glimpses: {{GLIMPSE SCREENS, OR NONE}}
 
 ### Proof
 
-- {{REAL PROOF ONLY}}
+- {{REAL PROOF ONLY, OR "none of its own"}}
 
-### Structure inputs
+### Product look
 
-- Category: {{KNOWN BY A COMMON NAME / NOVEL}}
-- Steps to the first result: {{N}}
-- People who can speak on camera: {{A CONSENTING CUSTOMER / THE FOUNDER / A CREATOR / NONE}}
+| Trait | Value |
+| --- | --- |
+| Vibe | {{3 WORDS}} |
+| Persona | {{TRAITS FROM THE IDENTITY, OR "not set"}} |
+| Palette | {{GROUND, ACTION, ACCENTS}} |
+| Type | {{DISPLAY, BODY}} |
+| Density and pace | {{DENSE / AIRY · QUICK / CALM}} |
+| Shape and imagery | {{RADIUS, DEPTH; PHOTOS, DRAWINGS, NONE}} |
+| Signature element | {{THE ONE THING ONLY THIS PRODUCT HAS, OR "generic"}} |
+| Signature states and moment | {{EACH STATE BY SCREEN; THE ONE EXPRESSIVE CHANGE, OR "none"}} |
+| Material | {{SURFACE AND TEXTURE, OR "flat"}} |
+| Motion | {{STANDARD: DURATION, EASE · EXPRESSIVE: DURATION, OVERSHOOT, OR "not set"}} |
+| Sound | {{UI SOUNDS; MUSIC WORDS, OR "not set"}} |
+| Poster frame | {{SCREEN AND STATE, OR "not set"}} |
+| Never | {{FROM THE DESIGN DOC, OR "none"}} |
 
 ## Message
 
@@ -75,4 +81,4 @@ studied: {{YYYY-MM-DD}}
 - Core line: {{WHO GET OUTCOME WITH WHAT'S SOLD, IN THEIR WORDS}}
 - Anchor phrase: {{≤ 4 WORDS}}
 - Hooks:
-  - {{TYPE}}: "{{FIRST LINE}}"
+  - {{KIND}}: "{{FIRST LINE}}"
