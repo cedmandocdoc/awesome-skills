@@ -29,7 +29,7 @@ description: >-
   names this skill (`/building-promotion`, `$building-promotion`, or
   "building-promotion"), or references a file under a marked promotions root
   (`@promotions/product.md`).
-version: 8.1.0
+version: 8.2.0
 ---
 
 # Building Promotion

@@ -35,7 +35,7 @@ The voice mode is asked of the user for every film at the track gate ([creating-
 
 The agent picks the voice; there is no casting test unless the user asks for one. When the Brief's **Brand kit** names a seller voice, every promotion uses it.
 
-1. **Casting line,** in **Voice**: language and accent, register (a peer to the owner for pain and payoff lines, the seller's "we" for the sold line and close), age impression near the middle of the audience's band, and warmth ↔ authority. Its tone comes from the product's persona (`product.md` → **Product look**): a calm, precise product gets a warm, grounded, unhurried read; a loud one a brighter read.
+1. **Casting line,** in **Voice**: language and accent, register (a peer to the owner for pain and payoff lines, the seller's "we" for the sold line and close), age impression near the middle of the audience's band, and warmth ↔ authority. The Brief's **Voice** sets the seller voice's character when it names one ("premium, engaging English"); the rest of its tone comes from the product's persona (`product.md` → **Product look**): a calm, precise product gets a warm, grounded, unhurried read; a loud one a brighter read.
 2. **Shortlist (free):** `GET https://api.elevenlabs.io/v1/shared-voices?language=<code>`, filtered by `accent`, `gender`, `age`, `use_cases`, `category` and `min_notice_period_days=30` as the line needs. Keep voices whose `verified_languages` lists the target with the model you'll use; prefer `high_quality` and no credit multiplier; keep both genders.
 3. **Preview screen (free):** listen to each `preview_url` (transcribe and measure it); rule out flat, noisy or wrong-variety voices.
 4. **Pick one** against the casting line, and record its ID, model, settings and why in **Voice**.
@@ -52,6 +52,7 @@ The agent picks the voice; there is no casting test unless the user asks for one
 - Every voiced film has ≥ 2 reads that sound clearly different: a pain read (dry, lower) and a payoff read (bright, smiling). Played back to back on a phone speaker, they must differ; alike → re-direct with tags, or recast.
 - **Arc:** pain → payoff → invitation (the sold line and close warm and falling) is the most a 30–60 s film holds; one colour throughout is the flat-voice failure.
 - **Emphasis:** one stress a line, on the result word, last. Claims, the sold line and the close end falling; a rising end only on a real question. Each line's contour differs from the line before; a list goes rise, rise, fall, in one take.
+- **The artist's read leads:** each line's intended read in the plan (its mood, stressed word and pauses) becomes the take's tags and stress. A read that breaks a rule here goes back to the artist with the rule.
 - Write each line's read, tags and stressed word in **Voice** before any take.
 
 ### Pronunciation and numbers

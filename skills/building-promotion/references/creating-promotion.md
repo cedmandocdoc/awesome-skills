@@ -121,7 +121,7 @@ In the same message as the track, ask the film's voice: none, key lines or narra
    The artist replies with its plan.
 2. Cut the track to the plan into `assets/music/` ([directing-sound.md](./directing-sound.md) → **Cutting**), write **Music**, and send the cut with its grid and its music moments.
 3. A voiced film (the Brief's **Voice**, or the user asks for one):
-   1. Check the plan's lines per [directing-voice.md](./directing-voice.md) → **Writing for the ear**, and against **Faithful**.
+   1. Check the plan's lines per [directing-voice.md](./directing-voice.md) → **Writing for the ear**, and against **Faithful**, and their intended reads per **Read, arc, emphasis**.
    2. Pick the voice per [directing-voice.md](./directing-voice.md) → **Picking the voice**, and show the user the cost table ([promotion-contract.md](./promotion-contract.md) → **Media and paid calls**).
    3. On their go, render the takes per [directing-voice.md](./directing-voice.md) → **Takes**, with `$env` loaded per [promotion-contract.md](./promotion-contract.md) → **Secrets**; a rejected key (401) → setup-api-key.
    4. Place the takes per [directing-voice.md](./directing-voice.md) → **Placement**, and send the artist the placed takes and the duck depth ([directing-sound.md](./directing-sound.md) → **Mix**).
