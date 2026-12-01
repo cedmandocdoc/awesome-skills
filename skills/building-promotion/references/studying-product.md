@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Authoring mode.** Studies an app from its source into `product.md`: the Brief (the inputs a wrapper skill or the user fills), the audiences in their own words, the features to show, alternatives and proof, and a message per audience. A re-study rewrites the same sections.
+**Authoring mode.** Studies an app from its source into `product.md`: the Brief (the inputs a wrapper skill or the user fills), the audiences in their own words, the features to show, the proof, the product's look, and a message per audience. A re-study rewrites the same sections.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ Per [promotion-contract.md](./promotion-contract.md) → **Resolve promotions ro
 
 | Source | Read |
 | --- | --- |
-| Mockup folder | Its flow doc (for example `flow.md`), design doc, and every screen: the job each flow does and its sample data |
+| Mockup folder | Its flow doc (`flow.md`), its design doc, and every screen: the job each flow does and its sample data |
 | Codebase | README, routes, landing and onboarding copy, pricing (for the conversation only when the Brief's **Never say** bans a price), the main flows' screens and their fixtures |
 
 The skill never runs the app. A URL, store listing, description, recording or footage is not a source: ask for the mockup folder or codebase. Record the path in frontmatter `source`.
@@ -30,43 +30,51 @@ Fill each field from the request's framing ("promote that we can build an app li
 | Field | Holds |
 | --- | --- |
 | Promote | What is promoted and how it's framed |
-| Sold vs shown | What is sold / what is shown, per [writing-script.md](./writing-script.md) → **Sold vs shown** |
+| Sold vs shown | What is sold / what is shown, per [writing-message.md](./writing-message.md) → **Sold vs shown** |
 | Offer | The words the promotion says, ≤ 6 words; terms and conditions go to the conversation |
 | CTA and destination | The action and where it lands: a message, a site, a store, a sign-up |
-| Objective | Awareness, consideration or action; empty → inferred from the CTA ([choosing-structure.md](./choosing-structure.md) → **Choosing**) |
-| Placement | Where it plays: for a video, sound-on or muted-first, a skip window, the placement's length norm or cap; for a still, its ratios, the master first ([promotion-contract.md](./promotion-contract.md) → **Frame sizes and safe zones**) |
-| Length | A video's: hard (a guard the runtime meets) or suggested, in seconds; empty → suggested per structure ([choosing-structure.md](./choosing-structure.md) → **Length**) |
-| Who it's for | The cue that selects the right viewer ("for the owner of a …"); needed when the trade's own customers might read the film as being for them |
+| Objective | Awareness, consideration or action; empty → inferred from the CTA |
+| Placement | Where it plays, only as the user or a wrapper steers it; the skill never picks a platform. For a video: the master and where it's watched (empty → a 16:9 master watched on a phone), sound-on or muted-first, organic or paid. For a still: its ratios, the master first ([promotion-contract.md](./promotion-contract.md) → **Frame sizes and safe zones**) |
+| Length | A video's: hard (a guard the runtime meets) or suggested, in seconds; empty → 45–60 s |
+| Breadth | A video's other modules: up to 3 screens of the source, as material the artist may show, and the fact they land ("it runs the whole clinic"); empty → none |
+| Voice | A video's default voice: none, key lines or narrated ([directing-voice.md](./directing-voice.md) → **Coverage**); the user is asked for each film at the track gate; empty → none, with every word on screen |
+| Who it's for | The cue that selects the right viewer ("for the owner of a …"), needed when the trade's own customers might read the film as being for them |
 | Markets | Where it runs |
-| Language and address | The language and code-switch of voice and captions, the UI language, the form of address, who checks the script natively |
+| Language and address | The language of the words on screen and any voice, the UI language, the form of address, who checks the words natively |
 | Trust and proof | Real proof (shipped work, named), and what is never claimed |
 | Never say | Words, offers and topics kept out of every line, caption and card |
 | Disclosure wording | The sample line and the end card's disclosure, per [promotion-contract.md](./promotion-contract.md) → **Disclosure** |
-| Brand kit | The seller's mark, colours, type, end-card layout and sonic cue, per [directing-picture.md](./directing-picture.md) → **Brand kit** |
+| Brand kit | The seller's mark, colours, type, end-card layout, end composition and sonic cue, per [promotion-contract.md](./promotion-contract.md) → **Brand kit** |
+| Preferred lines | A wrapper's or the seller's preferred wording for the sold line, who line, offer, close, and how the brand is said: forms an artist may use or rewrite; empty → none |
 
 ### 4. Study the audience
 
-1–3 audiences, each one group that shares one problem:
+1–2 audiences, each one group that shares one problem:
 
 - **Who exactly:** role, business type, size, location, and their own label for themselves.
-- **Pain in their own words:** quotes written or spoken by the audience itself (their posts, comments, reviews, forum threads, or interviews the user supplies), each with its source URL. A news piece's verbatim quote of an owner counts, with the outlet named; the rest of vendor, academic and news sources go under **Context**. When the forums are blocked, a wrapper skill's earlier studies in the same repository are a source, each quote keeping its first URL; a figure seen only in a search snippet is marked so. None found → say so; the hooks are then the skill's wording and the user is told.
-- **Trigger:** what makes the pain urgent now.
+- **Pain in their own words.** When the source came from an idea root with checked quotes, copy its best quotes with their sources, and search no further. Otherwise use quotes written or spoken by the audience itself (their posts, comments, reviews, forum threads, or interviews the user supplies), each with its source URL. A figure seen only in a search snippet is marked so. None found → say so; the hooks are then the skill's wording, and the user is told.
 - **The old way and its artifact:** the notebook, chat, spreadsheet or paper that becomes the film's problem world.
-- **Awareness:** unaware, problem-aware or solution-aware; digital literacy; age band; the language they speak and read; risk class (money, health, legal, records, or none).
-- **Objections:** what would stop them acting ("what's the catch?", "who are these people?"); the film answers them with its trust beat, never with terms.
+- **Awareness and reach:** unaware, problem-aware or solution-aware; digital literacy; age band; the language they read; risk class (money, health, legal, records, or none).
+- **Objections:** what would stop them acting; the film answers them with its trust beat, never with terms.
 - **Who sees vs who decides:** whether the viewer is the buyer, or forwards it to one.
-- **Disqualifiers:** who looks like them but isn't; they shape **Who it's for**.
 
-### 5. Features to show, alternatives and proof
+### 5. Features, proof and look
 
-1. **Features to show:** each as one task, input → result, with the screens it uses, the datum carried through, and the pain it answers. Only features the source shows. A seller that builds many things (a studio) gets one row per sample app or kind of work, plus a type-only row for each step of how it works; each app's honesty notes follow the table.
-2. **Alternatives:** what they use today, doing nothing included, and why they would switch.
-3. **Proof:** real proof from the user and the sources only. A mockup has none of its own; its proof comes from the Brief.
-4. **Structure inputs**, for [choosing-structure.md](./choosing-structure.md) → **Choosing**: whether the category has a common name the audience knows, the steps from start to the first result in the hero flow, and the people who can speak on camera (a consenting customer, the founder, a creator), or none.
+1. **Features to show:** each as one task, input → result, with the screens it uses, the datum carried through, and the pain it answers. Only features the source shows. The source's other modules (a mockup's glimpses) are listed as the glimpses.
+2. **Proof:** real proof from the user and the sources only. A mockup has none of its own; its proof comes from the Brief.
+3. **Product look,** for the artists' briefs ([creating-promotion.md](./creating-promotion.md) → **2. Read the product, and write the facts**). Read from the design doc (or the codebase's tokens and main screens):
+   - its vibe in 3 words, palette (ground, action, accents), type, density and pace, shape, imagery;
+   - its signature element: the one thing only this product's screens have.
+
+   A design doc with an **Identity** section also gives the persona, the signature component's states and moment, the material, the motion, the sound and music words, the poster frame and the never list. Copy them as written: they keep the screens faithful, and feed the music search. A product whose look is only a colour and a font on a common layout is marked **generic**, and the user hears so before the pitches: a generic product makes a generic promotion.
 
 ### 6. Write the Message
 
-Per audience: the core line in their words, its anchor phrase, and 3 hooks of different types, per [writing-script.md](./writing-script.md) → **Core line, anchor phrase, value frame** and [choosing-style.md](./choosing-style.md) → **Hook types**.
+For stills; a video's artists write their own words from the facts. Per audience, per [writing-message.md](./writing-message.md) → **Core line, anchor phrase, value frame** and **Hook lines**:
+
+- the core line, in their words;
+- its anchor phrase;
+- 3 hooks of different kinds.
 
 ### 7. Confirm to the user
 
@@ -74,6 +82,6 @@ Set `studied` to today. Reply with:
 
 - The `product.md` path
 - Each audience in one line, its top pain quote (or "no own-words quote found"), and its best hook
-- The features to show, and the structure inputs
+- The product look in one line, or "generic"
 - What was assumed and what the user should check
-- Next: "make a promotion video" or "make a carousel" (or a single image) proposes concepts for this product
+- Next: "make a promotion video" brings 3 pitches to pick from; "make a carousel" (or a single image) proposes still concepts

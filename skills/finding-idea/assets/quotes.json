@@ -1,0 +1,23 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "[Who struggles, with what]",
+      "customer_facing": false
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q1",
+      "problem": "P1",
+      "page": "p001",
+      "text": "[Copied word for word from the saved page, original language]",
+      "en": "[English translation, or empty]",
+      "kind": "owner",
+      "speaker": "[Role, place, source; never a name or handle]",
+      "speaker_id": "[The author hash from the page's [thread] block, or empty]",
+      "workaround": "[employer only: the tool or artefact the duty names, or empty]",
+      "date": "YYYY-MM-DD"
+    }
+  ]
+}

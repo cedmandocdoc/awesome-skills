@@ -10,49 +10,41 @@ format: video
 ## Spec
 
 - Audience: {{audience-slug}}
-- Structure: {{STRUCTURE}}; length: {{S}} s, {{hard | suggested}}
-- Concept: {{THE MESSAGE IN ONE LINE}}
-- Preset: {{PRESET}}; signature device: {{DEVICE}}; energy: {{1–5}}
-- Clock: {{music | voice}}
-- Voice mode: {{none | key lines | narrated | speech on camera}}
-- Ratios: {{9:16 MASTER}}; {{FURTHER CUTS AND LENGTHS}}
+- Facts: who {{…}} · what {{…}} · who builds it, what's sold {{…}} · what to do {{…}}; offer {{WHAT'S FREE}}, because {{REASON}}
+- Steer: {{THE RUN'S STEER, OR NONE}}
+- Lane: {{MEDIUM}} · {{ENERGY}} · {{STORY SHAPE}} · {{TONE}}; idea: {{THE ARTIST'S FILM IN ONE LINE}}; from pitch {{p<NN>-slug}} {{v<N>}}
+- Length: {{S}} s; ratios: {{16:9 MASTER}}; {{FURTHER CUTS, OR NONE}}
+- Voice: {{none | key lines | narrated}}
 
-## Message plan
+## Rounds
 
-| # | Job | In the audience's words | Means here | Block | Source |
-| --- | --- | --- | --- | --- | --- |
-| {{1}} | {{JOB}} | "{{LINE}}" | {{MEANING}} | {{BLOCK}} | {{product.md LINE}} |
-
-## Beat sheet
-
-| Beat | Slot (s, then bar:beat) | Block | Job | Energy | Voice line (gloss · syllables · planned s) | Read (tags · stressed word) | Caption | Picture that proves it | Effect |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| {{B1}} | {{0:0 → 1:2}} | {{BLOCK}} | {{JOB}} | {{1–5}} | "{{LINE}}" · {{GLOSS}} · {{N}} · {{S}} | {{TAGS}} · {{WORD}} | {{KEY PHRASE}} | {{SCREEN OR STEP, AND HOW IT MOVES}} | {{EFFECT OR —}} |
+| Step | By | Result |
+| --- | --- | --- |
+| Pitch, watch | Stranger | {{TESTS FAILED, OR NONE}}; fixed: {{…}} |
+| Pitch, pick | The user | "{{THEIR WORDS}}" → {{TAGS}} |
+| Film, watch {{1 · 2}} | Stranger | {{TESTS FAILED, OR NONE}} |
+| Film | The user | "{{THEIR WORDS}}" → {{TAG}} → {{ARTIST / LANE / BRAND}}; the render before it kept as {{-v<N>}} |
 
 ## Music
 
 - Track: "{{TITLE}}" by {{UPLOADER}}, {{PAGE URL}}; labels: {{CONTENT ID / AI / NONE}}; bank file {{NAME}}
-- Grid: {{BPM}} BPM, {{BEATS PER BAR}}/bar, downbeat offset {{S}} s (verified at the drop), DROP_BAR {{N}}, APP_BARS {{N}}
-- Cut: {{SOURCE SECONDS AND BARS → FILM SECONDS}}; ending {{HOW IT ENDS}}
+- Grid: {{BPM}} BPM, downbeat offset {{S}} s (verified at the drop)
+- Cut: {{SOURCE SECONDS AND BARS → FILM SECONDS}}; ending: {{HOW IT ENDS}}
 
 ## Voice
 
-- Casting line: {{LANGUAGE, ACCENT, REGISTER, AGE IMPRESSION, WARMTH ↔ AUTHORITY}}
-- Voice: {{VOICE ID}}, {{MODEL}}, {{SETTINGS}} — {{WHY}}
+A voiced film only.
+
+- Casting line: {{LANGUAGE, ACCENT, REGISTER, AGE, WARMTH ↔ AUTHORITY}}
+- Voice: {{VOICE ID}}, {{MODEL}}, {{SETTINGS}}, because {{WHY}}
 
 | Line | Takes | Pick | Onset (measured) |
 | --- | --- | --- | --- |
 | {{ID}} | {{TAKE FILES}} | {{TAKE}} | {{S}} |
 
-## Sound
-
-| Slot | Moment | File | Source | Licence |
-| --- | --- | --- | --- | --- |
-| {{bar:beat}} | {{MOMENT}} | {{BANK NAME}} | {{LIBRARY OR CALL}} | {{LICENCE}} |
-
 ## Paid calls
 
-Cost table approved {{DATE}}: {{CALLS}} ≈ {{CREDITS}} credits
+Cost table approved {{DATE}}: {{CALLS}} ≈ {{CREDITS}} credits, or none
 
 | Call | Model | Size | Ran |
 | --- | --- | --- | --- |
@@ -62,7 +54,7 @@ Cost table approved {{DATE}}: {{CALLS}} ≈ {{CREDITS}} credits
 
 | Render | Ratio | From |
 | --- | --- | --- |
-| {{PATH}} | {{RATIO}} | {{RENDER, OR THE CROP RECIPE}} |
+| {{PATH}} | {{RATIO}} | {{RENDER, OR ITS ROOT COMPOSITION}} |
 | {{COVER PNG}} | {{RATIO}} | Frame 0 |
 | {{CAPTIONS .srt}} | — | The voiced lines |
 | {{M&E STEM}} | — | Music and effects, no voice |

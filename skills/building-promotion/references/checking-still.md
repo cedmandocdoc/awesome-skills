@@ -34,10 +34,10 @@ On frame 1 alone, or the glance, it answers only the first, and why it would loo
 | Structure | Every zone or frame of the structure is present, in order; a carousel's frame count is within its range ([choosing-layout.md](./choosing-layout.md)) |
 | Focal point | Each frame names one |
 | Words | Within [writing-copy.md](./writing-copy.md) → **Word budgets** |
-| Jobs in place | The promise in the headline or frame 1; the builder and the sold line where [writing-script.md](./writing-script.md) → **Sold vs shown** puts them; the offer never in a headline, except in Offer card |
+| Jobs in place | The promise in the headline or frame 1; the builder and the sold line where [writing-message.md](./writing-message.md) → **Sold vs shown** puts them; the offer never in a headline, except in Offer card |
 | Claims and offer | Within the cap; the offer ≤ 6 words; no terms on the image |
 | Words-only read | [writing-copy.md](./writing-copy.md) → **The words-only read** passes |
-| Honesty scan | [writing-script.md](./writing-script.md) → **Honesty scan for words** finds nothing, and nothing from the Brief's **Never say** appears |
+| Honesty scan | [writing-message.md](./writing-message.md) → **Honesty scan for words** finds nothing, and nothing from the Brief's **Never say** appears |
 
 ### S3 Measured
 

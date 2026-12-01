@@ -65,4 +65,4 @@ Delete the `assets/` files nothing reads. Reply with:
 - The promotion folder and its renders, in posting order
 - What the gates found
 - The image credits, when a photo is used
-- Next: posting-content can post the set; the post text carries the CTA's destination and the terms the image leaves out
+- Next: a posting skill can post the set; the post text carries the CTA's destination and the terms the image leaves out

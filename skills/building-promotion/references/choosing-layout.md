@@ -14,8 +14,8 @@ Every still keeps these.
 | --- | --- | --- |
 | 1 | One focal point | The eye lands on one thing first: the headline, the screen's result, the number or the old-way artifact. Everything else is quieter in size, weight or colour |
 | 2 | Read at a glance | The focal point and the headline read in ~1 s at feed size; the whole frame in ≤ 3 s, within [writing-copy.md](./writing-copy.md) → **Word budgets** |
-| 3 | For me, at first sight | The headline or the picture names the trade or role, or shows its old-way artifact ([writing-script.md](./writing-script.md) → **The viewer**) |
-| 4 | One message | One audience, one task, one core line ([writing-script.md](./writing-script.md) → **Core line, anchor phrase, value frame**) |
+| 3 | For me, at first sight | The headline or the picture names the trade or role, or shows its old-way artifact ([writing-message.md](./writing-message.md) → **The viewer**) |
+| 4 | One message | One audience, one task, one core line ([writing-message.md](./writing-message.md) → **Core line, anchor phrase, value frame**) |
 | 5 | The picture proves | The app's own screen, its result or the old-way artifact carries the claim; decoration never stands in for proof |
 | 6 | Brand in every frame | The mark in one quiet corner of every frame, never over the focal point ([directing-still.md](./directing-still.md) → **Brand on a still**) |
 | 7 | The ask after the context | The offer and the CTA sit in the O zone or a carousel's last frame; only Offer card leads with the offer |
@@ -74,7 +74,7 @@ Suggest; the user decides. What is sold never picks the structure.
 
 ### Concept cards
 
-1. One card per suggested structure, each with its message angle ([choosing-style.md](./choosing-style.md) → **Concept cards**, the angle table) and the still preset that fits ([directing-still.md](./directing-still.md) → **Presets**). Two cards on one structure differ in message, never only in look.
+1. One card per suggested structure, each with its message angle ([writing-message.md](./writing-message.md) → **Message angles**) and the still preset that fits ([directing-still.md](./directing-still.md) → **Presets**). Two cards on one structure differ in message, never only in look.
 2. Each card names the audience, the format (single, or carousel and its frame count), the ratio, the structure, the angle, frame 1's headline, the focal point, the preset, a one-line reason and the main risk.
 3. The user picks a card, mixes across cards, or names their own; the pick goes in **Spec**.
 

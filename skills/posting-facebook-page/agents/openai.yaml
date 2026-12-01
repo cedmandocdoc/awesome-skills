@@ -1,0 +1,4 @@
+interface:
+  display_name: "Posting Facebook Page"
+  short_description: "Post a Reel, photos or text to a Facebook Page through the Graph API, now or scheduled, and list or cancel scheduled posts"
+  default_prompt: "Use $posting-facebook-page only when the user names this skill."

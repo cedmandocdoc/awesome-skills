@@ -19,3 +19,10 @@ viewport: "[390x844 | 1440x900 | 1440x900 390x844]"
 | 3 | screens/03-[name].html | — | — | [1.5 s] |
 
 <!-- A website's Target names the id and its section: #pick-ceramic in #packages. Its Action may be: scroll to #packages. -->
+
+<!-- Only when the input names glimpses (an app or web app): -->
+## Glimpses
+
+| # | Screen | Module | Shows |
+| --- | --- | --- | --- |
+| g1 | screens/g1-[name].html | [module the flow doesn't reach] | [its object and the state that tells] |

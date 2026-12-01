@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shaping Product"
+  short_description: "Shape the right product for a job: benchmark, a signature core view, the system map, the hero flow, and an identity picked from three style tiles"
+  default_prompt: "Use $shaping-product only when the user names this skill or references a file under a marked concept root (concept.md)."

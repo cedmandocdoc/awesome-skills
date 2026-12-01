@@ -8,7 +8,7 @@ What a still says and where: the message rules it shares with a video, the jobs 
 
 ### Shared with a video
 
-These sections of [writing-script.md](./writing-script.md) apply as written, reading "film" as "still", "beat" as "frame", "caption" as "read words", and the voice as absent:
+These sections of [writing-message.md](./writing-message.md) apply as written, reading "film" as "still", "moment" as "frame", and the voice as absent:
 
 - **The viewer**
 - **The seven jobs and the trust beat**
@@ -66,9 +66,9 @@ The headline carries the promise: who it's for and why to look. It never carries
 | Question | "What if every order landed on one board?" | Cold |
 | The sold line, plain | "Software that fits how you run." | Statement, Range |
 
-- A still is muted, so its hook is the picture ([writing-script.md](./writing-script.md) → **From blocks to beats**): a question headline only beside the picture that hooks (the old-way artifact or the screen), never over a type-only ground.
+- A still is muted, so its hook is the picture ([writing-message.md](./writing-message.md) → **Hook lines**): a question headline only beside the picture that hooks (the old-way artifact or the screen), never over a type-only ground.
 - Write in the Brief's language and address. A line not in English is back-translated for the honesty scan and waits for the native check before any build.
-- A number in a headline follows [choosing-style.md](./choosing-style.md) → **Concept cards** rule 5: counts of the viewer's own work, or a result the screen states in words.
+- A number in a headline follows [writing-message.md](./writing-message.md) → **Numbers as proof**: counts of the viewer's own work, or a result the screen states in words.
 
 ### The frame sheet
 

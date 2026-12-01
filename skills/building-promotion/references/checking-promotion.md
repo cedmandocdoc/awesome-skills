@@ -2,81 +2,70 @@
 
 ## Overview
 
-The gates a promotion passes before the user sees it, and the diagnostics reported beside them. A G1–G3 failure is fixed before the user sees the beat sheet, the draft or the final; the reply reports what each gate found. Diagnostics never block.
+**Read-only.** The four tests a video passes before the user sees it (clear, readable, paced, faithful) and the hygiene under them. The artist measures its own film, the director spot-checks it, and a fresh stranger subagent watches it cold. Style, order and energy are never checked. Real viewers are offered once, on the final. Only the artist fixes what a check finds.
 
 ## Guidelines
 
+### The four tests
+
+| Test | Passes when | Checked by |
+| --- | --- | --- |
+| Clear | A stranger who watches once, muted, at the size it's watched, can say: what it is; who it's for; what it does, its top job; what it looks like (it saw the whole app at least once, in its window or phone, and can place every close-up in it); who makes it and what's sold; what to do. It is never lost. A pitch is the opening of a longer film: it passes when nothing shown leaves the stranger lost, and its plan says where the rest lands | The stranger's watch |
+| Readable | Every word the viewer must read (the film's own words, the disclosure, a UI value the film asks them to read) is at least the read size for where it's watched ([promotion-contract.md](./promotion-contract.md) → **Read sizes**), has contrast ≥ 4.5:1 (3:1 at ≥ 72 px), sits in the read band, and is whole inside the frame while it's read. Words moving between reads, texture text (rolling digits, a flood of messages), and UI words the film doesn't ask them to read are exempt | The pre-flight |
+| Paced | Every read stays still for at least its load: words ÷ 3 + 1 s. A new busy screen (a whole app screen, a dense panel) gets about 2 s to be taken in before anything on it is asked. One new thing at a time while a read is up. Between reads, any speed | The pre-flight's read log, then the director |
+| Faithful | Every state, value and string on screen is in the source ([promotion-contract.md](./promotion-contract.md) → **Honesty rules**). The words pass [writing-message.md](./writing-message.md) → **Honesty scan for words**. An offer says what is free (or the price) and why, never a bare "free". Nothing from the Brief's **Never say** appears | The pre-flight, then the director |
+
+Hygiene, never style:
+- ≤ 3 flashes in any one second;
+- the mix reads −15 to −13 LUFS integrated, with a true peak ≤ −1 dBTP (`ffmpeg -i <render> -af ebur128=peak=true -f null -`);
+- the end composition, when the Brief's **Brand kit** names one, is mounted last, changed only where the wrapper allows;
+- a further ratio keeps every read word inside its frame.
+
 ### When each runs
 
-| Gate | Runs on | When |
+| Check | Runs on | By, and when |
 | --- | --- | --- |
-| G1 Cold read | The beat sheet | Before the user sees it, and before any paid call |
-| G2 Script budget | The beat sheet | Same |
-| G3 Measured | The style test, every draft, the final | Before each preview the user is shown |
-| Diagnostics | A render | With G3, whenever a render exists |
-| G4 Real viewers | The final | Offered once; optional |
+| Pre-flight | Every render | The artist, before handing back; its results on its card |
+| Spot-check | Every hand-back | The director, before the stranger: the read log's sums; 3 reads, the busiest first, against frame sheets at `--step 0.25`; the card's **Words on screen** against **Faithful**; the hygiene numbers |
+| Stranger's watch | Each pitch version once; each film, up to 2 rounds, and once after each change the user asks | A fresh subagent, after the spot-check passes |
+| Real viewers | The final | Offered once; optional |
 
-### G1 Cold read
+A miss at any step goes back to its artist with the failing items and their times.
 
-A fresh subagent sees only the beat sheet's voice lines and captions, in order. It doesn't see the Brief or the Study. Then it sees the hook alone. It answers:
+### The stranger's watch
 
-- who it's for, and what problem of theirs it is about;
-- how the app helps with it;
-- what is sold, and who sells it;
-- what's free or what it costs;
-- what to do next.
+1. **Inputs.**
+   - Frame sheets at the watching width: `node <skill>/scripts/frame-sheets.mjs <render> --width 393 --step 0.5 --out <scratchpad>/<pitch>-sheets`, where `<skill>` is this skill's folder. 393 px is a phone's width in points, for any ratio; a desktop placement from the steer uses `--width 960`.
+   - The film's length; for a pitch, the line "This is the opening of a longer film."
+   - Never the brief, the facts, the card, the lane, the artist's replies or the project's source.
+2. **Spawn** a fresh subagent each time, never one that watched before (Claude Code: `Agent`, effort `high`). Its prompt gives the paths and asks, from the frames alone:
+   1. The six answers of **Clear**, each with the times that show it, or "can't tell".
+   2. Every moment it was lost, couldn't read what it was meant to read, or saw a dead or empty screen, with times.
+   3. The 3 weakest moments, each with its time and why.
+3. **Compare.** The director lays answer 1 against `pitches/pitches.md` → **Facts**. **Clear** passes when every fact the film carries (for a pitch, the opening) comes back, and nothing in answer 2 is "lost". Append the report to the pitch's or film's `stranger.md` under its version or round, per **Examples** → Stranger report.
+4. **Split the notes.** A craft note goes to the artist. A note on a brand piece (the end composition, the offer's form, the badge, a preferred line) goes to the user at the next gate, never to the artist as a fail.
+5. **Without subagents,** the main agent watches the frames before reading the facts, and tells the user the watch wasn't independent.
 
-On the hook alone it answers only the first, and why it would keep watching. Its answers must match the **Message plan**. A miss is fixed in the lines or captions of the block that owns that job, per [writing-script.md](./writing-script.md).
+### Real viewers
 
-### G2 Script budget
+Offered once after the final, and it never blocks. Write four questions:
+- What problem is it about?
+- What is it offering?
+- Who makes it?
+- What would you do next?
 
-Each check runs on the beat sheet:
+Add one recall question per key moment. 5–8 people from the audience who haven't seen the Brief each watch it once on their own device. A moment most of them miss goes back through [creating-promotion.md](./creating-promotion.md) → **10. The user approves (gate 3)**.
 
-| Check | Passes when |
-| --- | --- |
-| Structure and length | Every block of the structure is present, in its order, sized per [choosing-structure.md](./choosing-structure.md) → **Length**; a hard length is met; the energy curve has ≥ 2 peaks after the hook |
-| Lines | Each line fits its slot at the planning rate; each breath group is within [writing-script.md](./writing-script.md) → **Rate and budget** |
-| Voice-free windows | No line crosses the drop, the device's first bar, the ending hit, or a key effect |
-| Timing | The promise lands by ~3 s and no later than 6 s; the builder, the sold line and the offer land in their blocks per [writing-script.md](./writing-script.md) → **Sold vs shown**; the brand per **Brand touches** |
-| Voice mode | Narrated: the problem is spoken, and every proof beat has a line saying its meaning with its key word on screen. Key lines and none: the muted read alone carries the problem and the result |
-| Claims and offer | Claims within the cap; the offer ≤ 6 words; no terms in the film |
-| The muted read | The captions, labels and end card alone, in order, read per [writing-script.md](./writing-script.md) → **The muted read** |
-| Honesty scan | [writing-script.md](./writing-script.md) → **Honesty scan for words** finds nothing, and nothing from the Brief's **Never say** appears |
+## Examples
 
-### G3 Measured
+### Stranger report
 
-| Area | Passes when |
-| --- | --- |
-| Text | Every word that must be read is ≥ 28 px and sits in the read band. Run `npx hyperframes check --caption-zone` once per unsafe zone from [promotion-contract.md](./promotion-contract.md) → **Frame sizes and safe zones**. Line widths are measured in the rendered font, ≤ 950 px. Contrast ≥ 4.5:1, or 3:1 only for text ≥ 72 px. App text shown as proof renders ≥ 28 px: a whole desktop window, or a phone too small for it, is on screen ≤ 1 beat before a crop |
-| Frame edges | In snapshots every 2 s and at each landing, no word runs across the frame edge: no "rew Payroll", no stray letter at a side. A device fits inside the side margins, or is cropped on one side through a region with no text |
-| Full frame | Every snapshot is filled: the picture runs to the frame's bottom edge, sharp, with no blurred, faded or empty band; no small device or lone element on an empty ground; no frame that is mostly ground with one strip on it |
-| Disclosure and honesty | The chip on every app frame; the disclosure line ≥ 2 s at first sight; "Illustrative" on every AI result; the end card repeats the line; each AI or slow step shows its working state; no outcome-promise line is readable; no platform UI or sound. Per [promotion-contract.md](./promotion-contract.md) → **Disclosure**, **Honesty rules** |
-| Flashes | ≤ 3 flashes in any one second |
-| End card | ≤ 10 unvoiced words, held for their reading budget; on screen ≤ 4 s; the film ends 1.0–1.5 s after the last spoken word, with ≥ 0.8 s of music alone after it, on the track's ending or a short fade |
-| Muted render | Watched with the audio off, at phone size, in 9:16 and inside a centred 4:5 window: the muted read still passes on the picture |
-| Voice | Every onset is measured from the audio and sits on its slot; no voice crosses a voice-free window; no time-stretch or playback-rate change; the bed ducks under each line |
-| Effects | Each lands 0–1 frame after its change; each sits ≥ 6 dB under any voice it overlaps; the count and spacing per [directing-sound.md](./directing-sound.md) → **Sound effects** |
-| Loudness | `ffmpeg -i <render> -af ebur128=peak=true -f null -` reads −15 to −13 LUFS integrated and a true peak ≤ −1.0 dBTP |
-| Crops | Every further ratio keeps each read word and control inside its frame |
+```markdown
+## v1 — p02-paper-to-arch, pitch (opening, 21 s)
 
-### Diagnostics
+1. What it is: clinic software that tracks braces payments (0.5–4.0). Who it's for: dentists with braces patients (0.5). What it does: shows what a patient owes at check-in and carries a short payment to her balance (6.0–14.0). What it looks like: a dark clinic app with a patient chart and a tooth arch, seen whole at 5.0 and 12.5. Who makes it: "built by <Seller>" (5.0–21.0); what's sold: can't tell yet. What to do: can't tell yet.
+2. Lost: 9.5–10.0, the camera lands on an empty grey frame. Couldn't read: 7.0, the fee row is too small.
+3. Weakest: 9.5 (dead), 7.0 (unreadable), 15.0–17.0 (the same screen held with nothing new).
 
-`node <skill>/scripts/measure-film.mjs <render> --bpm <BPM> --offset 0`, where `<skill>` is this skill's folder, the BPM comes from **Music**, and the film's bar 0 sits at 0 s. It reports:
-
-- the share of time moving;
-- distinct visual moments a second;
-- the longest frozen stretch;
-- the share of the frame changing each second;
-- mean saturation;
-- the quiet-to-loud jump;
-- the share of motion onsets on a beat, against chance.
-
-Report the numbers beside G3. Worth a look in the preview: fewer than ~1 distinct moment a second; a freeze over ~3 s, or any full stop in 3–6 s; motion onsets on the beat no more often than chance. The numbers never block; the user's eye decides.
-
-### G4 Real viewers
-
-Offered once after the final, before the user posts it; it never blocks.
-
-1. The skill writes four questions: "What problem is it about? What is it offering? Who makes it? What would you do next?". It adds one recall question per key beat.
-2. 5–8 people from the audience, who haven't seen the Brief, each watch the film once on their own phone: muted first, then with sound.
-3. The user brings back the answers. A beat most of them miss is fixed and re-rendered.
+Against the facts: who, what, what it does, the look and the maker come back; what's sold and what to do are in the plan (24 s and the outro). Clear: fails on 9.5–10.0. Readable: fails at 7.0.
+```
