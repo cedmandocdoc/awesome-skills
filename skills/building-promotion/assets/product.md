@@ -19,6 +19,7 @@ studied: {{YYYY-MM-DD}}
 - Length: {{S}} s, {{HARD / SUGGESTED}}, or empty
 - Breadth: {{UP TO 3 SOURCE SCREENS}}; the fact they land: {{FACT}}; or empty
 - Voice: {{NONE / KEY LINES / NARRATED}}, or empty
+- Film look: {{A design.md PATH}}, or empty
 - Who it's for: {{THE CUE THAT SELECTS THE RIGHT VIEWER}}
 - Markets: {{WHERE}}
 - Language and address: {{VOICE AND CAPTION LANGUAGE}}; UI {{UI LANGUAGE}}; address {{FORM}}; native check by {{WHO}}

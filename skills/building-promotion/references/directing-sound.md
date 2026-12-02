@@ -8,11 +8,11 @@ The track and the mix, which the director owns: the pitches' placeholders, the P
 
 ### Placeholders
 
-A pitch plays on a track already in the **Sound bank** ([promotion-contract.md](./promotion-contract.md)): per pitch, one whose energy matches its lane's, handed over in its brief with its file, BPM, verified downbeat offset, sections and bar-line formula (offset + n × 240 ÷ BPM). The user may keep a pitch's placeholder as its film's track; it's then the pick, checked like any other ([creating-promotion.md](./creating-promotion.md) → **7. The track and the voice (gate 2)**). Otherwise the real track is searched after the pick.
+A pitch plays on a track already in the **Sound bank** ([promotion-contract.md](./promotion-contract.md)): per pitch, one whose energy matches its seed's, handed over in its brief with its file, BPM, verified downbeat offset, sections and bar-line formula (offset + n × 240 ÷ BPM). The user may keep a pitch's placeholder as its film's track; it's then the pick, checked like any other ([making-film.md](./making-film.md) → **6. The track and the voice (gate 2)**). Otherwise the real track is searched after the pick.
 
 ### Searches
 
-Derive 4–6 searches from the picked pitch, its lane's energy and tone and its tempo first, then the product's music words (`product.md` → **Product look** → Sound), and hand them over with **The track test**.
+Derive 4–6 searches from the film's direction (its Sound and Pace slots) and its pitch's energy and tempo first, then the product's music words (`product.md` → **Product look** → Sound), and hand them over with **The track test**.
 
 | Feel | BPM | Shape for a 30–60 s film | Searches |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ The artist mixes its film to its brief's numbers. A voiced film adds these, whic
 ## Related
 
 - [directing-voice.md](./directing-voice.md): placement and the ending
-- [checking-promotion.md](./checking-promotion.md): the loudness hygiene
+- [reviewing-film.md](./reviewing-film.md): the comments a film's sound gets
 
 ## References
 

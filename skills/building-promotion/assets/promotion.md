@@ -11,19 +11,17 @@ format: video
 
 - Audience: {{audience-slug}}
 - Facts: who {{…}} · what {{…}} · who builds it, what's sold {{…}} · what to do {{…}}; offer {{WHAT'S FREE}}, because {{REASON}}
-- Steer: {{THE RUN'S STEER, OR NONE}}
-- Lane: {{MEDIUM}} · {{ENERGY}} · {{STORY SHAPE}} · {{TONE}}; idea: {{THE ARTIST'S FILM IN ONE LINE}}; from pitch {{p<NN>-slug}} {{v<N>}}
+- Direction: `direction.md`; route: {{"from pitch p<NN>-slug v<N>" | "storyboard, round N"}}
+- Seed: {{FOUR FIELDS, OR "none"}}; idea: {{THE ARTIST'S FILM IN ONE LINE}}
 - Length: {{S}} s; ratios: {{16:9 MASTER}}; {{FURTHER CUTS, OR NONE}}
 - Voice: {{none | key lines | narrated}}
 
-## Rounds
+## Versions
 
-| Step | By | Result |
-| --- | --- | --- |
-| Pitch, watch | Stranger | {{TESTS FAILED, OR NONE}}; fixed: {{…}} |
-| Pitch, pick | The user | "{{THEIR WORDS}}" → {{TAGS}} |
-| Film, watch {{1 · 2}} | Stranger | {{TESTS FAILED, OR NONE}} |
-| Film | The user | "{{THEIR WORDS}}" → {{TAG}} → {{ARTIST / LANE / BRAND}}; the render before it kept as {{-v<N>}} |
+| Version | Render | History entry | The user's words → tag | Slots edited | Comments |
+| --- | --- | --- | --- | --- | --- |
+| v1 | {{RENDER}} | {{ENTRY ID}} | — | — | `comments.md` → v1 |
+| v{{N}} | {{RENDER}} | {{ENTRY ID}} | "{{THEIR WORDS}}" → {{TAG}} | {{SLOTS}} | `comments.md` → v{{N}} |
 
 ## Music
 

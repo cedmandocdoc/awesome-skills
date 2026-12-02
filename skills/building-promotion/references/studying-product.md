@@ -38,6 +38,7 @@ Fill each field from the request's framing ("promote that we can build an app li
 | Length | A video's: hard (a guard the runtime meets) or suggested, in seconds; empty → 45–60 s |
 | Breadth | A video's other modules: up to 3 screens of the source, as material the artist may show, and the fact they land ("it runs the whole clinic"); empty → none |
 | Voice | A video's default voice: none, key lines or narrated ([directing-voice.md](./directing-voice.md) → **Coverage**); the user is asked for each film at the track gate; empty → none, with every word on screen. Also the seller voice's character, when the seller names one ("premium, engaging English"), which every casting line follows |
+| Film look | A video's: a `design.md` (DESIGN.md format, frontmatter colours and typography) that sets every film's Look slot, copied to each film's project root, where HyperFrames keeps its colours and fonts; empty → the Look slot stays open, and the screens keep the product's own look |
 | Who it's for | The cue that selects the right viewer ("for the owner of a …"), needed when the trade's own customers might read the film as being for them |
 | Markets | Where it runs |
 | Language and address | The language of the words on screen and any voice, the UI language, the form of address, who checks the words natively |
@@ -62,7 +63,7 @@ Fill each field from the request's framing ("promote that we can build an app li
 
 1. **Features to show:** each as one task, input → result, with the screens it uses, the datum carried through, and the pain it answers. Only features the source shows. The source's other modules (a mockup's glimpses) are listed as the glimpses.
 2. **Proof:** real proof from the user and the sources only. A mockup has none of its own; its proof comes from the Brief.
-3. **Product look,** for the artists' briefs ([creating-promotion.md](./creating-promotion.md) → **2. Read the product, and write the facts**). Read from the design doc (or the codebase's tokens and main screens):
+3. **Product look,** for the artists' briefs ([making-film.md](./making-film.md) → **2. Read the request**). Read from the design doc (or the codebase's tokens and main screens):
    - its vibe in 3 words, palette (ground, action, accents), type, density and pace, shape, imagery;
    - its signature element: the one thing only this product's screens have.
 
@@ -84,4 +85,4 @@ Set `studied` to today. Reply with:
 - Each audience in one line, its top pain quote (or "no own-words quote found"), and its best hook
 - The product look in one line, or "generic"
 - What was assumed and what the user should check
-- Next: "make a promotion video" brings 3 pitches to pick from; "make a carousel" (or a single image) proposes still concepts
+- Next: "make a promotion video" reads the request into a direction, then brings 3 concept trailers to pick from, or a storyboard when the user set the story, look and motion; "make a carousel" (or a single image) proposes still concepts

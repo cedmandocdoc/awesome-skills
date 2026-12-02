@@ -18,11 +18,11 @@ What every film must land, anywhere before its end. Facts, not lines: the artist
 
 ## Round {{N}}
 
-Steer: {{THE RUN'S STEER, OR "none"}}
+Direction: `r{{N}}-direction.md` · route: {{EXPLORE | STORYBOARD}} · count: {{N, OR "3 (default)"}} · HyperFrames {{RELEASE}}
 
-| Pitch | Medium | Energy | Story shape | Tone | Why this lane |
+| Pitch | Story type | Camera style | Look medium | Energy | Why this seed |
 | --- | --- | --- | --- | --- | --- |
-| {{p<NN>-slug}} | {{MEDIUM}} | {{ENERGY}} | {{STORY SHAPE}} | {{TONE}} | {{ONE LINE}} |
+| {{p<NN>-slug}} | {{DEVICE OR —}} | {{FORM OR —}} | {{MEDIUM OR —}} | {{ENERGY}} | {{ONE LINE}} |
 
 ## Pitches
 
@@ -30,15 +30,15 @@ One block per pitch, in the order made. Status: active, set aside, or → film `
 
 ### {{p<NN>-slug}} · {{STATUS}}
 
-Lane: {{FOUR PICKS}}{{; combines p<NN> v<N> + p<NN> v<N>}}
+Seed: {{FOUR FIELDS}}{{; combines p<NN> v<N> (<slots>) + p<NN> v<N> (<slots>)}}
 
-| Version | History entry | The user's note, in their words | Tag | Stranger |
+| Version | History entry | The user's note, in their words | Tag | Slots edited |
 | --- | --- | --- | --- | --- |
-| v1 | {{ENTRY ID}} | — (the first build) | — | {{PASSED / FIXED: WHAT}} |
-| v{{N}} | {{ENTRY ID}} | "{{THE NOTE}}" | {{TAG}} | {{PASSED / FIXED: WHAT}} |
+| v1 | {{ENTRY ID}} | — (the first build) | — | — |
+| v{{N}} | {{ENTRY ID}} | "{{THE NOTE}}" | {{TAG}} | {{SLOTS}} |
 
 ## Films
 
 | Film | From | Status |
 | --- | --- | --- |
-| {{NN-slug}} | {{p<NN> v<N>}} | {{IN PROGRESS / APPROVED}} |
+| {{NN-slug}} | {{p<NN> v<N>, OR "round N, storyboard"}} | {{IN PROGRESS / APPROVED}} |

@@ -4,7 +4,8 @@
   One <article class="pitch"> per active pitch, in the Active section; set-aside pitches go in the Set aside section (same block);
   each film's renders go in the Films section. Video paths are relative to pitches/.
   Each pitch's tabs list its versions, newest first selected: <button data-src="p<NN>-slug/renders/v<N>.mp4">v<N></button>.
-  Card rows come from the pitch's making-of.md; the stranger line from its stranger.md; the plan from its making-of.md.
+  The seed comes from pitches.md; the slots line from the pitch's direction.md (each set or lean slot, with its owner);
+  the treatment from its STORYLINES.md (the built storyline) and making-of.md (Plan); card rows from its making-of.md.
 -->
 <html lang="en">
 <head>
@@ -45,7 +46,7 @@
 <header>
   <div>
     <h1>{{PRODUCT}}: pitch board</h1>
-    <p>Each pitch is the opening of a different film, in its own lane. Give notes on any pitch, with a time when you can; combine, drop or ask for more; or name the pitches to grow into films. Nothing is deleted: dropped pitches wait under Set aside, and every version stays playable.</p>
+    <p>Each pitch is a trailer of a different film: the whole idea in miniature, from its own seed. Give notes on any pitch, with a time when you can; combine by slot ("A's story with B's look"); drop or ask for more; or name the pitches to grow into films, with each one's track and voice. Nothing is deleted: dropped pitches wait under Set aside, and every version stays playable.</p>
   </div>
   <div class="controls"><button id="all">Play the active pitches, muted</button></div>
 </header>
@@ -62,18 +63,18 @@
         <button data-src="{{p<NN>-slug}}/renders/{{v<N>}}.mp4" aria-pressed="true">{{v<N>}}: {{THE NOTE IT ANSWERED}}</button>
         <button data-src="{{p<NN>-slug}}/renders/v1.mp4" aria-pressed="false">v1</button>
       </div>
-      <p class="lane">Lane: {{MEDIUM}} · {{ENERGY}} · {{STORY SHAPE}} · {{TONE}}</p>
-      <p class="idea">{{THE ARTIST'S IDEA IN ONE LINE}}</p>
-      <div class="stranger">A stranger took away: {{WHAT IT IS, WHO IT'S FOR, WHAT IT DOES, IN ONE LINE}}{{; fixed: …}}</div>
+      <p class="lane">Seed: {{STORY TYPE}} · {{CAMERA STYLE}} · {{LOOK MEDIUM}} · {{ENERGY}}</p>
+      <p class="idea">{{THE STORYLINE'S NAME}}: {{WHAT THE VIEWER SEES AND FEELS, IN TWO SENTENCES}}</p>
+      <p class="stranger">Your slots: {{EACH SET OR LEAN SLOT, e.g. "Look · set · you", OR "none: everything open"}}</p>
       <details>
-        <summary>The rest of the film: the artist's plan</summary>
-        <p class="note">{{ONE LINE PER PART AFTER THE PITCH}}</p>
+        <summary>Treatment: the film's parts, and where each fact lands</summary>
+        <p class="note">{{ONE LINE PER PART, WITH ITS LENGTH}}</p>
       </details>
       <details>
         <summary>Making-of: who decided each moment</summary>
         <table>
           <tr><th>Time</th><th>What happens</th><th>Whose call</th></tr>
-          <tr><td>{{0.0–2.5}}</td><td>{{WHAT HAPPENS}}</td><td>{{ARTIST / LANE / TEST / BRAND / CLIENT}}</td></tr>
+          <tr><td>{{0.0–2.5}}</td><td>{{WHAT HAPPENS}}</td><td>{{CLIENT / SEED / ARTIST / BRAND / HOUSE / LIMIT}}</td></tr>
         </table>
       </details>
     </div>
@@ -91,7 +92,8 @@
   <article class="pitch">
     <video src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" controls preload="metadata"></video>
     <div class="body">
-      <div class="letter">Film {{NN}} · from {{p<NN> v<N>}} · {{IN PROGRESS / APPROVED}}</div>
+      <div class="letter">Film {{NN}} · from {{p<NN> v<N>, OR "the storyboard"}} · {{IN PROGRESS / APPROVED}}</div>
+      <p class="note">Comments on the latest version: {{UP TO 3 LINES FROM comments.md, EACH WITH ITS SLOT}}</p>
       <div class="tabs">
         <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" aria-pressed="true">latest</button>
         <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}-v1.mp4" aria-pressed="false">v1</button>
