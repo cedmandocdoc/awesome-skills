@@ -2,7 +2,7 @@
 
 ## Overview
 
-What a promotion says, and the words it may use. A still's words follow these rules through [writing-copy.md](./writing-copy.md). A video's words are its artist's: they meet only **Sold vs shown** (in the facts the director writes, [creating-promotion.md](./creating-promotion.md) → **2. Read the product, and write the facts**) and the **Honesty scan for words** ([checking-promotion.md](./checking-promotion.md) → **Faithful**). It covers the viewer, the seven jobs and the trust beat, the core line, sold vs shown, hook lines, line formulas, claims, the offer and CTA, message angles, numbers as proof, and the honesty scan.
+What a promotion says, and the words it may use. A still's words follow these rules through [writing-copy.md](./writing-copy.md). A video's words are its artist's: they meet only **Sold vs shown** (in the facts the director writes, [making-film.md](./making-film.md) → **2. Read the request**) and the **Honesty scan for words**, written out in every brief's hard limits. It covers the viewer, the seven jobs and the trust beat, the core line, sold vs shown, hook lines, line formulas, claims, the offer and CTA, message angles, numbers as proof, and the honesty scan.
 
 ## Guidelines
 

@@ -2,13 +2,13 @@
 
 ## Overview
 
-A voiced film's voice-over, made from the picked artist's plan and before the film is built, so the film is cut to it ([creating-promotion.md](./creating-promotion.md) → **8. The full film**). It covers the voice mode, writing for the ear, picking the voice, language and address, the read, pronunciation, pace, the ElevenLabs settings, takes, placement on the grid, and the ending. What the voice says follows [writing-message.md](./writing-message.md); the mix, [directing-sound.md](./directing-sound.md) → **Mix**.
+A voiced film's voice-over, made from the picked artist's plan and before the film is built, so the film is cut to it ([making-film.md](./making-film.md) → **6. The track and the voice (gate 2)**). It covers the voice mode, writing for the ear, picking the voice, language and address, the read, pronunciation, pace, the ElevenLabs settings, takes, placement on the grid, and the ending. What the voice says follows [writing-message.md](./writing-message.md); the mix, [directing-sound.md](./directing-sound.md) → **Mix**.
 
 ## Guidelines
 
 ### Coverage
 
-The voice mode is asked of the user for every film at the track gate ([creating-promotion.md](./creating-promotion.md) → **7. The track and the voice (gate 2)**), with the Brief's **Voice** as the default, and is recorded in **Spec**. None is a full option: every word is on screen.
+The voice mode is asked of the user once for every film, at the track gate ([making-film.md](./making-film.md) → **6. The track and the voice (gate 2)**), with the Brief's **Voice** as the default, and is recorded in **Spec**. None is a full option: every word is on screen.
 
 | Mode | What it is | Fits | Avoid when |
 | --- | --- | --- | --- |

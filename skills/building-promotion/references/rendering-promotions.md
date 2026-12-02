@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Execution mode.** Renders the delivered set of promotions that already exist, as they are, into each one's `renders/`: every promotion in the repository, one root's, a few promotions, or only those with nothing rendered yet. It changes no source and makes no paid call. A new ratio, a new cut or a change to a frame or scene is **Make or change a video** or **Make or change a still**. A video's frame-0 cover, caption file and stem stay with [creating-promotion.md](./creating-promotion.md) → **11. Render and hand over**.
+**Execution mode.** Renders the delivered set of promotions that already exist, as they are, into each one's `renders/`: every promotion in the repository, one root's, a few promotions, or only those with nothing rendered yet. It changes no source and makes no paid call. A new ratio, a new cut or a change to a frame or scene is **Make or change a video** or **Make or change a still**. A video's frame-0 cover, caption file and stem stay with [making-film.md](./making-film.md) → **10. Render and hand over**.
 
 ## Prerequisites
 

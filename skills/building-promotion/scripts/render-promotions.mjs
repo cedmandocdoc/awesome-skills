@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // building-promotion: renders the delivered set of existing promotions into each one's renders/, one after
-// another, with the commands creating-still.md → 6 and creating-promotion.md → 11 use:
+// another, with the commands creating-still.md → 6 and making-film.md → 10 use:
 //   a still   node render-still.mjs frames/*.html --out renders   (the folder's own copy: a PNG and a JPEG per
 //             frame and ratio, and thumbs/)
 //   a video   npx --yes hyperframes@<the folder's pin> render --quality delivery -o renders/<NN-slug>-<ratio>.mp4,
