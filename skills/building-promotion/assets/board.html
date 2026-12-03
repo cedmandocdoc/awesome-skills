@@ -33,7 +33,7 @@
   h3 { margin: 0; font-size: 19px; }
   .idea, .lane { margin: 0; }
   .lane { color: var(--muted); }
-  .stranger { font-size: 14px; }
+  .slots { font-size: 14px; }
   details summary { cursor: pointer; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
   th, td { text-align: left; vertical-align: top; padding: 6px 6px; border-top: 1px solid var(--line); }
@@ -46,7 +46,7 @@
 <header>
   <div>
     <h1>{{PRODUCT}}: pitch board</h1>
-    <p>Each pitch is a trailer of a different film: the whole idea in miniature, from its own seed. Give notes on any pitch, with a time when you can; combine by slot ("A's story with B's look"); drop or ask for more; or name the pitches to grow into films, with each one's track and voice. Nothing is deleted: dropped pitches wait under Set aside, and every version stays playable.</p>
+    <p>Each pitch is a trailer of a different film: the whole idea in miniature, from its own seed. Give notes on any pitch, with a time when you can; combine by slot ("A's story with B's look"); drop or ask for more; or name the pitches to grow into films, with each one's track. Nothing is deleted: dropped pitches wait under Set aside, and every version stays playable.</p>
   </div>
   <div class="controls"><button id="all">Play the active pitches, muted</button></div>
 </header>
@@ -65,7 +65,7 @@
       </div>
       <p class="lane">Seed: {{STORY TYPE}} · {{CAMERA STYLE}} · {{LOOK MEDIUM}} · {{ENERGY}}</p>
       <p class="idea">{{THE STORYLINE'S NAME}}: {{WHAT THE VIEWER SEES AND FEELS, IN TWO SENTENCES}}</p>
-      <p class="stranger">Your slots: {{EACH SET OR LEAN SLOT, e.g. "Look · set · you", OR "none: everything open"}}</p>
+      <p class="slots">Your slots: {{EACH SET OR LEAN SLOT, e.g. "Look · set · you", OR "none: everything open"}}</p>
       <details>
         <summary>Treatment: the film's parts, and where each fact lands</summary>
         <p class="note">{{ONE LINE PER PART, WITH ITS LENGTH}}</p>
@@ -74,7 +74,7 @@
         <summary>Making-of: who decided each moment</summary>
         <table>
           <tr><th>Time</th><th>What happens</th><th>Whose call</th></tr>
-          <tr><td>{{0.0–2.5}}</td><td>{{WHAT HAPPENS}}</td><td>{{CLIENT / SEED / ARTIST / BRAND / HOUSE / LIMIT}}</td></tr>
+          <tr><td>{{0.0–2.5}}</td><td>{{WHAT HAPPENS}}</td><td>{{CLIENT / SEED / ARTIST / BRAND / LIMIT}}</td></tr>
         </table>
       </details>
     </div>
@@ -93,7 +93,7 @@
     <video src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" controls preload="metadata"></video>
     <div class="body">
       <div class="letter">Film {{NN}} · from {{p<NN> v<N>, OR "the storyboard"}} · {{IN PROGRESS / APPROVED}}</div>
-      <p class="note">Comments on the latest version: {{UP TO 3 LINES FROM comments.md, EACH WITH ITS SLOT}}</p>
+      <p class="note">The artist's note on the latest version: {{THE SHORT FORM OF ITS REVIEW.md}}</p>
       <div class="tabs">
         <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}.mp4" aria-pressed="true">latest</button>
         <button data-src="../{{NN-slug}}/renders/{{NN-slug}}-{{RATIO}}-v1.mp4" aria-pressed="false">v1</button>

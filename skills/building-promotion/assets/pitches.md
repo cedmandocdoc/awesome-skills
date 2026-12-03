@@ -20,9 +20,9 @@ What every film must land, anywhere before its end. Facts, not lines: the artist
 
 Direction: `r{{N}}-direction.md` · route: {{EXPLORE | STORYBOARD}} · count: {{N, OR "3 (default)"}} · HyperFrames {{RELEASE}}
 
-| Pitch | Story type | Camera style | Look medium | Energy | Why this seed |
+| Pitch | Story type | Camera style | Look medium | Energy | Redraws |
 | --- | --- | --- | --- | --- | --- |
-| {{p<NN>-slug}} | {{DEVICE OR —}} | {{FORM OR —}} | {{MEDIUM OR —}} | {{ENERGY}} | {{ONE LINE}} |
+| {{p<NN>-slug}} | {{DEVICE OR —}} | {{FORM OR —}} | {{MEDIUM OR —}} | {{ENERGY}} | {{WHY A DRAW WAS REPLACED, OR —}} |
 
 ## Pitches
 
@@ -32,10 +32,12 @@ One block per pitch, in the order made. Status: active, set aside, or → film `
 
 Seed: {{FOUR FIELDS}}{{; combines p<NN> v<N> (<slots>) + p<NN> v<N> (<slots>)}}
 
-| Version | History entry | The user's note, in their words | Tag | Slots edited |
-| --- | --- | --- | --- | --- |
-| v1 | {{ENTRY ID}} | — (the first build) | — | — |
-| v{{N}} | {{ENTRY ID}} | "{{THE NOTE}}" | {{TAG}} | {{SLOTS}} |
+| Version | History entry | The user's note, in their words | Slots edited |
+| --- | --- | --- | --- |
+| v1 | {{ENTRY ID}} | — (the first build) | — |
+| v{{N}} | {{ENTRY ID}} | "{{THE NOTE}}" | {{SLOTS}} |
+
+Turned down: {{THE USER'S WORDS THAT TURN DOWN A SEED'S OPTION, AND THE OPTION, OR —}}
 
 ## Films
 
