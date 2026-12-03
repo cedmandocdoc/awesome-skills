@@ -1,9 +1,8 @@
-// capture-screens.mjs: walks a product's screens where HyperFrames' own capture can't reach them (a local
-// address, code that has to run, a state behind clicks, a size other than 1920 wide) and saves them into the
-// product kit (studying-product.md → 5. Gather the visuals). For each screen in capture.json it opens the
+// capture-screens.mjs: walks a product's screens from its own code (a static folder, or code that runs, a state
+// behind clicks, any size) and saves them into the product kit (studying-product.md → 5. Build the kit). For each screen in capture.json it opens the
 // product at the screen's viewport, takes the steps that reach its state, and writes:
 //   <out>/screens/<key>.png    a screenshot at the capture's scale (2 by default)
-//   <out>/screens/<key>.html   the screen as one static page, the source an artist rebuilds a moving part from:: every style inlined in <style>, its fonts and
+//   <out>/screens/<key>.html   the screen as one static page: every style inlined in <style> from its sheet's own source text, its fonts and
 //                              images saved to <out>/fonts and <out>/images, form values kept, canvases turned
 //                              into images, scripts removed
 //
@@ -197,10 +196,16 @@ function snapshotInPage() {
     try { rules = sheet.cssRules; } catch { return null; }
     return [...rules].map((r) => (r.styleSheet ? rulesOf(r.styleSheet) ?? (hrefs.push(r.styleSheet.href), "") : r.cssText)).join("\n");
   };
+  // A sheet's own source text first: the CSSOM loses a shorthand that uses var() when a longhand follows it
+  // (`font: var(--x); font-stretch: 110%` comes back as empty longhands).
+  const hasImport = (sheet) => { try { return [...sheet.cssRules].some((r) => r.styleSheet); } catch { return false; } };
   for (const s of [...document.styleSheets, ...(document.adoptedStyleSheets ?? [])]) {
     if (s.disabled) continue;
+    const own = s.ownerNode;
     const t = rulesOf(s);
-    if (t !== null) sheets.push({ text: t, base: s.href ?? document.baseURI });
+    if (own?.tagName === "STYLE" && own.textContent.trim() && !hasImport(s)) sheets.push({ text: own.textContent, base: document.baseURI });
+    else if (own?.tagName === "LINK" && s.href && !hasImport(s)) sheets.push({ href: s.href, text: t ?? "", base: s.href });
+    else if (t !== null) sheets.push({ text: t, base: s.href ?? document.baseURI });
     else if (s.href) hrefs.push(s.href);
   }
   for (const el of document.body.querySelectorAll("style, link[rel=stylesheet]")) el.remove();
@@ -269,15 +274,21 @@ async function capture(ctx, page, appUrl, sc) {
 
   const snap = await page.evaluate(snapshotInPage);
   let css = "";
-  for (const s of snap.sheets) css += `${await rewriteCss(ctx, s.text, s.base)}\n`;
-  for (const href of snap.hrefs) {
+  const source = async (href) => {
     try {
       const r = await ctx.request.get(href);
-      if (r.ok()) css += `${await rewriteCss(ctx, await r.text(), href)}\n`;
-      else missing.add(href);
-    } catch {
-      missing.add(href);
-    }
+      if (r.ok()) return await r.text();
+    } catch {}
+    return null;
+  };
+  for (const s of snap.sheets) {
+    const text = s.href ? (await source(s.href)) ?? s.text : s.text;
+    css += `${await rewriteCss(ctx, text, s.base)}\n`;
+  }
+  for (const href of snap.hrefs) {
+    const text = await source(href);
+    if (text === null) missing.add(href);
+    else css += `${await rewriteCss(ctx, text, href)}\n`;
   }
   let body = await replaceAsync(snap.body, /\b(src|poster)=(["'])(https?:[^"']+)\2/g, async (all, attr, q, u) => {
     const rel = await save(ctx, u.replace(/&amp;/g, "&"), false);

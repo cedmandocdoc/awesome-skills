@@ -112,7 +112,7 @@ What the study must know before any promotion is made, whatever the product is: 
 | Seller and ask | Who sells it; what is promoted and how it's framed (Promote); what is sold and what is shown (**Sold vs shown**); the offer, in the words the promotion says; the CTA and where it lands | yes | **Brief** |
 | Audience | Who exactly, and the cue that tells them it's for them; why they want it, in their own words, each with its source; what they use or do today instead | yes | **Study** |
 | What to show | Each moment the product does its job, before → after, step by step, with the visual each step uses | yes | **Study**, `kit/show.md` |
-| Visuals | The product as it really looks, for every step: captures or screenshots of software, photos or footage of a physical thing; its logo, its fonts and the images it uses | yes | `kit/` |
+| Visuals | The product's resources for every step, as hard copies (**Resources**) | yes | `kit/` |
 | Look | Its palette and type, and the one thing only this product has | yes | **Study**, `kit/design.md` |
 | Proof | Real proof (shipped work, consenting customers, measured results), and what is never claimed | no | **Brief**: Trust and proof |
 | Breadth | Other parts, modules or variants the film may show, and the fact they land | no | **Brief** |
@@ -120,10 +120,22 @@ What the study must know before any promotion is made, whatever the product is: 
 
 Each need is in one of three states: **filled** (with where it came from, or "assumed" when the user said to assume it), **missing**, or **conflict**.
 
-- The user or a wrapper skill may fill any need; the study fills the rest from what it was given and what it can find.
+- The user or a wrapper skill may fill any need; the study fills the rest from what it was given.
 - Every missing required need and every conflict is asked once, in one message, before anything is written. A missing optional need stays empty, and its slot stays open.
-- In a conflict the user's words win, then what the product itself shows (the running product, its captures, its photos), then what's written about it (its code, docs, site copy). Two inputs of one rank that disagree are asked.
-- A promotion shows the product: without visuals, the study stops and asks for them, and never draws or generates a stand-in.
+- In a conflict the user's words win, then what the product itself shows (the running product, its screens, its photos), then what's written about it (its code, docs, site copy). Two inputs of one rank that disagree are asked.
+
+#### Resources
+
+The study works only from the hard copies the user or a wrapper gives; it never fetches, generates or substitutes one.
+
+| Product | Required for each step of **What to show** and each **Breadth** item |
+| --- | --- |
+| Software: an app, a web app, a website | Its UI as code (HTML and CSS, or source the study runs after the user's go) with its fonts and images; or a screenshot of each screen |
+| A physical product | Photos or footage, and its packaging's font files when its type is shown |
+| A service | Photos or footage of it being done |
+| Every product | Its logo file, when it has one |
+
+The readback names every missing resource, step by step, and stops; one still missing after it is a blocker.
 
 #### Sold vs shown
 
@@ -142,29 +154,30 @@ About 1,500 words at most: the given fields as given, the rest short facts and t
 
 | Section | Holds |
 | --- | --- |
-| Frontmatter | `inputs` (each thing the study was given or found: a path, a URL, the user's words), `studied` (date) |
+| Frontmatter | `inputs` (each thing the study was given: a path, the user's words), `studied` (date) |
 | **Sheet** | Each need of **The study sheet**, its state, and where it came from |
 | **Brief** | The fields the user or a wrapper skill gives: Seller and ask, Proof, Breadth, Settings |
 | **Study** | What the study finds: the product, the audiences, what to show, the look |
 
 ### The product kit
 
-The product's real visuals and look, gathered by the study ([studying-product.md](./studying-product.md) → **5. Gather the visuals**). Every recipe after the study reads the product here, never its inputs:
+The product's real visuals and look, gathered by the study ([studying-product.md](./studying-product.md) → **5. Build the kit**). Every recipe after the study reads the product here, never its inputs:
 
 ```text
 kit/
   show.md                            # what to show: each step, the visual it uses, the detail or data it shows; then the breadth
   design.md                          # the product's look, DESIGN.md format, with its identity rows
-  captures/<name>/                   # HyperFrames' capture of a public page, as it writes it
-  screens/<key>.png                  # a screen of software, walked or given; <key>.html beside it when walked from a running web product
+  ui/<key>.html                      # a software screen as code: one self-contained page, its fonts and images in fonts/ and images/
+  screens/<key>.png                  # each software screen's screenshot, given or rendered from its code: what ui/ is checked against
   images/                            # photos, footage, the logo, the images the product uses; CREDITS.md
   fonts/                             # the product's fonts, with their licences
-  capture.json                       # the walk plan, when the study walked the product
+  capture.json                       # the render plan, when the study rendered screens from code
 ```
 
-- Every visual is the product's own: captured, walked, given by the user, or its maker's official files. Nothing is drawn or generated to stand in for the product.
-- Screenshots and footage stay as they are. The artist rebuilds only the part that moves, per HyperFrames (its `references/film.md` → **From a website** and `references/types/launch.md`).
-- Walk or capture again when the product changes.
+- Every file comes from the resources (**Resources**).
+- A software product is shown from `ui/`: its code copied with its fonts, images, styles and themes; or, from screenshots only, written to match them side by side, showing only what they show. A film of it renders at 4K of its ratio.
+- Screenshots, photos and footage are never enlarged past their pixels.
+- Build the kit again when the product changes.
 
 ### The direction
 
@@ -236,7 +249,7 @@ The artist makes every film with the hyperframes skill, as written: its story, s
 | `direction.md`, the user's words as written | The person's request: it follows their script, storyboard or reference, and uses their copy word for word |
 | A `design.md` at the project's root, only when Look is set to one | The project's design spec: its colours and fonts are fixed |
 | A reference video | "From a reference": its grammar, never its content |
-| The product kit: its captures, screenshots, photos and footage | The person's own material: the real product first |
+| The product kit: its UI code, screenshots, photos and footage | The person's own material: the real product first |
 | The user's track, the full download | The person's own track: it cuts and mixes it by its own sound rules |
 | The voice-over's picked takes | The person's own recording: it transcribes and places them, and the voice is the clock |
 | "No stops" | Its no-stops mode: it builds its own pick and names the other storylines |
@@ -340,7 +353,7 @@ The seller's constants, from the Brief's **Brand kit**, the same in every promot
 
 | Ingredient | Source |
 | --- | --- |
-| The product | The product kit (**The product kit**): its captures, screenshots, photos and footage, used by HyperFrames' rules; a part rebuilt only where it moves |
+| The product | The product kit (**The product kit**): its UI code, photos and footage, used by HyperFrames' rules |
 | Music | A Pixabay track the user picks and downloads while logged in, so the licence sits on their account; the agent never downloads it ([picking-track.md](./picking-track.md)). Or none |
 | Voice | ElevenLabs through text-to-speech, directed by the film's artist ([directing-voice.md](./directing-voice.md)); paid |
 | Sound effects, mixing | HyperFrames' own, through media-use's local tools: its bundled effects and Openverse (CC0, or CC BY with credit), its volume lanes, ducking and loudness |
