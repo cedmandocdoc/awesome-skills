@@ -2,11 +2,11 @@
 
 ## Overview
 
-**Authoring mode.** Studies any product (an app, a website, a physical product, a service) into `product.md` and the product kit, from whatever the user gives: its code, a URL, its name, screenshots, a recording, photos, documents, their own words. It fills **The study sheet**, asks once for what's missing or in conflict, and gathers the product's real visuals with HyperFrames' own capture, or by walking the product when HyperFrames' capture can't reach it. A re-study starts from the sheet in `product.md`.
+**Authoring mode.** Studies any product (an app, a website, a physical product, a service) into `product.md` and the product kit, from the hard copies the user gives: its code, screenshots, a recording, photos, documents, their own words. It fills **The study sheet**, asks once for what's missing or in conflict, and copies the product's resources into the kit. A re-study starts from the sheet in `product.md`.
 
 ## Prerequisites
 
-Per [promotion-contract.md](./promotion-contract.md) → **Output layout**, **Products and promotions**, **Resolve promotions root**, **The study sheet**, **product.md**, **The product kit**, **HyperFrames** → **Running the CLI**, **Honesty rules**.
+Per [promotion-contract.md](./promotion-contract.md) → **Output layout**, **Products and promotions**, **Resolve promotions root**, **The study sheet**, **Resources**, **product.md**, **The product kit**, **HyperFrames** → **Running the CLI**, **Honesty rules**.
 
 ## Guidelines
 
@@ -21,9 +21,7 @@ List everything the user or a wrapper gave in frontmatter `inputs`, and read eac
 | Input | Can fill |
 | --- | --- |
 | The user's words, a wrapper's brief | Any need |
-| Code | Product, What to show, Look, Visuals (when it runs), its sample data |
-| A URL | Product, Visuals, Look, and its own published facts for Proof |
-| A product's name alone | Its official site, found by web search, then read as a URL |
+| Code | Product, What to show, Look, Visuals (its UI copied; its screens rendered after the user's go), its sample data |
 | Screenshots, a recording, photos, footage | Visuals, What to show, Look |
 | Documents: a brief, a deck, a design doc, packaging or menu copy | Product, Seller and ask, What to show, Look |
 
@@ -37,10 +35,10 @@ Fill each need of **The study sheet** from the best input, by its conflict rule,
 2. **Seller and ask:** the seller; Promote; Sold vs shown ([promotion-contract.md](./promotion-contract.md) → **Sold vs shown**); the offer in the words the promotion says, its terms left to the conversation; the CTA and where it lands (a message, a site, a store, a shop).
 3. **Audience,** 1–2 groups that each want the product for one reason:
    - who exactly, their own label, and the cue that tells them it's for them ("for clinic owners"), which matters when the product's own customers might read the film as being for them;
-   - why they want it, in their own words: quotes written or spoken by the audience itself (posts, comments, reviews, forums, interviews the user supplies), each with its source URL; an idea root's checked quotes are copied, with no further search; a figure seen only in a search snippet is marked so; none found → said so;
+   - why they want it, in their own words: quotes written or spoken by the audience itself, from the inputs (an idea root's checked quotes, posts, reviews or interviews the user supplies), each with its source; none given → said so;
    - what they use or do today instead, and what it costs them.
 4. **What to show:** each moment the product does its job, before → after, step by step, each step with the visual it needs. Only what the product really does or has.
-5. **Proof, Breadth, Settings:** as given. Proof is real only and never searched for beyond the product's own published facts. Settings, each empty when not given:
+5. **Proof, Breadth, Settings:** as given. Proof is real only, from the inputs. Settings, each empty when not given:
 
    | Setting | Holds |
    | --- | --- |
@@ -57,27 +55,26 @@ Fill each need of **The study sheet** from the best input, by its conflict rule,
 
 ### 4. Read back the sheet
 
-Once, before anything is written, in one message: each need with its state and where it came from, the visual planned for each step and where it will come from (**5. Gather the visuals**), every missing required need and every conflict as a question, and the go to run any code (its command, folder and URL). "Assume it" fills a need as assumed, except Visuals, which are never assumed or drawn. Stop until the user answers.
+Once, before anything is written, in one message: each need with its state and where it came from, the resource for each step and how it goes into the kit (**5. Build the kit**), every missing resource ([promotion-contract.md](./promotion-contract.md) → **Resources**), missing required need and conflict as a question, and the go to run any code (its command, folder and URL). "Assume it" fills a need as assumed, except Visuals, which are never assumed or drawn. Stop until the user answers.
 
-### 5. Gather the visuals
+### 5. Build the kit
 
-One visual for each step of **What to show** and each **Breadth** item, the product's own, into `kit/` ([promotion-contract.md](./promotion-contract.md) → **The product kit**):
+Into `kit/` ([promotion-contract.md](./promotion-contract.md) → **The product kit**), from the resources only:
 
-| Given | How | Into |
-| --- | --- | --- |
-| A public page | `hf capture <url> -o kit/captures/<name> --json --skip-vision`, run in the root, per HyperFrames (its hyperframes-cli `references/init-and-scaffold.md` → **capture**, and hyperframes' `references/film.md` → **From a website**). A non-zero exit, `ok: false` or a `BLOCKED.md` is a hard stop: take nothing from it, retry once into a new folder, then ask for screenshots | `captures/` |
-| A state behind clicks, a size other than 1920 wide, code that runs, or a local address, which HyperFrames' capture can't open | Walk it with [`../scripts/capture-screens.mjs`](../scripts/capture-screens.mjs) (its plan in `kit/capture.json`, format at the script's head): code runs only after the user's go on the command, which a static folder doesn't need; sample data only, never a real account or customer data; a page behind a sign-in only with an account the user gives | `screens/` |
-| Screenshots, photos | Copied as given | `screens/`, `images/` |
-| A recording, footage | Copied; a frame of each step pulled with ffmpeg | `images/`, `screens/` |
-| The logo | The maker's own file, from the inputs or its site, else media-use's logo resolve; never redrawn | `images/` |
-| The fonts | The product's own files (a capture keeps its `@font-face` rules in `extracted/page.html`), else the nearest free match, marked assumed | `fonts/` |
+| Given | Into |
+| --- | --- |
+| UI code that is static HTML and CSS | Copied as it is into `ui/`, with its fonts, images, styles and themes; its screenshots rendered with [`../scripts/capture-screens.mjs`](../scripts/capture-screens.mjs) (its plan in `kit/capture.json`, format at the script's head) |
+| UI source that has to run | Run after the user's go, sample data only, each screen walked with the same script into `screens/` and copied into `ui/` from its `.html` |
+| Screenshots only | Copied into `screens/`; each screen written into `ui/` to match its screenshot side by side: only what it shows, in the product's own fonts and images |
+| Photos, a recording, footage | Copied into `images/`; a frame of each step pulled with ffmpeg into `screens/` |
+| The logo, the fonts | The product's own files, into `images/` and `fonts/` |
 
 Then:
 
-1. Look at every visual. Redo what shows a spinner, an error, an empty state, a cookie banner or the wrong data; a step no visual can show is asked for, as in the readback.
-2. Write `kit/show.md`: each moment of **What to show**, its steps in order, each step's visual and the detail or data it shows; then the breadth.
-3. Write `kit/design.md` (DESIGN.md format: frontmatter colours and typography, then identity rows): the product's own design doc where it has one; else from a capture's `extracted/design-styles.json` and tokens, by HyperFrames' brand-token rules (its `references/film.md` → **From a website**); else read from the visuals.
-4. Record each visual's source in `images/CREDITS.md`: the file, where it came from, and its licence, or "the user's own".
+1. Check each `ui/` page against its screenshot: same labels, values, colours, type and layout. Redo what differs, or what shows a spinner, an error, an empty state or the wrong data.
+2. Write `kit/show.md`: each moment of **What to show**, its steps in order, each step's `ui/` page or visual and the detail or data it shows; then the breadth.
+3. Write `kit/design.md` (DESIGN.md format: frontmatter colours and typography, then identity rows): the product's own design doc where it has one; else from its code's styles; else read from the visuals.
+4. Record each file's source in `images/CREDITS.md`: the file, the resource it came from, and its licence, or "the user's own".
 
 ### 6. Read the look
 

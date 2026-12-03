@@ -3,6 +3,7 @@
 // another, with the command making-film.md → 9 uses:
 //   npx --yes hyperframes@<the folder's pin> render --quality delivery -o renders/<NN-slug>-<ratio>.mp4,
 //   and -c <name>.html -o renders/<NN-slug>-<name>-<ratio>.mp4 for each further root composition
+//   (with --resolution <ratio>-4k when the root's product kit holds ui/, a software product's UI as code)
 //
 //   node render-promotions.mjs [<target>…] [--missing] [--list]
 //
@@ -92,18 +93,21 @@ function hyperframesOf(dir) {
 }
 
 // The commands one promotion renders with, run in its folder.
+const UHD = { "16x9": "landscape-4k", "9x16": "portrait-4k", "1x1": "square-4k" };
 function plan(p) {
   const hf = hyperframesOf(p.dir), outs = [], runs = [];
-  const add = (file, out) => {
+  const ui = fs.existsSync(path.join(path.dirname(p.dir), "kit", "ui"));
+  const add = (file, out, ratio) => {
     outs.push(out);
-    runs.push(["npx", ["--yes", hf, "render", ...(file === "index.html" ? [] : ["-c", file]), "--quality", "delivery", "-o", out]]);
+    const res = ui && UHD[ratio] ? ["--resolution", UHD[ratio]] : [];
+    runs.push(["npx", ["--yes", hf, "render", ...(file === "index.html" ? [] : ["-c", file]), "--quality", "delivery", ...res, "-o", out]]);
   };
   const master = ratioOf(path.join(p.dir, "index.html"));
   if (!master) throw new Error("index.html has no data-width and data-height on its root composition");
-  add("index.html", `renders/${p.slug}-${master}.mp4`);
+  add("index.html", `renders/${p.slug}-${master}.mp4`, master);
   for (const f of fs.readdirSync(p.dir).filter((f) => f.endsWith(".html") && f !== "index.html").sort()) {
     const ratio = ratioOf(path.join(p.dir, f));
-    if (ratio) add(f, `renders/${p.slug}-${f.slice(0, -5)}-${ratio}.mp4`);
+    if (ratio) add(f, `renders/${p.slug}-${f.slice(0, -5)}-${ratio}.mp4`, ratio);
   }
   return { what: outs.join(", "), runs };
 }
