@@ -32,7 +32,7 @@ description: >-
   only when the user names this skill (`/building-promotion`,
   `$building-promotion`, or "building-promotion"), or references a file under
   a marked promotions root (`@promotions/product.md`).
-version: 11.0.0
+version: 11.0.1
 ---
 
 # Building Promotion
@@ -49,7 +49,7 @@ version: 11.0.0
 | Subagents | user | optional | Make or change a video | The harness offers a subagent tool | Run in a harness with subagents, such as Claude Code; without one, the main agent builds each pitch in turn |
 | Node.js 22.19+ | user | required | Study, Make or change a video, Render | `node --version` reports 22.19 or later | https://nodejs.org |
 | ffmpeg | user | required | Make or change a video, Render | `ffmpeg -version` succeeds | https://ffmpeg.org/download.html |
-| [hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes), [hyperframes-registry](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry), [media-use](https://github.com/heygen-com/hyperframes/tree/main/skills/media-use) | user | required | Study, Make or change a video | Each found per [promotion-contract.md](references/promotion-contract.md) → **Discover dependency skill**, and `<hyperframes>/scripts/plugin-cli.mjs` exists | `npx hyperframes skills update`, which the user runs |
+| [hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes), [hyperframes-registry](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry), [media-use](https://github.com/heygen-com/hyperframes/tree/main/skills/media-use) | user | required | Study, Make or change a video | Each found per [promotion-contract.md](references/promotion-contract.md) → **Discover dependency skill**, and `<hyperframes>/scripts/plugin-cli.mjs` exists | `npx hyperframes skills update`, which the user runs; it installs them user-level by design; never copy them into a project, where a project copy wins discovery and the command never updates it |
 | HyperFrames up to date | user | optional | Make or change a video | `node <hyperframes>/scripts/plugin-cli.mjs skills check` reports the skills up to date | Tell the user to run `npx hyperframes skills update`; the run carries on with what's installed |
 | [text-to-speech](https://github.com/elevenlabs/skills/tree/main/text-to-speech), [setup-api-key](https://github.com/elevenlabs/skills/tree/main/setup-api-key) | user | optional | Make or change a video | Each found per [promotion-contract.md](references/promotion-contract.md) → **Discover dependency skill** | `npx skills add elevenlabs/skills --skill text-to-speech --skill setup-api-key`; needed for a voiced promotion |
 | `.env` ignored | auto | required | Make or change a video | Root `.gitignore` lists `.env` | Add `.env` to root `.gitignore` (create when missing) |

@@ -84,7 +84,7 @@ These external skill collections pair well with skills in this catalog. Most ins
 | [vercel/turborepo](https://github.com/vercel/turborepo) — `turborepo` | `npx skills add vercel/turborepo --skill turborepo` | [`managing-monorepo`](skills/managing-monorepo/), [`composing-react-native-application`](skills/composing-react-native-application/) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`deploying-supabase-application`](skills/deploying-supabase-application/) |
 | [expo/skills](https://github.com/expo/skills) — `expo-dev-client` | `npx skills add expo/skills --skill expo-dev-client` | [`building-react-native-application`](skills/building-react-native-application/), [`composing-react-native-application`](skills/composing-react-native-application/) |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — `hyperframes`, `hyperframes-registry`, `media-use` | `npx hyperframes skills update` | [`building-promotion`](skills/building-promotion/) |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — `hyperframes`, `hyperframes-registry`, `media-use` | `npx hyperframes skills update` (installs user-level, never into a project) | [`building-promotion`](skills/building-promotion/) |
 | [elevenlabs/skills](https://github.com/elevenlabs/skills) — `text-to-speech`, `setup-api-key` | `npx skills add elevenlabs/skills --skill text-to-speech --skill setup-api-key` | [`building-promotion`](skills/building-promotion/) |
 
 Examples:
