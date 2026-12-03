@@ -8,7 +8,7 @@ for: "{{round | p<NN>-slug | NN-slug}}"
 
 # Direction — {{ROUND N | PITCH | FILM}}
 
-Each slot: its state (`set`, `lean` or `open`), its owner (`you`, `reference`, `brand`, `house`, `seed` or `artist`), then the words, quoted as given. A note adds a dated line under its slot; the newest wins.
+Each slot: its state (`set`, `lean` or `open`), its owner (`you`, `reference`, `brand`, `seed` or `artist`), then the words, quoted as given. A note adds a dated line under its slot; the newest wins.
 
 ## Request
 

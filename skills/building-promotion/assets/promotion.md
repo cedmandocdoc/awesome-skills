@@ -18,27 +18,21 @@ format: video
 
 ## Versions
 
-| Version | Render | History entry | The user's words → tag | Slots edited | Comments |
-| --- | --- | --- | --- | --- | --- |
-| v1 | {{RENDER}} | {{ENTRY ID}} | — | — | `comments.md` → v1 |
-| v{{N}} | {{RENDER}} | {{ENTRY ID}} | "{{THEIR WORDS}}" → {{TAG}} | {{SLOTS}} | `comments.md` → v{{N}} |
+| Version | Render | History entry | The user's words | Slots edited |
+| --- | --- | --- | --- | --- |
+| v1 | {{RENDER}} | {{ENTRY ID}} | — | — |
+| v{{N}} | {{RENDER}} | {{ENTRY ID}} | "{{THEIR WORDS}}" | {{SLOTS}} |
 
 ## Music
 
 - Track: "{{TITLE}}" by {{UPLOADER}}, {{PAGE URL}}; labels: {{CONTENT ID / AI / NONE}}; bank file {{NAME}}
-- Grid: {{BPM}} BPM, downbeat offset {{S}} s (verified at the drop)
-- Cut: {{SOURCE SECONDS AND BARS → FILM SECONDS}}; ending: {{HOW IT ENDS}}
 
 ## Voice
 
-A voiced film only.
+A voiced film only, from the artist's card.
 
 - Casting line: {{LANGUAGE, ACCENT, REGISTER, AGE, WARMTH ↔ AUTHORITY}}
 - Voice: {{VOICE ID}}, {{MODEL}}, {{SETTINGS}}, because {{WHY}}
-
-| Line | Takes | Pick | Onset (measured) |
-| --- | --- | --- | --- |
-| {{ID}} | {{TAKE FILES}} | {{TAKE}} | {{S}} |
 
 ## Paid calls
 
@@ -55,4 +49,3 @@ Cost table approved {{DATE}}: {{CALLS}} ≈ {{CREDITS}} credits, or none
 | {{PATH}} | {{RATIO}} | {{RENDER, OR ITS ROOT COMPOSITION}} |
 | {{COVER PNG}} | {{RATIO}} | Frame 0 |
 | {{CAPTIONS .srt}} | — | The voiced lines |
-| {{M&E STEM}} | — | Music and effects, no voice |

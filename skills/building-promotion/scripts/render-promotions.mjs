@@ -1,28 +1,23 @@
 #!/usr/bin/env node
 // building-promotion: renders the delivered set of existing promotions into each one's renders/, one after
-// another, with the commands creating-still.md → 6 and making-film.md → 10 use:
-//   a still   node render-still.mjs frames/*.html --out renders   (the folder's own copy: a PNG and a JPEG per
-//             frame and ratio, and thumbs/)
-//   a video   npx --yes hyperframes@<the folder's pin> render --quality delivery -o renders/<NN-slug>-<ratio>.mp4,
-//             and -c <name>.html -o renders/<NN-slug>-<name>-<ratio>.mp4 for each further root composition
+// another, with the command making-film.md → 9 uses:
+//   npx --yes hyperframes@<the folder's pin> render --quality delivery -o renders/<NN-slug>-<ratio>.mp4,
+//   and -c <name>.html -o renders/<NN-slug>-<name>-<ratio>.mp4 for each further root composition
 //
-//   node render-promotions.mjs [<target>…] [--missing] [--stills | --videos] [--list]
+//   node render-promotions.mjs [<target>…] [--missing] [--list]
 //
 // Run from the repository. Every promotions root in it is in scope (index.md with the building-promotion
 // marker); a target narrows that: a root or promotion folder (promotions/, promotions/01-one-photo), or an id,
 // <root folder>/<NN-slug>, or its start (crew-payroll, crew-payroll/01). --missing keeps only the promotions
-// with nothing rendered yet, --stills or --videos one format, and --list prints the plan and renders nothing.
-// It writes only into renders/. A still whose frames fail render-still.mjs's checks is still rendered, and
-// its issues are listed at the end.
+// with nothing rendered yet, and --list prints the plan and renders nothing. It writes only into renders/.
 
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AUTHOR = "d5c5849b-3fed-4204-a7a1-d245dcf86d09";
-const FLAGS = ["--missing", "--stills", "--videos", "--list", "--help"];
+const FLAGS = ["--missing", "--list", "--help"];
 
 const fail = (msg) => {
   console.error(msg);
@@ -60,7 +55,7 @@ function roots(dir = REPO, depth = 0, out = []) {
   return out;
 }
 
-// Every <NN-slug>/ folder with a promotion.md, and its format.
+// Every <NN-slug>/ folder with a promotion.md, and whether it is a HyperFrames project.
 function scan() {
   const out = [];
   for (const root of roots()) {
@@ -68,7 +63,7 @@ function scan() {
       const dir = path.join(root, e.name);
       if (!e.isDirectory() || !/^\d{2}-/.test(e.name) || !fs.existsSync(path.join(dir, "promotion.md"))) continue;
       const has = (f) => fs.existsSync(path.join(dir, f));
-      const format = has("frames") ? "still" : has("hyperframes.json") && has("index.html") ? "video" : null;
+      const format = has("hyperframes.json") && has("index.html") ? "video" : null;
       out.push({ id: `${path.basename(root)}/${e.name}`, slug: e.name, dir, format });
     }
   }
@@ -98,13 +93,6 @@ function hyperframesOf(dir) {
 
 // The commands one promotion renders with, run in its folder.
 function plan(p) {
-  if (p.format === "still") {
-    const pages = fs.readdirSync(path.join(p.dir, "frames")).filter((f) => f.endsWith(".html")).sort().map((f) => `frames/${f}`);
-    if (!pages.length) throw new Error("frames/ has no pages");
-    const own = path.join(p.dir, "render-still.mjs");
-    const script = fs.existsSync(own) ? "render-still.mjs" : path.join(HERE, "render-still.mjs");
-    return { what: `${pages.length} frame${pages.length > 1 ? "s" : ""}`, runs: [["node", [script, ...pages, "--out", "renders"]]] };
-  }
   const hf = hyperframesOf(p.dir), outs = [], runs = [];
   const add = (file, out) => {
     outs.push(out);
@@ -120,14 +108,12 @@ function plan(p) {
   return { what: outs.join(", "), runs };
 }
 
-// One command. A still prints a pass/FAIL line per frame and keeps its JSON report; a video shows one progress
-// line from HyperFrames' @hf-progress events and keeps the rest of its log, printing its tail only on a failure.
+// One command. It shows one progress line from HyperFrames' @hf-progress events and keeps the rest of its log,
+// printing its tail only on a failure.
 function run(p, [cmd, args]) {
   return new Promise((resolve) => {
-    const video = p.format === "video";
-    const child = spawn(cmd, args, { cwd: p.dir, stdio: ["ignore", "pipe", video ? "pipe" : "inherit"] });
-    let stdout = "",
-      tail = [],
+    const child = spawn(cmd, args, { cwd: p.dir, stdio: ["ignore", "pipe", "pipe"] });
+    let tail = [],
       pct = -1,
       partial = "";
     const progress = (n) => {
@@ -152,23 +138,13 @@ function run(p, [cmd, args]) {
         }
       }
     };
-    if (video) {
-      child.stdout.on("data", onVideo);
-      child.stderr.on("data", onVideo);
-    } else child.stdout.on("data", (b) => (stdout += b));
-    child.on("error", (e) => resolve({ code: 2, error: e.message, issues: [] }));
+    child.stdout.on("data", onVideo);
+    child.stderr.on("data", onVideo);
+    child.on("error", (e) => resolve({ code: 2, error: e.message }));
     child.on("close", (code) => {
-      if (video && pct >= 0 && process.stdout.isTTY) process.stdout.write("\n");
-      if (video && code !== 0) console.log(tail.join("\n"));
-      let issues = [];
-      if (!video && code === 1) {
-        try {
-          issues = JSON.parse(stdout).flatMap((r) => r.issues.map((i) => `${path.basename(r.page)}: ${i}`));
-        } catch {
-          // no report: the summary says the checks failed
-        }
-      }
-      resolve({ code, issues });
+      if (pct >= 0 && process.stdout.isTTY) process.stdout.write("\n");
+      if (code !== 0) console.log(tail.join("\n"));
+      resolve({ code });
     });
   });
 }
@@ -186,9 +162,8 @@ if (targets.length) {
   if (unknown.length) fail(`No promotion matches ${unknown.join(", ")}`);
   picked = picked.filter((p) => targets.some((t) => match(p, t)));
 }
-for (const p of picked.filter((x) => !x.format)) console.log(`skip ${p.id}: neither a still (frames/) nor a video (hyperframes.json and index.html)`);
+for (const p of picked.filter((x) => !x.format)) console.log(`skip ${p.id}: not a HyperFrames project (hyperframes.json and index.html)`);
 picked = picked.filter((p) => p.format);
-if (flags.has("--stills") !== flags.has("--videos")) picked = picked.filter((p) => p.format === (flags.has("--stills") ? "still" : "video"));
 if (flags.has("--missing")) picked = picked.filter((p) => !rendered(p.dir));
 
 const jobs = picked.map((p) => {
@@ -202,44 +177,38 @@ if (!jobs.length) {
   console.log("Nothing to render.");
   process.exit(0);
 }
-const videos = jobs.filter((j) => j.p.format === "video").length;
-console.log(`${jobs.length} promotion${jobs.length > 1 ? "s" : ""} to render (${jobs.length - videos} still, ${videos} video):`);
-for (const { p, job, error } of jobs) console.log(`  ${p.format.padEnd(5)}  ${p.id}  ${error ? `· can't: ${error}` : `→ ${job.what}`}`);
+console.log(`${jobs.length} promotion${jobs.length > 1 ? "s" : ""} to render:`);
+for (const { p, job, error } of jobs) console.log(`  ${p.id}  ${error ? `· can't: ${error}` : `→ ${job.what}`}`);
 if (flags.has("--list")) process.exit(0);
-if (videos) {
-  try {
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-  } catch {
-    fail("A video render needs ffmpeg: https://ffmpeg.org/download.html");
-  }
+try {
+  execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+} catch {
+  fail("A render needs ffmpeg: https://ffmpeg.org/download.html");
 }
 
 const results = [];
 for (const [i, { p, job, error }] of jobs.entries()) {
   if (error) {
-    results.push({ p, ok: false, note: error, issues: [] });
+    results.push({ p, ok: false, note: error });
     continue;
   }
-  console.log(`\n[${i + 1}/${jobs.length}] ${p.id} (${p.format})`);
+  console.log(`\n[${i + 1}/${jobs.length}] ${p.id}`);
   const started = Date.now();
   let ok = true,
-    note = job.what,
-    issues = [];
+    note = job.what;
   for (const r of job.runs) {
     const res = await run(p, r);
-    issues = issues.concat(res.issues);
-    if (res.code === 0 || (p.format === "still" && res.code === 1)) continue;
+    if (res.code === 0) continue;
     ok = false;
     note = res.error ?? `${r[1].at(-1)}: exited with code ${res.code}`;
     break;
   }
-  results.push({ p, ok, note, issues, secs: Math.round((Date.now() - started) / 1000) });
+  results.push({ p, ok, note, secs: Math.round((Date.now() - started) / 1000) });
 }
 
 console.log("\nDone:");
 for (const r of results) {
-  console.log(`  ${(!r.ok ? "FAILED" : r.issues.length ? "checks" : "ok").padEnd(6)}  ${r.p.id}  ${r.note}${r.secs != null ? `  (${r.secs}s)` : ""}`);
-  for (const issue of r.issues) console.log(`            ${issue}`);
+  console.log(`  ${(r.ok ? "ok" : "FAILED").padEnd(6)}  ${r.p.id}  ${r.note}${r.secs != null ? `  (${r.secs}s)` : ""}`);
 }
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed} rendered${failed ? `, ${failed} failed` : ""}.`);
