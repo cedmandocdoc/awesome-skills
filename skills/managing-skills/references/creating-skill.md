@@ -20,7 +20,7 @@ Per [skill-contract.md](./skill-contract.md) → **Resolve target skill**, **Nam
 
 ### 3. Plan structure first
 
-Before writing prose, outline files and headings: references by [skill-contract.md](./skill-contract.md) → **Kind map**, formats by [lean-contract.md](./lean-contract.md) → **Content shape**. With skill dependencies, plan the contract's copy of [setup-contract.md](./setup-contract.md) → **Discover dependency skill**.
+Before writing prose, outline files and headings: references by [skill-contract.md](./skill-contract.md) → **Kind map**, formats by [lean-contract.md](./lean-contract.md) → **Content shape**. For a guide built on a library or service, read its official sources first and plan it per [skill-contract.md](./skill-contract.md) → **Official sources**. With skill dependencies, plan the contract's copy of [setup-contract.md](./setup-contract.md) → **Discover dependency skill**.
 
 ### 4. Write files
 

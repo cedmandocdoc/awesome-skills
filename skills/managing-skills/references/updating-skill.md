@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Authoring mode.** Amends an existing skill to match the contracts, lean it, or both. Leanness is always in scope. Every behavioral instruction in the original survives unless the user asks to drop it.
+**Authoring mode.** Amends an existing skill to match the contracts, lean it, or both. Leanness is always in scope. Every behavioral instruction in the original survives, here or in a listed official source, unless the user asks to drop it.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ A `SKILL.md` in an older layout maps onto **Setup**, **Workflow**, **Recipes**:
 
 ### 4. Rewrite and verify
 
-Write the result. Check it against the inventory: every kept instruction present exactly once. Re-run [skill-contract.md](./skill-contract.md) → **Checklist** and the category scan on every edited file; a finished amend yields no findings.
+Write the result. Check it against the inventory: every kept instruction present exactly once, and every one left to an official source found in the sections its row names. Re-run [skill-contract.md](./skill-contract.md) → **Checklist** and the category scan on every edited file; a finished amend yields no findings.
 
 ### 5. Confirm to the user
 

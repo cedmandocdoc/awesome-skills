@@ -19,6 +19,7 @@ A line earns its place when removing it would change what the agent does. Apply 
 | Negative redundancy | Negative reconfirmation of a positive rule — "Do only X, Y, Z. Do not do A, B, C." | A "do not" clause whose content is already excluded by the positive rule. Keep the negative only when the exception is easy to miss or safety-critical |
 | Motivational filler | Encouragement or importance claims that carry no instruction | "This is critical!", "Remember, quality matters", "Always strive for excellence" |
 | Commentary | Narration about the document or its authoring rationale | "This section explains…", "We chose this approach because…", meta-notes to the reader |
+| Restated source | Repeats what a source in the **Official sources** table already says | A rule outside the four kinds in [skill-contract.md](./skill-contract.md) → **Official sources**, a general usage sample of the library. Open the source to confirm |
 | Duplicate phrases | Verbatim or near-verbatim phrase repetition | Same sentence in Overview and Guidelines, the same qualifier appended to every bullet |
 
 ### Finding scope

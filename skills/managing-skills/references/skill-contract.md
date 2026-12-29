@@ -152,7 +152,7 @@ Omit optional sections that do not apply. Other top-level sections are not used.
 | **Setup** | Optional | Bootstrap inside a convention or configuring guide — install packages, minimum config, env vars — or a contract's root initialization that a `SKILL.md` → **Setup** row links to. |
 | **Examples** | Optional | Copy-paste samples: code, config snippets, filled templates, report formats. |
 | **Related** | Optional | Links to other references or `assets/` in the **same skill** only. |
-| **References** | Optional | External platform or spec URLs (official docs, API docs, third-party specifications). |
+| **References** | Optional | External platform or spec URLs (official docs, API docs, third-party specifications) that no **Official sources** table lists. |
 
 ### Mode line
 
@@ -189,14 +189,43 @@ Use only what the reference needs:
 | Discovery | `discovering-` | When to run | — | Numbered discovery phases + checklist | — | Path/command samples | — | — |
 | Configuring | `configuring-` | Platform + goal | Dashboard/repo state | Settings tables, field reference | Install, minimum config | Filled settings examples | — | Platform docs |
 | Troubleshooting | `troubleshooting-` | When to use | — | Phase groups + symptom tables | — | Debug commands (optional) | — | Platform docs |
-| Convention / guide | `managing-`, `creating-*` (framework) | What this guide covers | Required reading | Rules, placement, naming, trees | Install / bootstrap | Code samples | Linked refs | External docs (optional) |
+| Convention / guide | `managing-`, `creating-*` (framework) | What this guide covers | Required reading, **Official sources** table | Rules, placement, naming, trees | Install / bootstrap | Code samples | Linked refs | — |
+
+### Official sources
+
+For a guide built on a library or service.
+
+**Prerequisites** lists its official sources in a table, under the line "Read these official sources first. The rules below win where they differ."
+
+| Column | Holds |
+| --- | --- |
+| Source | Link, or path inside the installed package. First that exists: official agent skill, docs shipped in the package, Markdown version of the docs page, docs page |
+| Read | The sections to open, or "All" |
+| When | The part of the task that needs it, or "Always" |
+
+An official skill the user installs is also a `SKILL.md` → **Setup** row.
+
+**Guidelines** holds only these kinds of rule:
+
+| Kind | Holds |
+| --- | --- |
+| Choice | The one way to use where the source allows several |
+| Exception | A rule that differs from the source, written as `Exception to <source>:` with its reason |
+| Connection | How two libraries join, when neither source shows it |
+| Trap | What goes wrong when following the source or the obvious way |
+
+**Examples** shows this skill's own files:
+
+- Each example is a whole file that has been run, with its path as the heading.
+- Every file it imports from this skill's layout is shown too, or named with the guide that owns it.
+- General usage of the library stays in the source.
 
 ### Cross-links
 
 - Recipe → contract: **Prerequisites** or step 1 in **Guidelines**
 - Recipe → asset: `[../assets/plan.md](../assets/plan.md)` from a Guidelines step
 - In-skill navigation: **Related**
-- External URLs: **References**, or inline where a step needs them
+- External URLs: **Official sources** table, **References**, or inline where a step needs them
 
 ### Reference skeleton
 
@@ -266,6 +295,7 @@ A user may install one skill without the rest of the catalog. In-skill markdown 
 - [ ] `skills/<name>/agents/openai.yaml` present and aligned with `name` / `description`
 - [ ] Reference files use kebab-case filenames and verb prefixes; body uses Overview → Prerequisites → Guidelines → Setup → Examples → Related → References (omit empty sections)
 - [ ] `SKILL.md` has exactly **Setup** → **Workflow** → **Recipes** under the title; no other sections or subsections
+- [ ] Guides built on a library or service follow **Official sources**
 - [ ] **Workflow** steps 1 and 3 are verbatim; step 2 links every contract; boundaries hold for every recipe
 - [ ] Every reference is reachable from **Setup**, **Recipes**, Workflow step 2, or another reference
 - [ ] No relative path links to other skills under `skills/`. Dependency skills use GitHub URLs; this catalog also uses `name` + `id` discovery
