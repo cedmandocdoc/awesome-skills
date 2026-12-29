@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check skills/ against the mechanical rules of managing-skills/references/skill-contract.md.
+"""Check skills/ against the catalog rules in AGENTS.md and the structure of managing-skills.
+
+Accepts skills written before managing-skills 5.0.0: a Setup section that says "None.", and
+references with Setup, Related, or References sections and no Check.
 
 Usage: python3 scripts/lint-skills.py [skill-name ...]
 Exits 1 when any error is found.
@@ -18,7 +21,7 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 INLINE_CODE = re.compile(r"`[^`]*`")
 SKILL_SECTIONS = ["Setup", "Workflow", "Recipes"]
-REFERENCE_SECTIONS = ["Overview", "Prerequisites", "Guidelines", "Setup", "Examples", "Related", "References"]
+REFERENCE_SECTIONS = ["Overview", "Prerequisites", "Guidelines", "Setup", "Examples", "Check", "Related", "References"]
 
 errors = []
 
@@ -36,9 +39,9 @@ def frontmatter(text):
         return None, text
     fields = {}
     for line in text[4:end].splitlines():
-        m = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
+        m = re.match(r"^([A-Za-z][\w-]*|  version):\s*(.*)$", line)
         if m:
-            fields[m.group(1)] = m.group(2).strip().strip("'\"")
+            fields[m.group(1).strip()] = m.group(2).strip().strip("'\"")
     return fields, text[end + 5:]
 
 
@@ -91,8 +94,8 @@ def check_skill_md(skill):
     if len(titles) != 1:
         error(path, f"expected one '# ' title, found {len(titles)}")
     sections = headings(body, 2)
-    if sections != SKILL_SECTIONS:
-        error(path, f"sections {sections} must be exactly {SKILL_SECTIONS}")
+    if sections not in (SKILL_SECTIONS, SKILL_SECTIONS[1:]):
+        error(path, f"sections {sections} must be {SKILL_SECTIONS}, Setup only when needed")
     if headings(body, 3):
         error(path, "subsections are not allowed")
     if text.count("\n") > 500:

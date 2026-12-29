@@ -2,49 +2,46 @@
 
 ## Overview
 
-**Authoring mode.** Amends an existing skill to match the contracts, lean it, or both. Leanness is always in scope. Every behavioral instruction in the original survives, here or in a listed official source, unless the user asks to drop it.
-
-## Prerequisites
-
-[skill-contract.md](./skill-contract.md). [invocation-contract.md](./invocation-contract.md). [setup-contract.md](./setup-contract.md). [lean-contract.md](./lean-contract.md). When a recent review exists, start from its findings instead of re-scanning.
+Use when a skill needs a new rule, failed at something, or must become simpler. The smallest change that does it comes out.
 
 ## Guidelines
 
-### 1. Resolve target
+### 1. Read
 
-Per [skill-contract.md](./skill-contract.md) → **Resolve target skill**. Read the skill’s `SKILL.md` and every linked reference. Confirm whether structure work is needed.
+Read `SKILL.md` and the files the request touches. To simplify or restructure, read the whole skill and list every rule in it.
 
-### 2. Inventory
+### 2. Find the cause
 
-List every behavioral instruction.
+For a failure, first ask or find out whether the skill was loaded. Then:
 
-### 3. Apply the amend
-
-| Intent | Do |
+| Cause | Change |
 | --- | --- |
-| Structure | Align files and sections with [skill-contract.md](./skill-contract.md), [invocation-contract.md](./invocation-contract.md), and [setup-contract.md](./setup-contract.md). Add or rename references per **Naming**. |
-| Leanness | Scan per finding category; restructure per [lean-contract.md](./lean-contract.md) → **Lean writing strategies**. |
+| There is no rule | Add it |
+| The rule is unclear or wrong | Rewrite it |
+| The skill wasn't loaded | Name the missing words in the `description` |
+| The skill was loaded, but not the file | Fix the **Recipes** row |
+| The rule was read but not followed | Add a test to **Check** that finds the mistake in the result. When there is one, remove what hides the rule |
 
-A `SKILL.md` in an older layout maps onto **Setup**, **Workflow**, **Recipes**:
+### 3. Change
 
-| Old | Goes to |
+Put new content through [content-contract.md](./content-contract.md), and place it per [structure-contract.md](./structure-contract.md). When the change adds a topic, show the topic and its file first, and wait for approval.
+
+To simplify, look for these:
+
+| Found | Change |
 | --- | --- |
-| **Overview**, `### Tech stack` | Rules and stack → the contract; a rule for every recipe → **Workflow** boundary; a summary → dropped |
-| **Dependencies** | **Setup** `user` rows |
-| Agent workflow intro | Trigger → dropped; environment needs ("can run npm") → `user` rows; boundaries → **Workflow** bullets |
-| **Steps**, **Entry points**, **Task types**, **Decision tree** | **Recipes** rows; procedure steps → a reference |
-| Root initialization in a contract | **Setup** `ask` and `static` rows whose How links to it |
-| **Reference index**, **Templates** | Dropped once every reference and template is reachable per [skill-contract.md](./skill-contract.md) → **Recipes** |
+| Two rows, files, or recipes that say or open the same | Merge them |
+| A table whose rows hardly differ | One sentence |
+| A **Check** that only repeats a rule | A test, or nothing |
+| Text that changes nothing an agent does | Remove it |
 
-### 4. Rewrite and verify
+Then read each changed file from the top, as a new reader. Merge what is now said twice.
 
-Write the result. Check it against the inventory: every kept instruction present exactly once, and every one left to an official source found in the sections its row names. Re-run [skill-contract.md](./skill-contract.md) → **Checklist** and the category scan on every edited file; a finished amend yields no findings.
+### 4. Show
 
-### 5. Confirm to the user
+Run the **Check** of both contracts, raise the version, and report what was added, reworded, moved, and removed, with the words before and after. Ask before you remove a rule.
 
-Report per file: line count before → after, cuts grouped by category, instructions relocated (from → to), structural files added or renamed, and confirmation that the inventory is fully covered.
+## Check
 
-## Related
-
-- [reviewing-skill.md](./reviewing-skill.md) — audit-only pass when the user wants findings before edits
-- [creating-skill.md](./creating-skill.md) — new skill instead of an amend
+- Follow the failed request from the `description` to the rule: every step is there, and a test would now find the mistake.
+- After simplifying, every rule on your list is in the skill, or the user agreed to remove it.

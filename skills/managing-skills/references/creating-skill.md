@@ -2,39 +2,45 @@
 
 ## Overview
 
-**Authoring mode.** Writes a new skill directory that passes all four contracts.
-
-## Prerequisites
-
-[skill-contract.md](./skill-contract.md). [invocation-contract.md](./invocation-contract.md). [setup-contract.md](./setup-contract.md). [lean-contract.md](./lean-contract.md).
+Use when the user wants a new skill. A skill folder comes out.
 
 ## Guidelines
 
-### 1. Gather intent
+### 1. Understand
 
-Confirm with the user: purpose, trigger scenarios, target directory, what a recipe needs first (each a **Setup** row with its kind per [setup-contract.md](./setup-contract.md) → **Setup kinds**), and any verbatim wording to preserve. Settle the **Loads** and **Standing rule** answers per [invocation-contract.md](./invocation-contract.md).
+Say in one sentence what the skill is for, and list every rule the user already gave. Ask in one message what is still open:
 
-### 2. Name and layout
+- What are the usual requests, and should the skill load by itself or only when named?
+- Does the user bring the content, want research, or both?
+- What is unclear or contradictory in the rules, per [content-contract.md](./content-contract.md)?
+- Where does the skill go? Default: the folder that holds the user's other skills.
 
-Per [skill-contract.md](./skill-contract.md) → **Resolve target skill**, **Naming**, **Directory layout**, and the `id` row of **SKILL.md frontmatter**.
+### 2. Plan the topics
 
-### 3. Plan structure first
+List each task the skill must handle, and the topics each one needs. Take them from the user's material first. Then find what is missing: walk through three usual requests and note each decision that has no answer. For research, also note what several good sources cover.
 
-Before writing prose, outline files and headings: references by [skill-contract.md](./skill-contract.md) → **Kind map**, formats by [lean-contract.md](./lean-contract.md) → **Content shape**. For a guide built on a library or service, read its official sources first and plan it per [skill-contract.md](./skill-contract.md) → **Official sources**. With skill dependencies, plan the contract's copy of [setup-contract.md](./setup-contract.md) → **Discover dependency skill**.
+Show the user the name, the sentence, and the topics with the file each one goes in. Mark the topics you added. **Wait for approval.**
 
-### 4. Write files
+### 3. Research
 
-Write `SKILL.md`, each reference, and `agents/openai.yaml` from the [skill-contract.md](./skill-contract.md) skeletons, applying the step 1 answers per [invocation-contract.md](./invocation-contract.md) and [lean-contract.md](./lean-contract.md) → **Lean writing strategies**.
+Only for topics the user left to you. Put what you find through [content-contract.md](./content-contract.md) → **Your own additions**. When sources disagree, ask in one message.
 
-### 5. Self-review
+### 4. Write
 
-Run [skill-contract.md](./skill-contract.md) → **Checklist** and one pass per finding category. Fix findings before delivering.
+Write the files per [structure-contract.md](./structure-contract.md). When someone must install, sign in, or answer something first, see [adding-setup.md](./adding-setup.md).
 
-### 6. Confirm to the user
+### 5. Show
 
-Report the created paths, `name`, `id`, **Loads** and **Standing rule** answers, **Setup** rows by kind, **Recipes** rows, and where shared instructions were extracted.
+Run the **Check** of both contracts, then report:
 
-## Related
+- the files, and what a usual task reads, in words
+- what you added yourself, with sources, and what is unproven
+- the user's rules you changed the wording of
+- what is still open
 
-- [reviewing-skill.md](./reviewing-skill.md) — deeper audit of the result
-- [updating-skill.md](./updating-skill.md) — amend after create
+Offer to try the skill out per [trying-skill.md](./trying-skill.md).
+
+## Check
+
+- The user approved the topics before any file was written.
+- Each usual request leads to one recipe, and its files answer every decision.
