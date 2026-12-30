@@ -1,0 +1,4 @@
+interface:
+  display_name: "Managing Discussions"
+  short_description: "Keep a discussion in files, so a new chat can continue it and knows what you think now"
+  default_prompt: "Use $managing-discussions only when the user names this skill, asks to save or continue a discussion, or references a discussion file (~/.awesome-skills/managing-discussions/<project>/<discussion>/discussion.md)."
