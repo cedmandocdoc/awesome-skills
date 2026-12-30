@@ -1,0 +1,3 @@
+/* Fonts named in design.md (@import or @font-face) go first, then the styles every screen shares. */
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--color-surface, #fff); color: var(--color-on-surface, #111); }

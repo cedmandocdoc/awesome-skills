@@ -8,17 +8,7 @@ Use to write or change `<docs-root>/prd.md`, the product as a whole.
 
 ### 1. Settle
 
-Read the user's brief, `README.md` and `AGENTS.md`. Then [spec-contract.md](./spec-contract.md) → **Settle decisions first**. A new PRD always settles:
-
-- Where the app runs (web, phone, both), and its language, currency and country
-- What can't change: a service that must stay, a law, a date, a budget
-- What has to come over from the way it is done today, such as customers in a spreadsheet
-- The key entities, and how many of one belong to another
-- Who may join, and which role grants which
-- What the first version leaves out
-- **Expected scale:** how many people and main records at launch and after 3 years
-- What success is measured by, and its target
-- What the product does with money and personal data, when it holds any
+Read the user's brief, `README.md` and `AGENTS.md`. Then [spec-contract.md](./spec-contract.md) → **Settle decisions first**, for every section of the template.
 
 ### 2. Write
 

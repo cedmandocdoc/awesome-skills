@@ -39,7 +39,7 @@ Every other role is denied. Each cell is an acceptance criterion.
 
 ## Screens
 
-`*` marks a required input.
+`*` marks a required input. Several apps: a table for each, under `### {{APP}}`.
 
 | Screen | Job | Shows | Inputs | Leads to | Notes |
 | --- | --- | --- | --- | --- | --- |

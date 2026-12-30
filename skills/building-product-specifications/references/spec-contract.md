@@ -14,11 +14,14 @@ Rules for every spec: where it lives, how its decisions get settled, what goes i
 | FRD | `<docs-root>/features/<slug>/frd.md` | One feature: requirements, access, statuses, screens |
 | TRD | `<docs-root>/trd.md` | The whole system: stack, data, external services, environments |
 | Feature TRD | `<docs-root>/features/<slug>/trd.md` | The hard technical core of one feature, such as a calculation engine or an AI assistant |
+| Design | `<docs-root>/design.md` | How the product looks and speaks: every value, and the wording rules |
+| Board | `<docs-root>/board/` | The drawings of the screens. It decides nothing |
 
 - `<slug>` is the feature's name in PRD **Features**, in lowercase with hyphens.
 - A fact lives in one document. The others point to it by name: a role, a feature, `FR-2`.
 - Each thing the product is about has one name, the one in PRD **Key entities**, in every document.
 - Web, mobile and API differences are a section inside the document, never a separate file.
+- **The words decide.** When the board shows something else, the words win. A change starts in the words, then goes to every document and every screen it reaches, in the same task.
 
 ### Docs root
 
@@ -37,7 +40,6 @@ Its folder is the docs root.
 
 | Kind | Do |
 | --- | --- |
-| Usual behavior: loading signs, empty lists, error messages, waiting times, two people saving at once | Leave it out |
 | Costly to change once built: key entities and how they relate, who or what comes first, money, access, statuses, what is kept or deleted, external services, scope | Put it in the table |
 | Anything smaller | Decide it, and list it in the final report |
 
@@ -54,6 +56,7 @@ Reply "ok" to take them all, or give the numbers to change.
 
 - No open decision → write straight away.
 - The user leaves a row open, says to go ahead without asking, or nobody can answer → write with the recommended answer, and put the row in **Open questions**.
+- A fact that only the user knows, such as a price or an address, is never invented: it goes in **Open questions**.
 - The request goes against a spec → add a row that names both sides.
 
 ### Write
@@ -64,7 +67,7 @@ Reply "ok" to take them all, or give the numbers to change.
 | Exists | Read it whole and change it in place, keeping its headings and IDs |
 
 - Facts, not code: say what is true, not how the code does it. Files, functions, components, column names, queries and endpoints stay out.
-- Only what differs from the usual. Layout and wording go in only as the user gave them.
+- Only what differs from the usual. How an app usually loads, fails or checks a form stays out, unless this product does it in its own way.
 - Write a settled decision where it applies, with its reason: `A loan lasts 7 days, because that covers one weekend project.` An option that was turned down goes in the same reason. The user gave none → `decided by the product owner`, never an invented one. A changed decision replaces the old one and its reason.
 - Leave out a section with nothing to say, except **Roles and access rules** and **Access**.
 - Write only the document the user asked for. In the others, change only the lines it makes untrue, and add what the user agreed to add.
@@ -77,7 +80,7 @@ Reply "ok" to take them all, or give the numbers to change.
 
 ## Check
 
-Read the finished document against the PRD, the TRD, and every FRD that shares an entity, a role or a dependency with it. Search all specs for each name and number you changed.
+Read the finished document against the PRD, the TRD, and every FRD that shares an entity, a role or a dependency with it. Search all specs and the board for each name and number you changed, and for totals that contain a changed number.
 
 - A number, limit, role or status has one value everywhere, and is told in one document.
 - Each key entity has one name everywhere.
