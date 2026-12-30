@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supabase Application"
+  short_description: "Build Supabase backends that all have the same structure, and release them through GitHub Actions"
+  default_prompt: "Use $building-supabase-application when creating a Supabase backend, changing anything in a Supabase folder, or releasing Supabase to production."

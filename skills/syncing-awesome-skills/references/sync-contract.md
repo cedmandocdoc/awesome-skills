@@ -75,7 +75,7 @@ A skipped repo is fixed by the user, not by the sync.
 | Commit 1 | `chore(skills): sync awesome-skills to <short sha>` — skill folders and `skills-lock.json` only |
 | Commit 1b | `chore(skills): add delivering-goal from awesome-skills <short sha>` — only when **Delivering complex changes** installs it |
 | Commit 2 | `refactor: align with awesome-skills <short sha>` — simple implementation changes, only when there are any |
-| Delivery commits | delivering-goal's own commits for the goal and each task — only for the **Complex changes** option Deliver |
+| Delivery commits | delivering-goal's own commits, one per task — only for the **Complex changes** option Deliver |
 | Commit trailer | `Co-Authored-By: Claude <noreply@anthropic.com>` |
 | PR title | `chore: sync awesome-skills to <short sha>` |
 
@@ -88,7 +88,7 @@ A change is **complex** when any of these hold:
 | Signal | Example |
 | --- | --- |
 | Needs a product or design decision | Skill now asks for a choice the repo never made |
-| Restructures layout across many files or packages | Moving `goals/` to a new tree, renaming a folder convention repo-wide |
+| Restructures layout across many files or packages | Moving `docs/` to a new tree, renaming a folder convention repo-wide |
 | Touches data, migrations, deploy, or CI | New deploy flow, changed Supabase migration rules |
 | Cannot be verified by the repo's checks | Behavior change with no test coverage |
 | Ambiguous — more than one reasonable reading | Skill text conflicts with a repo-specific rule in `AGENTS.md` |
@@ -107,8 +107,8 @@ The subagent lists every complex change at once and asks the user to pick one op
 
 1. **Install.** The repo has no `delivering-goal` lock entry from `cedmandocdoc/awesome-skills` → `npx skills add cedmandocdoc/awesome-skills --skill delivering-goal` in the worktree, keeping the repo's install layout and leaving other skills untouched; Commit 1b.
 2. **Load.** Read `SKILL.md` from the worktree's delivering-goal install folder by path and follow it — never the Skill tool, which resolves the session's copy, not the repo's.
-3. **Goals root.** The repo's marked goals root when it has one, else `goals/` created by delivering-goal's **Setup**. Goal files are committed.
+3. **Goal files.** They live outside the repo, in delivering-goal's own folder. Commit none of them.
 4. **Plan goal.** Write the goal from the impact plan: each complex change, the skill rule behind it, the affected paths, and the repo checks that define done. The phase list goes to the user per syncing-repo **Needs input** before delivery starts.
-5. **Phase deliverer.** Satisfy delivering-goal's delivery-agent Setup row without writing an agent file: launch each phase as a general-purpose subagent whose prompt is the body of `<install folder>/assets/agents/phase-deliverer.md` followed by delivering-goal's launch line, with `Skill dir:` set to the worktree install folder.
-6. **Wait.** After each launch, stay in your turn until the deliverer's handoff arrives; a subagent that ends its turn stops receiving it. Forced to stop anyway → end with `waiting on phase <id>, HEAD <sha>`; the handoff the orchestrator forwards resumes the loop.
-7. **Halts.** Any question delivering-goal puts to the user, a blocked phase, or a failed phase → syncing-repo **Needs input**; continue the loop after the answer.
+5. **Agents.** Launch them as delivering-goal → **Loop** says, with the worktree's install folder as `<skill folder>` and the worktree as `Repository`.
+6. **Wait.** After each launch, stay in your turn until the agent's reply arrives; a subagent that ends its turn stops receiving it. Forced to stop anyway → end with `waiting on <phase, or the final check>, HEAD <sha>`; the reply the orchestrator forwards resumes the loop.
+7. **Halts.** Any question delivering-goal puts to the user, a blocked phase, or a loop that stops without progress → syncing-repo **Needs input**; continue the loop after the answer.

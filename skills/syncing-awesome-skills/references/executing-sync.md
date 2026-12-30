@@ -46,8 +46,8 @@ A subagent ending with `status: needs-input` → tell the user right away: **`<r
 
 ### 5. Relay handoffs
 
-- A phase deliverer's one-line handoff (`Phase done: …`, `Blocked phase: …`) reaching you instead of its worker → SendMessage it verbatim to the worker of the repo in its path.
-- A worker ending with `waiting on phase …` → wait for that handoff. Never launch, resume, or relaunch a phase deliverer yourself.
+- The one-line reply of a building or checking agent reaching you instead of its worker → SendMessage it verbatim to the worker of the repo whose goal it names.
+- A worker ending with `waiting on …` → wait for that reply. Never launch, resume, or relaunch a building or checking agent yourself.
 - The user pauses a sync → stop the worker first, then its running deliverer, so the worker cannot launch another; resume by messaging the worker the state it stopped at.
 
 ### 6. Report

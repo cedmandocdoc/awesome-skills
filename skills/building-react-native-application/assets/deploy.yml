@@ -1,0 +1,62 @@
+name: Deploy {{NAME}}
+run-name: Deploy {{NAME}} · ${{ inputs.action || 'build' }}
+
+on:
+  push:
+    branches: ["{{PRODUCTION_BRANCH}}"]
+    paths: ["{{APP_FOLDER}}/**", "{{LOCKFILE}}", ".github/workflows/deploy-{{NAME}}.yml", "!{{APP_FOLDER}}/DEPLOYMENT.md"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to send
+        type: choice
+        options: [build, texts]
+        default: build
+
+concurrency: deploy-{{NAME}}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/{{PRODUCTION_BRANCH}}'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "{{APP_FOLDER}}"
+    steps:
+      - name: Check the secret
+        working-directory: .
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Set EXPO_TOKEN in Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "{{NODE_VERSION}}"
+      - uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install
+        working-directory: .
+        run: npm ci
+      - name: Build and submit
+        if: inputs.action != 'texts'
+        run: eas build --platform all --profile production --auto-submit --non-interactive --no-wait
+      - name: Did the App Store texts change?
+        id: texts
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --depth=1 origin "$BEFORE" && git diff --quiet "$BEFORE" HEAD -- store.config.json \
+            || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Send the App Store texts
+        if: steps.texts.outputs.changed == 'true' || inputs.action == 'texts'
+        run: EXPO_APPLE_TEAM_ID=$(jq -r '.submit.production.ios.appleTeamId' eas.json) eas metadata:push --profile production --non-interactive

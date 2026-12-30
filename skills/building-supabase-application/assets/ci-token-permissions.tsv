@@ -1,0 +1,19 @@
+permission	level	when	method	path	body	used_by
+Project settings	Read and write	always	PATCH	/v1/projects/{ref}	{"name":1}	config push of auth
+API keys	Read only	always	GET	/v1/projects/{ref}/api-keys	-	seed buckets
+API key secrets	Read only	always	GET	/v1/projects/{ref}/api-keys?reveal=true	-	seed buckets
+Connection pooling	Read only	always	GET	/v1/projects/{ref}/config/database/pooler	-	db push finds the IPv4 pooler
+Database	Read and write	always	POST	/v1/projects/{ref}/cli/login-role	{"read_only":"probe"}	db push through a temporary login role
+Auth config	Read and write	always	PATCH	/v1/projects/{ref}/config/auth	{"jwt_exp":"probe"}	config push of auth
+Data API config	Read and write	always	PATCH	/v1/projects/{ref}/postgrest	{"max_rows":"probe"}	config push of api
+Storage config	Read and write	always	PATCH	/v1/projects/{ref}/config/storage	{"fileSizeLimit":"probe"}	config push of storage
+Add-ons	Read only	always	GET	/v1/projects/{ref}/billing/addons	-	config push
+Database config	Read only	always	GET	/v1/projects/{ref}/config/database/postgres	-	config diff, config push
+SSL enforcement	Read only	always	GET	/v1/projects/{ref}/ssl-enforcement	-	config diff, config push
+Network restrictions	Read only	always	GET	/v1/projects/{ref}/network-restrictions	-	config diff, config push
+Realtime config	Read only	always	GET	/v1/projects/{ref}/config/realtime	-	config diff, config push
+Edge function secrets	Read and write	always	DELETE	/v1/projects/{ref}/secrets	["PROBE_{rand}"]	secrets set
+Edge Functions	Read and write	always	DELETE	/v1/projects/{ref}/functions/probe-{rand}	-	functions deploy
+Database config	Read and write	db	PUT	/v1/projects/{ref}/config/database/postgres	{"max_connections":"probe"}	config push of db.settings
+Network restrictions	Read and write	network	POST	/v1/projects/{ref}/network-restrictions/apply	{"dbAllowedCidrs":"probe"}	config push of db.network_restrictions
+SSL enforcement	Read and write	ssl	PUT	/v1/projects/{ref}/ssl-enforcement	{"requestedConfig":"probe"}	config push of db.ssl_enforcement

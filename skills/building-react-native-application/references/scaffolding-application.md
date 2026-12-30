@@ -2,142 +2,43 @@
 
 ## Overview
 
-**Execution mode.** Creates an Expo app at a resolved target path and bootstraps the fixed stack; on an existing app, runs only the steps whose result is missing. Done when typecheck and lint pass.
-
-## Prerequisites
-
-- [managing-package-installs.md](./managing-package-installs.md)
+Use when an app is created, or when an existing one lacks the stack or the lint rules. An app that builds, with lint rules that are proven to work, comes out. On an existing app, do only the steps whose result is missing.
 
 ## Guidelines
 
-### 1. Resolve target path
+### 1. Create
 
-| Prompt signal | `target_path` |
-| --- | --- |
-| Explicit path (`apps/mobile`, …) | That path |
-| Scaffold here / `.` | `.` |
-| Workspace detected, path not stated | Ask |
+Start from [Expo's own starter](https://docs.expo.dev/more/create-expo.md) with the template `blank-typescript` and the option `--no-agents-md`, because its agent instructions are for a different stack. Keep its TypeScript.
 
-### 2. Resolve create cwd
+### 2. Add the stack
 
-Use the directory that contains `target_path` as a relative child (monorepo root, or the empty folder when `target_path` is `.`). Pass it as `--root` on `run-package.cjs` when it differs from cwd.
+| Part | Official docs | Our way |
+| --- | --- | --- |
+| React Compiler | [Expo's guide](https://docs.expo.dev/guides/react-compiler.md) | On. It does the caching, so write no `useMemo`, `useCallback` or `memo` by habit |
+| React Navigation | [Getting started](https://reactnavigation.org/docs/getting-started.md) | `src/routes/RootStack.tsx` is the first navigator, `src/routes/Navigation.tsx` makes the component from it |
+| Query | [React Native](https://tanstack.com/query/latest/docs/framework/react/react-native.md) | The client is in `src/common/query/client.ts`. The code for the connection and for the app coming back is in `src/common/query/device.ts`, and `App.tsx` imports it |
+| NativeWind | [Installation](https://www.nativewind.dev/docs/getting-started/installation) | `tailwind.config.js` reads its colors, sizes and fonts from `src/theme.ts` |
+| Imports from `@/` | [TypeScript in Expo](https://docs.expo.dev/guides/typescript.md) | `@/*` is `./src/*`, set in `tsconfig.json` |
 
-### 3. Scaffold
+Install every other library of the stack with the first code that needs it.
 
-```bash
-node <path-to-skill>/scripts/run-package.cjs [--root <create-cwd>] -- create-expo-app@latest <target_path> --template blank-typescript --no-install --no-agents-md --yes
+### 3. Add the lint rules
+
+1. Set up [ESLint as Expo does](https://docs.expo.dev/guides/using-eslint.md), then replace its config with [`../assets/eslint.config.js`](../assets/eslint.config.js).
+2. Install as dev dependencies: `@tanstack/eslint-plugin-query`, `eslint-plugin-boundaries`, `eslint-plugin-check-file`, `eslint-plugin-unicorn`.
+3. Add the scripts `"lint": "eslint . --max-warnings 0"` and `"typecheck": "tsc --noEmit"`. Expo's own `expo lint` checks only some folders and passes on warnings.
+
+The file enforces the folders, the private files, and the types. Change it only when the user agrees.
+
+### 4. Tell later agents
+
+Add this line to the repo's root `AGENTS.md`, and to a root `CLAUDE.md` that doesn't import it. Create `AGENTS.md` when it is missing.
+
+```text
+- `<path of the app>` follows building-react-native-application; load it before changing code there.
 ```
 
-### 4. Workspace membership
+## Check
 
-If the repo is a workspace, confirm `target_path` is covered by a packages glob (for example `apps/*`) before install. Extend the workspace config only when the path is outside current globs and the user wants membership.
-
-### 5. Install template dependencies
-
-```bash
-node <path-to-skill>/scripts/install-packages.cjs --root <resolved-app-path>
-```
-
-`<resolved-app-path>` is `target_path` resolved against create cwd. No package args (lockfile install).
-
-### 6. Bootstrap the stack
-
-| Piece | How |
-| --- | --- |
-| NativeWind | [setting-up-nativewind.md](./setting-up-nativewind.md) |
-| React Navigation | [React Navigation — Getting started](https://reactnavigation.org/docs/getting-started.md); root navigator and `linking` per [creating-screen.md](./creating-screen.md) |
-| TanStack Query | `src/common/query/` per [managing-data.md](./managing-data.md) |
-| Errors and feedback | `ErrorBoundary`, `reportError`, `FeedbackHost` per [managing-errors.md](./managing-errors.md) |
-| Session and guard | [setting-up-authentication.md](./setting-up-authentication.md), [setting-up-auth-guard.md](./setting-up-auth-guard.md), when the app signs users in |
-| Platform fixes | [managing-platform-fixes.md](./managing-platform-fixes.md) |
-| TypeScript | `strict`, `moduleResolution: "bundler"`, and the `@/*` alias (**Examples**); folders per [managing-project-structure.md](./managing-project-structure.md) |
-| Typed env | [managing-environment.md](./managing-environment.md), when the app reads env |
-| Lint | [managing-linting.md](./managing-linting.md) |
-
-### 7. Verify
-
-Run `run-package.cjs -- tsc --noEmit` and `run-package.cjs -- eslint .` at the app root; fix every error.
-
-### 8. Confirm to the user
-
-Report `target_path`, the stack pieces installed, the verify result, and the instruction files changed.
-
-## Examples
-
-### `App.tsx`
-
-```tsx
-import "./global.css";
-import { useEffect } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import * as Linking from "expo-linking";
-import * as SplashScreen from "expo-splash-screen";
-import { KeyboardProvider } from "react-native-keyboard-controller";
-import { SessionProvider, useGateInput, useSession } from "@/common/auth";
-import { reportError } from "@/common/errors";
-import { FeedbackHost } from "@/common/feedback";
-import { queryClient } from "@/common/query/client";
-import { useTheme } from "@/common/theme";
-import { Navigation } from "@/routes";
-import { NAV_THEME } from "@/theme";
-import { ErrorBoundary } from "@/ui/ErrorBoundary";
-import { PortalHost } from "@/ui/Portal";
-
-void SplashScreen.preventAutoHideAsync();
-
-const linking = { prefixes: [Linking.createURL("/")] };
-
-export default function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <KeyboardProvider>
-        <SessionProvider>
-          <Root />
-        </SessionProvider>
-      </KeyboardProvider>
-    </QueryClientProvider>
-  );
-}
-
-function Root() {
-  const fontsLoaded = useAppFonts();
-  const { status } = useSession();
-  const gateInput = useGateInput();
-  const theme = useTheme();
-  const ready = fontsLoaded && theme.ready && status !== "restoring" && gateInput.ready;
-
-  useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
-
-  if (!ready) return null;
-  return (
-    <>
-      <ErrorBoundary onError={reportError}>
-        <Navigation linking={linking} theme={NAV_THEME[theme.colorScheme]} />
-      </ErrorBoundary>
-      <FeedbackHost />
-      <PortalHost />
-    </>
-  );
-}
-```
-
-`useAppFonts` loads the fonts per [managing-platform-fixes.md](./managing-platform-fixes.md). Drop the pieces the app does not use: the session and gate input without sign-in, `useTheme` without dark tokens, `PortalHost` until the first overlay.
-
-### `tsconfig.json`
-
-```json
-{
-  "extends": "expo/tsconfig.base",
-  "compilerOptions": {
-    "strict": true,
-    "moduleResolution": "bundler",
-    "paths": { "@/*": ["./src/*"] }
-  }
-}
-```
-
-## References
-
-- [create-expo](https://docs.expo.dev/more/create-expo/)
+- `lint`, `typecheck` and `npx expo-doctor` pass, and `npx expo export` builds both platforms. Delete the `dist` folder it writes.
+- Plant one mistake at a time and run `lint`: a feature that imports another feature, an import of a private file, and an `any`. Each one is reported. Remove them after.

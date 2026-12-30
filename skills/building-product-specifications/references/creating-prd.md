@@ -2,53 +2,44 @@
 
 ## Overview
 
-**Docs only.** Creates or amends `<docs-root>/prd.md`.
-
-## Prerequisites
-
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root**, **Create or amend**, **Tier**, **Roles and access**, **No auto-spawn**.
+Use to write or change `<docs-root>/prd.md`, the product as a whole.
 
 ## Guidelines
 
-### 1. Resolve docs root
+### 1. Settle
 
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root**.
+Read the user's brief, `README.md` and `AGENTS.md`. Then [spec-contract.md](./spec-contract.md) → **Settle decisions first**. A new PRD always settles:
 
-### 2. Gather context
+- Where the app runs (web, phone, both), and its language, currency and country
+- What can't change: a service that must stay, a law, a date, a budget
+- What has to come over from the way it is done today, such as customers in a spreadsheet
+- The key entities, and how many of one belong to another
+- Who may join, and which role grants which
+- What the first version leaves out
+- **Expected scale:** how many people and main records at launch and after 3 years
+- What success is measured by, and its target
+- What the product does with money and personal data, when it holds any
 
-| Source | What to extract |
+### 2. Write
+
+Template: [`../assets/prd.md`](../assets/prd.md). [spec-contract.md](./spec-contract.md) → **Write**.
+
+| Section | Rule |
 | --- | --- |
-| User input | Product vision, users, goals, constraints |
-| `README.md`, `AGENTS.md` | Product name, existing feature names |
-| Existing `prd.md` | On amend: preserve structure; apply requested changes |
+| **Constraints** | Only what is decided from outside or can't change. What has to come over also gets its place in **Features** |
+| **Key entities** | The things the product is about, in the words its people use. "Belongs to" says how many: one household has many tools, a tool has one household. Fields stay out |
+| **Roles and access rules** | The only place roles are defined. One row per role, with Anonymous and every system actor, such as a scheduled job. Scope is `global`, `per <container>` or `per resource`. Below the table: own or any, and what happens when a role is taken away |
+| **Business rules** | What must always be true, whichever feature is used: "One tool is never lent to two people at once" |
+| **User journeys** | One per thing a persona comes to do, start to finish across features. Steps are actions and results, not screens |
+| **Features** | In build order: a feature comes after those it needs |
+| **Expected scale** | Stands only here. Every other document reads it |
 
-Ask **at most one** clarifying question if product scope or audience is ambiguous.
+### 3. Report
 
-### 3. Choose tier
+[spec-contract.md](./spec-contract.md) → **Check**, then **Report**.
 
-Per [spec-contract.md](./spec-contract.md) → **Tier**.
+## Check
 
-### 4. Write or amend `prd.md`
-
-Use [`../assets/prd.md`](../assets/prd.md) for new files. Required:
-
-- Full YAML frontmatter per contract (`doc_type: prd`, `scope: product`)
-- All template sections; omit or shorten sections per tier
-- **Roles** — one row per role: Scope (`global`, `per <container>`, or `per resource`) and how the role is granted (signup default, invited by a role, system). **Access rules** for product-wide rules: ownership (`own` vs `any`), invariants (an org keeps at least one Owner), effect of revoking a role. Each **Personas** row lists the roles that persona holds
-- **Features** table: link each row to `features/<slug>/frd.md` only for features the user named; use TBD for planned features without FRDs yet
-- **Related documents** table for product-level companions (mark TBD if not created)
-
-On amend: [spec-contract.md](./spec-contract.md) → **Create or amend**. Preserve heading order unless the user requests restructure.
-
-### 5. Confirm to the user
-
-Reply with:
-
-- Docs root path (via `index.md`), path to `prd.md`, and whether `index.md` was newly created
-- One-line summary; on amend include `spec_revision` and changelog summary
-- Tier used
-- Suggested next docs (e.g. first FRD, product `user-story.md`, `trd.md`)
-
-## Examples
-
-**Create PRD (new repo):** No `index.md` → ask for empty folder → write `index.md` then `prd.md` → suggest first FRD.
+- Each step of a journey has a feature that does it.
+- Each key entity is used by a feature, and each thing the features name is a key entity.
+- Each feature stands after every feature it needs.

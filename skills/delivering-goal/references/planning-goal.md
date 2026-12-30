@@ -2,37 +2,39 @@
 
 ## Overview
 
-**Planning only.** Runs inline in the main session once per goal: gate, survey, write `goal.md` with an ordered index of candidate phases (titles, outcomes, dependencies — not briefs), and confirm it with the user.
-
-## Prerequisites
-
-Per [goal-contract.md](./goal-contract.md) → **Require clear goal**, **Resolve goals root**, **Output layout**, **Living goal.md**, **Phase sizing**.
+Use to write a new `goal.md`, or to change the plan of one that exists. The user agrees to it before anything is built.
 
 ## Guidelines
 
-### 1. Gate and root
+### 1. Be sure what is wanted
 
-1. Run **Require clear goal**; ask once on gaps and wait for the answer.
-2. Resolve `<goals-root>` per **Resolve goals root**.
-3. Assign `<goal-id>`. If that goal folder exists and the user did not ask to replan → stop and offer to continue it.
+Two things must be clear from the request or its sources: what is true when the goal is done, and what is not included. Missing → ask, all in one message.
 
-### 2. Survey
+### 2. Look around
 
-Short pass: greenfield vs existing workspace, conventions (`AGENTS.md`, installed skills, `docs/`), prior goals, what already exists.
+What exists already, the project's `AGENTS.md`, its specs in `docs/`, its earlier goals, and the installed skills.
 
-### 3. Seed the phase index
+### 3. Write
 
-Order high-level deliverables toward the goal per the project's conventions and **Phase sizing** — not technical steps. Each row: Id, Title, Status `pending`, Depends on, one-line Outcome, Phase dir `none`. A phase that cannot be named without inventing goal detail fails the clear-goal gate.
+Copy [`../assets/goal.md`](../assets/goal.md) to `<project folder>/<goal>/goal.md`.
 
-### 4. Write
+| Part | Rule |
+| --- | --- |
+| **Goal**, **Not included** | Everything the chat settled, in full. The agents that build never see the chat |
+| **Sources** | Every link, ticket, design and path the user gave, word for word |
+| **Skills** | Skills that run only when named, and that this goal needs, such as one for tests. The other skills are found by each phase itself |
+| **Phases** | Results in the order they are needed, per [goal-contract.md](./goal-contract.md) → **Size of a phase**. Not technical steps, and no tasks yet |
+| **Verification** | One line for each thing the goal promises, which someone can try: "A member books a tool, and nobody else can book it for that day". Specs exist → name them: "Every acceptance criterion in `docs/features/loans/frd.md`" |
 
-1. Copy [`../assets/goal.md`](../assets/goal.md) → `<goal-dir>/goal.md`; fill frontmatter (`goal_id`, `goal`), Goal, Sources (verbatim), Phases, Verification, Changelog.
-2. Add the goal row to `<goals-root>/index.md`.
-3. Replan of an existing goal → edit pending rows only, bump `map_revision`, changelog line.
+Changing the plan of an existing goal → only `pending` rows. Finished work that must change becomes a new phase.
 
-### 5. Confirm with the user
+### 4. Agree
 
-1. Show the phase rows and **Verification**. Ask: proceed, or change the phases or checks?
-2. Apply each change to `goal.md`; repeat until the user proceeds.
-3. Commit **Goal planned** per [goal-contract.md](./goal-contract.md) → **Commits**.
-4. Reply: `goal.md` path and next step (“deliver goal”). Run from the deliver recipe → continue its loop instead.
+1. Show the phases, what is not included, **Verification** and **Skills**. The **Setup** row "Access to the goals" isn't done → show its How as well, and say that agents will otherwise stop to ask for permission.
+2. Change what the user wants changed, until they agree.
+3. Asked only to plan → give the path of `goal.md` and `/delivering-goal continue goal <number>`. Asked to deliver → go on with [delivering-goal.md](./delivering-goal.md).
+
+## Check
+
+- Each promise under **Goal** has a line under **Verification**, and a phase that brings it.
+- Nothing under **Not included** is part of a phase.

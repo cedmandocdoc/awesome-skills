@@ -1,36 +1,34 @@
 ---
-doc_type: goal
-generated_by: delivering-goal
-author: c3f5a7b9-4d2e-6f8a-0b1c-5e7d9f2a4c6b
-goal_id: "{{NN-slug}}"
-goal: "{{GOAL_STATEMENT}}"
-map_revision: 1
+branch: "{{BRANCH}}"
 ---
 
-# Goal — {{NN-slug}}
+# Goal {{NN}} — {{TITLE}}
 
 ## Goal
 
-{{WHAT_DONE_LOOKS_LIKE}}
+{{WHAT_IS_TRUE_WHEN_DONE}}
+
+**Not included:** {{WHAT_IS_LEFT_OUT}}
 
 ## Sources
 
-- {{PATH_OR_URL_OR_none}}
+- {{PATH_OR_URL}}
+
+## Skills
+
+- {{SKILL_THAT_RUNS_ONLY_WHEN_NAMED}}
 
 ## Phases
 
-| Id | Title | Status | Depends on | Outcome | Phase dir |
+| Phase | Title | Status | Depends on | Findings to read | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| 01-{{slug}} | {{TITLE}} | pending | none | {{ONE_LINE}} | none |
-| 02-{{slug}} | {{TITLE}} | pending | 01-{{slug}} | {{ONE_LINE}} | none |
+| 01-{{NAME}} | {{TITLE}} | pending | none | none | {{ONE_SENTENCE}} |
+| 02-{{NAME}} | {{TITLE}} | pending | 01-{{NAME}} | none | {{ONE_SENTENCE}} |
 
 ## Verification
 
-- [ ] {{GOAL_ACCEPTANCE_1}}
-- [ ] {{GOAL_ACCEPTANCE_2}}
+- [ ] {{WHAT_SOMEONE_CAN_TRY_AND_WHAT_THEY_SEE}}
 
-## Changelog
+## Open questions
 
-| Rev | Date | Summary |
-| --- | --- | --- |
-| 1 | {{YYYY-MM-DD}} | Initial plan |
+None

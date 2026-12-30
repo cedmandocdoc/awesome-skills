@@ -2,49 +2,41 @@
 
 ## Overview
 
-**Docs only.** Creates or amends product or feature `trd.md` (architecture, stack, contracts). Screen structure, navigation, and view states belong in `ui-specs.md`.
-
-## Prerequisites
-
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root**, **Path resolution**, **Upstream reading**, **Create or amend**, **Hub sync**, **Diagrams**, **Platform differences**.
+Use to write or change `<docs-root>/trd.md`, the system as a whole, or `<docs-root>/features/<slug>/trd.md`, the hard technical core of one feature.
 
 ## Guidelines
 
-### 1. Resolve docs root and path
+### 1. Choose the file
 
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root** and **Path resolution**. Product phrasing ("system architecture", "platform TRD") → product `trd.md`; feature phrasing ("checkout technical design") → feature `trd.md`.
+| The request covers | File |
+| --- | --- |
+| The system, or a feature that only stores, shows and changes records | Product `trd.md` |
+| A feature whose method needs its own explanation to be built correctly | Feature `trd.md`, with only what the product `trd.md` doesn't hold |
 
-### 2. Read prerequisites
+Asked for a feature TRD without such a core → say so, and put its technical facts in the product `trd.md`.
 
-Per [spec-contract.md](./spec-contract.md) → **Upstream reading**. Feature TRDs reference the product TRD for shared stack/deploy and extend only for the feature.
+### 2. Settle
 
-### 3. Choose tier
+Read `prd.md`, the FRDs, `trd.md`, and the project's `README.md`, `AGENTS.md` and package files. Then [spec-contract.md](./spec-contract.md) → **Settle decisions first**. Settle each part of the stack the project doesn't fix, where each part runs, which external services are used, and how long data is kept.
 
-Per [spec-contract.md](./spec-contract.md) → **Tier**. Use **comprehensive** when the user requests a full architecture package.
+### 3. Write
 
-### 4. Write or amend TRD
+Template: [`../assets/trd.md`](../assets/trd.md). [spec-contract.md](./spec-contract.md) → **Write**.
 
-Use [`../assets/trd.md`](../assets/trd.md) for new files. Required:
+| Section | Rule |
+| --- | --- |
+| **Architecture** | One Mermaid `flowchart` and a few lines |
+| **Data model** | One row per PRD key entity that needs one. Fields that carry a rule, in plain words. Protected fields: who may not see or change them. How entities relate stays in the PRD |
+| **Method** | Feature `trd.md` only: inputs, steps in order, rounding and limits, and one worked example with numbers |
+| **External services** | Every service outside the app that it talks to, what it is for, and what data it receives |
+| **Security and authentication** | How people sign in, and where PRD **Roles and access rules** and FRD **Access** are enforced |
+| **Environments and deployment** | What runs where, its address, and how a release happens (push to `main`, the platform's Git link, by hand). A platform still undecided is an open question |
 
-- Frontmatter: `doc_type: trd`, correct `scope`, `feature` when feature-scoped, `depends_on`
-- Mermaid diagrams for architecture and communication flows (minimum one at standard tier)
-- Stack table, contracts, security, environments, tradeoffs per tier
-- **Security and authentication** — how PRD **Roles** and each FRD **Access** rule are enforced
-- **Infrastructure** table: one row per deployable component — repo path, platform, origin (`https://` host, app scheme, or an existing resource id), and the other apps sharing it (`—` when none). A component without a decided platform → **Open questions**
-- **Environments and deployment** table: how releases happen (push to `main` via CI, a platform's Git integration, or manual) and the account or organization on each platform
-- No secret values, keys, or values a platform generates on creation
-- Platform sections when stacks or topologies diverge — one file
+### 4. Report
 
-On amend: [spec-contract.md](./spec-contract.md) → **Create or amend**.
+[spec-contract.md](./spec-contract.md) → **Check**, then **Report**.
 
-### 5. Sync hubs
+## Check
 
-Feature-scoped: [spec-contract.md](./spec-contract.md) → **Hub sync** (`related.trd`).
-
-### 6. Confirm to the user
-
-Reply with docs root path, file path, upstream docs read, diagrams included, and suggested next docs when relevant.
-
-## Examples
-
-**Create feature TRD:** Read `frd.md` and product `trd.md` if present → write `features/checkout/trd.md`.
+- Each service that an FRD needs is listed under **External services**.
+- Work the example of a **Method** by hand: the result is the same.

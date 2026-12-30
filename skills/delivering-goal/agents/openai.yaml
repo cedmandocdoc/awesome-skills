@@ -1,4 +1,4 @@
 interface:
   display_name: "Delivering Goal"
-  short_description: "Plan goal.md as phases the user confirms, then deliver it phase by phase with a commit per task"
-  default_prompt: "Use $delivering-goal only when the user names this skill or references a goal.md, phase, or task file under a marked goals root."
+  short_description: "Deliver a goal too big for one chat: phases you confirm, a fresh agent for each, and a final check"
+  default_prompt: "Use $delivering-goal only when the user names this skill or references a goal file (~/.awesome-skills/delivering-goal/<project>/01-mvp/goal.md)."

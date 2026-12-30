@@ -1,0 +1,59 @@
+name: Deploy Supabase
+
+on:
+  push:
+    branches: ["{{PRODUCTION_BRANCH}}"]
+    paths:
+      - "{{SUPABASE_ROOT}}/**"
+      - ".github/workflows/*-supabase.yml"
+      - "!{{SUPABASE_ROOT}}/DEPLOYMENT.md"
+  workflow_dispatch:
+
+concurrency: deploy-supabase
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check-supabase.yml
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/{{PRODUCTION_BRANCH}}'
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_REF: "{{PROJECT_REF}}"
+      SUPABASE_ENV: production
+    defaults:
+      run:
+        shell: bash
+        working-directory: "{{WORKING_DIRECTORY}}"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
+      - name: Deploy
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          # One line for every env(NAME) in the config, and its name in the loop below.
+        run: |
+          missing=0
+          for name in SUPABASE_ACCESS_TOKEN; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Set $name in Settings → Secrets and variables → Actions"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+          block=$(supabase --output-format json config diff --remote="$PROJECT_REF" | jq -r .target.local_scope)
+          if [ "$block" != "remotes.production" ]; then
+            echo "::error::The project_id of the production block in the config is not $PROJECT_REF"
+            exit 1
+          fi
+
+          supabase db push --remote="$PROJECT_REF" --yes
+          supabase config push --remote="$PROJECT_REF" --yes
+          supabase secrets set --remote="$PROJECT_REF" --yes
+          supabase functions deploy --use-api --remote="$PROJECT_REF" --yes
+          supabase seed buckets --remote="$PROJECT_REF" --yes

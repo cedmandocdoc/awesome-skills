@@ -68,7 +68,7 @@ Only when the user picked Deliver: follow [sync-contract.md](./sync-contract.md)
 
   ## Implementation changes
   - <file> — <what and which skill rule required it>  (or "None required")
-  - `<goals root>/<goal>/` — delivered with delivering-goal: <one line per phase>  (Deliver only)
+  - Complex changes, delivered with delivering-goal: <one line per phase>  (Deliver only)
 
   ## Checks
   - lint ✅ / typecheck ❌ <first lines of the error> / test — (no script)
