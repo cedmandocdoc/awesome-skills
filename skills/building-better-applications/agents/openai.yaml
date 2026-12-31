@@ -1,4 +1,0 @@
-interface:
-  display_name: "Better Applications"
-  short_description: "Proven patterns for how an application works, on the screen and behind it, on any stack"
-  default_prompt: "Use $building-better-applications when specifying, designing, building, or reviewing how any screen, action, or process of an application should work."

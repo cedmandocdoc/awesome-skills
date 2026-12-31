@@ -3,15 +3,10 @@ name: building-supabase-application
 id: 35def0a6-93b1-4d12-9c9d-c32fdaab2773
 description: Makes every Supabase backend, and its release to production, come out with the same structure, by settling the choices the official docs leave open — folders, names, tables and who may reach them, database functions, Edge Functions, files, sign-in settings, tests, a check on every pull request, and a release through GitHub Actions. Use when creating a Supabase backend, when adding, changing or reviewing anything in a Supabase folder (`config.jsonc` or `config.toml` beside `migrations/`), or when releasing Supabase to production or fixing that release.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Building Supabase Application
-
-- **Definition:** makes every Supabase backend, and its release to production, come out with the same structure, by settling the choices the official docs leave open.
-- **In scope:** folders, names, tables and who may read or change them, database functions, Edge Functions, where files and sign-in settings go, tests of the backend, and how a release is set up.
-- **Out of scope:** what the app stores and who is allowed to do what (the requirements decide), how Supabase works (its docs and its own skills explain it), the apps that use the backend, and tests of whole flows.
-- **Already decided:** Supabase, on top of its official skills. Everything is closed until a rule opens it. The release is part of this skill, and GitHub Actions does it.
 
 ## Setup
 

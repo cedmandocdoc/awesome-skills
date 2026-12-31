@@ -20,6 +20,8 @@ Follow `cf-cli`, then settle these parts our way. Learn each part from the offic
 
 ### 2. Set up the release
 
+GitHub Actions does the release, so that it can run the project's own checks first.
+
 Copy [`../assets/deploy.yml`](../assets/deploy.yml) to `.github/workflows/deploy-<app>.yml`. Fill in the `{{ }}`, use the project's package manager, and leave out the lines for a database or secrets while the app has none.
 
 | Rule | Reason |

@@ -3,7 +3,7 @@ name: managing-skills
 id: 890f6e40-337a-47a7-a3c8-5652ff6fd936
 description: Creates, updates, and maintains agent skills with one opinionated structure, so that each skill is consistent, simple, and straightforward, whatever it is about. The user brings the content or asks for research; this skill brings the structure, the wording, and the method. Use when the user asks to write, create, change, fix, simplify, review, check, or maintain a skill or a SKILL.md.
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
 ---
 
 # Managing Skills

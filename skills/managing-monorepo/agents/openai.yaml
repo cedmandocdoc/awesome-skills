@@ -1,4 +1,0 @@
-interface:
-  display_name: "Managing Monorepo"
-  short_description: "Set up a repository for several apps with pnpm and Turborepo, with one root command per app"
-  default_prompt: "Use $managing-monorepo when starting a project that will hold more than one app, when turning a repository into a monorepo, or when adding an app, a shared package, or a script to one."

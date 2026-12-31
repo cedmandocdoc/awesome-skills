@@ -3,15 +3,10 @@ name: building-better-applications
 id: 4e63dfa8-3a62-4a1e-b85c-224dcee42d5e
 description: Makes every application work well, on the screen and behind it, by giving a proven pattern for each common situation that the requirements and the design leave open, on any stack and without code. Covers loading, showing and refreshing data, errors, retries and empty screens, opening the app, page layout, navigation, dialogs, lists, search, dashboards, calendars, chat and comments, forms, saving, deleting and undo, labels, sign-in, access and sharing, settings, approvals, payments, refunds, bookings, notices, history, background work, files, imports, first use, and accessibility. Use when specifying, designing, building, or reviewing how any screen, action, or process of an application should work.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Building Better Applications
-
-- **Definition:** makes every application work well, on the screen and behind it, by giving a proven pattern for each common situation that the requirements and the design leave open.
-- **In scope:** how data is loaded, shown, saved and kept up to date, and what happens when something fails. How screens are arranged and connected. Forms, search, sign-in, access, payments, notices, files, long and scheduled work, first use and help, and accessibility.
-- **Out of scope:** the app's own rules (the requirements decide), colors and brand style (the design decides), code, libraries and folders (the skills for the stack decide), and how it is tested.
-- **Already decided:** it suits any kind of app and any stack, and holds no code. The requirements win first, then the design, then these patterns. Accessibility and protecting people's data hold on every screen. Setting one aside takes a warning first, then the user's decision.
 
 ## Workflow
 

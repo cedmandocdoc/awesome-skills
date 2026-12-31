@@ -3,20 +3,10 @@ name: managing-discussions
 id: 079a2482-a229-4f1f-8085-1850410ff1de
 description: Keeps a discussion in files while it goes on, whatever it is about, so that a new chat can continue it without losing details and knows what the user thinks now, also after they changed their mind. Records what the user agreed to, what is only proposed, what is open, and what was dropped and why. Use only when the user names this skill, asks to save or keep a discussion ("save this discussion", "keep track of this discussion"), asks to continue a saved one ("continue the pricing discussion"), or references a discussion file (`~/.awesome-skills/managing-discussions/<project>/<discussion>/discussion.md`). A long chat alone is no reason to load it.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Managing Discussions
-
-- **Definition:** keeps a discussion in files while it goes on, so that a new chat can continue it and knows what the user thinks now.
-- **In scope:**
-  - The files, and how they grow with the discussion.
-  - The four states of a point: agreed, proposed, open, dropped.
-  - When to save.
-  - How to read the user's answers.
-  - How a new chat continues.
-- **Out of scope:** how to run the discussion, and its subject (the user and other skills decide those), building what was agreed (the user asks for that separately), and the lasting decisions of a project (they go in the project's own documents).
-- **Already decided:** one main file, topic files, and a folder for things made on the way. Only the user agrees to a point. It starts only when the user asks. The files stay on this computer, in `~/.awesome-skills/`, and are never committed.
 
 ## Setup
 

@@ -3,15 +3,10 @@ name: managing-cloudflare-application
 id: 6e2a1b93-e04d-42be-a25d-b839dde4fc57
 description: Puts web apps on Cloudflare Workers and keeps them there, all with the same structure — the app is set up with Cloudflare's `cf` tool, and GitHub Actions releases it on every merge, after the project's checks. Use when putting a web app online on Cloudflare, when adding or changing its database, storage, secrets or domain (`cloudflare.config.ts`), or when setting up, repairing or undoing its release.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Managing Cloudflare Application
-
-- **Definition:** makes every web app on Cloudflare, and its release to production, come out with the same structure, by settling the choices the official docs leave open.
-- **In scope:** the config, databases and storage, secrets, domains, the release on every merge, and repairing or undoing a release.
-- **Out of scope:** the app's own code, how Cloudflare works (its docs and its own skills explain it), and the rest of the Cloudflare account.
-- **Already decided:** `cf`, on top of Cloudflare's official skill. GitHub Actions does the release.
 
 ## Setup
 

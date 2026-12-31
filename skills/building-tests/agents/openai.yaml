@@ -1,4 +1,0 @@
-interface:
-  display_name: "Building Tests"
-  short_description: "Write end-to-end tests that prove people can finish the main things a product is for, across web and phone apps"
-  default_prompt: "Use $building-tests when asked for end-to-end tests or a test of a whole flow, or when setting up, writing, changing, running or fixing tests in an e2e/ folder."

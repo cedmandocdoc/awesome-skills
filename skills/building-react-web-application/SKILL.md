@@ -3,15 +3,10 @@ name: building-react-web-application
 id: 83101311-e63c-4973-811e-5a84cc1a9e19
 description: Makes every Vite + React app come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, pages, data, forms, errors, UI parts, styling and tests, on one fixed stack (TypeScript, TanStack Router, Query and Form, Zod, Base UI, Tailwind CSS 4, Zustand). Use when creating a Vite + React app, or when adding, changing, moving or reviewing code in an app whose `package.json` has `vite` and `@tanstack/react-router`.
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
 ---
 
 # Building React Web Application
-
-- **Definition:** makes every Vite + React app come out with the same structure, by settling the choices the official docs leave open.
-- **In scope:** the libraries, folders, names, shared code, where pages, data, forms, errors, UI parts and styling go, the lint rules, and when to write a test.
-- **Out of scope:** how the app looks and behaves (the requirements decide), how a library works (its docs explain it), the backend, tests of whole flows, and deployment.
-- **Already decided:** the libraries and the top-level folders.
 
 ## Workflow
 

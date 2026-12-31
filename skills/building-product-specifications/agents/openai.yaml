@@ -1,4 +1,0 @@
-interface:
-  display_name: "Building Product Specifications"
-  short_description: "Write a complete product spec in short markdown: a PRD, an FRD per feature, and a TRD"
-  default_prompt: "Use $building-product-specifications only when the user names this skill or references a spec file (prd.md, frd.md, trd.md) under a marked docs root."

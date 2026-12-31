@@ -1,17 +1,12 @@
 ---
 name: building-product-specifications
 id: c4912b84-e88f-4515-8c83-e99288abca07
-description: Guides writing a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Use only when the user names this skill (`/building-product-specifications`, `$building-product-specifications`, or "building-product-specifications"), or references a spec file under a marked docs root (`@docs/prd.md`, `@docs/features/checkout/frd.md`).
+description: Guides writing a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Use when the user asks for a PRD, FRD, TRD, or the product specs of an app or a feature, or before changing a spec file under a marked docs root (`docs/prd.md`, `docs/features/checkout/frd.md`).
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
 ---
 
 # Building Product Specifications
-
-- **Definition:** a guide to writing a complete product spec.
-- **In scope:** the product, each feature and the system.
-- **Out of scope:** how the product looks, such as its colors and type; code, files and task lists.
-- **Already decided:** three documents: PRD, FRD and TRD. The skill works out what it is given: it doesn't judge the idea. It asks what is costly to change, decides the rest and lists it.
 
 ## Setup
 

@@ -103,20 +103,6 @@ def check_skill_md(skill):
     return fields
 
 
-def check_openai_yaml(skill, name):
-    path = skill / "agents" / "openai.yaml"
-    if not path.is_file():
-        error(skill, "missing agents/openai.yaml")
-        return
-    text = path.read_text()
-    for field in ("display_name", "short_description", "default_prompt"):
-        if not re.search(rf"^\s+{field}:\s*\S", text, re.M):
-            error(path, f"missing {field}")
-    m = re.search(r"^\s+default_prompt:\s*(.*)$", text, re.M)
-    if m and f"${name}" not in m.group(1):
-        error(path, f"default_prompt does not use ${name}")
-
-
 def check_references(skill):
     refs = skill / "references"
     if not refs.is_dir():
@@ -190,7 +176,6 @@ def main(names):
             continue
         fields = check_skill_md(skill)
         if fields:
-            check_openai_yaml(skill, fields.get("name", ""))
             ids.setdefault(fields.get("id"), []).append(skill.name)
         check_references(skill)
         check_links(skill)
