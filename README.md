@@ -56,7 +56,7 @@ Source formats also work: full GitHub URL, a path to a single skill, or a local 
 | [`building-better-applications`](skills/building-better-applications/) | Proven patterns for how an application works, on the screen and behind it, on any stack — loading data, errors, navigation, page layout, lists, search, forms, saving, sign-in, access, payments, notices, background work, files, first use, and more. No code; use it to specify, design, build, or review. |
 | [`building-tests`](skills/building-tests/) | Write and maintain end-to-end tests that use the apps as a person would, and prove that people can finish the main things a product is for — also when a path crosses web and phone apps. Playwright runs every test, Maestro does the steps on a phone. |
 | [`building-react-web-application`](skills/building-react-web-application/) | Make every Vite + React app come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, pages, data, forms, errors, UI parts, styling, and tests, on one fixed stack (TypeScript, TanStack Router, Query, and Form, Zod, Base UI, Tailwind CSS 4, Zustand). |
-| [`building-react-native-application`](skills/building-react-native-application/) | Make every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests, and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). |
+| [`building-react-native-application`](skills/building-react-native-application/) | Make every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests, and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). Requires [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation`, and [expo/skills](https://github.com/expo/skills) — `eas-app-stores` for releases. |
 | [`building-supabase-application`](skills/building-supabase-application/) | Build Supabase backends that all have the same structure — folders, names, access closed by default, database and Edge Functions, sign-in settings, tests on every pull request, and releases through GitHub Actions with a `DEPLOYMENT.md` for the manual steps. Requires [supabase/agent-skills](https://github.com/supabase/agent-skills). |
 | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) | Put web apps on Cloudflare and keep them there, all with the same structure — the app is set up with Cloudflare's `cf` tool, and GitHub Actions releases it on every merge, after your checks pass. Requires [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli`. |
 | [`managing-skills`](skills/managing-skills/) | Create, update, and maintain any agent skill so that it is consistent, simple, and straightforward. You bring the content or ask for research; it brings the structure, the wording, and the method. |
@@ -74,6 +74,8 @@ These external skill collections pair well with skills in this catalog. Install 
 | [vercel/turborepo](https://github.com/vercel/turborepo) — `turborepo` | `npx skills add vercel/turborepo --skill turborepo` | [`managing-monorepo`](skills/managing-monorepo/) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`building-supabase-application`](skills/building-supabase-application/) |
 | [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli` | `npx skills add cloudflare/skills --skill cf-cli` | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) |
+| [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
+| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation` | `npx skills add callstackincubator/agent-skills --skill react-navigation` | [`building-react-native-application`](skills/building-react-native-application/) |
 | [expo/skills](https://github.com/expo/skills) — `expo-dev-client` | `npx skills add expo/skills --skill expo-dev-client` | [`building-react-native-application`](skills/building-react-native-application/) |
 
 Examples:
@@ -90,6 +92,12 @@ npx skills add supabase/agent-skills
 
 # Cloudflare's own command-line tool, cf
 npx skills add cloudflare/skills --skill cf-cli
+
+# Store releases of Expo apps
+npx skills add expo/skills --skill eas-app-stores
+
+# React Navigation: stacks, tabs, drawers, headers
+npx skills add callstackincubator/agent-skills --skill react-navigation
 
 # Dev-client builds for Expo apps
 npx skills add expo/skills --skill expo-dev-client

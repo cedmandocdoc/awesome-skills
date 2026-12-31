@@ -2,7 +2,6 @@ const queryPlugin = require("@tanstack/eslint-plugin-query");
 const expoConfig = require("eslint-config-expo/flat");
 const boundaries = require("eslint-plugin-boundaries");
 const checkFile = require("eslint-plugin-check-file");
-const unicorn = require("eslint-plugin-unicorn").default;
 const { defineConfig } = require("eslint/config");
 
 const layer = (from, ...to) => ({
@@ -16,7 +15,7 @@ module.exports = defineConfig([
   queryPlugin.configs["flat/recommended-strict"],
   {
     files: ["App.tsx", "src/**/*.{ts,tsx}"],
-    plugins: { boundaries, "check-file": checkFile, unicorn },
+    plugins: { boundaries, "check-file": checkFile },
     settings: {
       "boundaries/elements": [
         { type: "routes", pattern: "src/routes" },
@@ -34,7 +33,10 @@ module.exports = defineConfig([
       "@typescript-eslint/no-non-null-assertion": "error",
       "no-empty": "error",
       "no-param-reassign": ["error", { props: true }],
-      "unicorn/no-array-sort": "error",
+      "no-restricted-properties": [
+        "error",
+        { property: "sort", message: "It changes the original list. Use toSorted." },
+      ],
       "import/no-cycle": "error",
       "check-file/filename-naming-convention": [
         "error",

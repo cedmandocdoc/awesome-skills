@@ -10,13 +10,20 @@ In each row, learn the part from the official docs, then do it our way. Where th
 
 ### Screens
 
+The skill `react-navigation` is the base. Read the file that its table names for the task. Where we differ, our way wins:
+
+| Part | It says | Our way |
+| --- | --- | --- |
+| Writing a navigator | Static or dynamic, as the app does | Always [static](https://reactnavigation.org/docs/static-configuration.md), one navigator per file in `src/routes/`: `RootStack.tsx`, `MainTabs.tsx`. It holds only screens, options and links, and reads no data |
+| Tabs | The phone's own tab bar | `createBottomTabNavigator`, drawn in code. The phone's own is [still imported from `unstable`](https://reactnavigation.org/docs/native-bottom-tab-navigator.md), and can't show our `Icon` |
+
+It doesn't cover these:
+
 | Part | Official docs | Our way |
 | --- | --- | --- |
-| Navigator | [Static configuration](https://reactnavigation.org/docs/static-configuration.md) | Always static, one navigator per file in `src/routes/`: `RootStack.tsx`, `MainTabs.tsx`. It holds only screens, options and links, and reads no data |
-| Screen | [Type checking](https://reactnavigation.org/docs/typescript.md) | It sits in its feature, `src/features/orders/OrdersScreen.tsx` |
 | Values from a link | [Configuring links](https://reactnavigation.org/docs/configuring-links.md) | The screen checks its params with a Zod schema from the feature's `schemas.ts`, because a link can carry anything |
-| Guarded screens | [Authentication flows](https://reactnavigation.org/docs/auth-flow.md) | They sit in a group with an `if`, never checked in a screen. This also holds for screens of one role. The `if` asks `src/common/auth/` |
-| A screen that crashes | [`screenLayout`](https://reactnavigation.org/docs/navigator.md), [error boundaries](https://react.dev/reference/react/Component.md) | Every navigator has `screenLayout: ScreenBoundary`, from `src/common/errors/`. Without it, one broken screen takes down the whole app |
+| Guarded screens | [Authentication flows](https://reactnavigation.org/docs/auth-flow.md) | A group with an `if` that asks `src/common/auth/`, also for screens of one role. Never a check in the screen |
+| A screen that crashes | [`screenLayout`](https://reactnavigation.org/docs/navigator.md) | Every navigator has `screenLayout: ScreenBoundary`, from `src/common/errors/`. Without it, one broken screen takes down the whole app |
 
 ### Data
 

@@ -11,7 +11,7 @@ The stack, folders, names, and sharing rules that hold for every task.
 | Job | Library | Its docs |
 | --- | --- | --- |
 | Build, language | Expo, TypeScript, React with React Compiler | https://docs.expo.dev/llms.txt, https://reactnative.dev/llms.txt, https://react.dev/llms.txt |
-| Screens, links | React Navigation | https://reactnavigation.org/llms.txt |
+| Screens, links | React Navigation 7 | The skill `react-navigation`, then https://reactnavigation.org/llms.txt |
 | Data from a server | TanStack Query | https://tanstack.com/query/latest/docs/framework/react/overview.md |
 | Forms | TanStack Form | https://tanstack.com/form/latest/docs/framework/react/quick-start.md |
 | Checking values | Zod | https://zod.dev/llms.txt |
@@ -21,7 +21,7 @@ The stack, folders, names, and sharing rules that hold for every task.
 | Keyboard | `react-native-keyboard-controller` | https://kirillzyusko.github.io/react-native-keyboard-controller/llms.txt |
 | Other shared state | Zustand | https://zustand.docs.pmnd.rs/llms.txt |
 
-- Learn how a library works from its docs, then do it our way. Where they differ, our way wins.
+- Learn how a library works from its docs or skill, then do it our way. Where they differ, our way wins.
 - A library that does the same job as one above, or a requirement that contradicts a rule here, is a conflict. Tell the user and wait for the decision.
 
 ### Folders

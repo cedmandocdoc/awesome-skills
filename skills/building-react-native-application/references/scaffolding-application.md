@@ -25,7 +25,7 @@ Install every other library of the stack with the first code that needs it.
 ### 3. Add the lint rules
 
 1. Set up [ESLint as Expo does](https://docs.expo.dev/guides/using-eslint.md), then replace its config with [`../assets/eslint.config.js`](../assets/eslint.config.js).
-2. Install as dev dependencies: `@tanstack/eslint-plugin-query`, `eslint-plugin-boundaries`, `eslint-plugin-check-file`, `eslint-plugin-unicorn`.
+2. Install as dev dependencies: `@tanstack/eslint-plugin-query`, `eslint-plugin-boundaries`, `eslint-plugin-check-file`.
 3. Add the scripts `"lint": "eslint . --max-warnings 0"` and `"typecheck": "tsc --noEmit"`. Expo's own `expo lint` checks only some folders and passes on warnings.
 
 The file enforces the folders, the private files, and the types. Change it only when the user agrees.

@@ -3,7 +3,7 @@ name: building-react-native-application
 id: ddfed93c-f419-4c5f-8832-85acc8f85f00
 description: Makes every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). Use when creating an Expo app, when adding, changing, moving or reviewing code in an app whose `package.json` has `expo`, `@react-navigation/native`, and `nativewind`, or when releasing that app to TestFlight, the App Store, or Google Play.
 metadata:
-  version: "4.0.0"
+  version: "5.0.0"
 ---
 
 # Building React Native Application
@@ -11,14 +11,15 @@ metadata:
 - **Definition:** makes every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open.
 - **In scope:** the libraries, folders, names, shared code, where screens, links, data, forms, errors, UI parts and styling go, the lint rules, when to write a test, and how a release is set up.
 - **Out of scope:** how the app looks and behaves (the requirements decide), how a library works (its docs explain it), the backend, tests of whole flows, and what is written on the store pages.
-- **Already decided:** the libraries, the top-level folders, and that the release is part of this skill.
+- **Already decided:** the libraries, the top-level folders, tabs drawn in code, and that the release is part of this skill. Expo's release skill and Callstack's React Navigation skill are the base. GitHub Actions starts the release.
 
 ## Setup
 
 | Item | Kind | Required | When | Done when | How |
 | --- | --- | --- | --- | --- | --- |
-| EAS CLI | user | required | Release | `eas --version` succeeds | `npm install -g eas-cli@latest` |
-| Expo account | user | required | Release | `eas whoami` names the account | Sign up at https://expo.dev/signup, then `eas login` |
+| Callstack's skill, [`react-navigation`](https://github.com/callstackincubator/agent-skills/tree/main/skills/react-navigation) | user | required | Create an app, Build a feature | It is among the project's skills or the user's, found by `name` | `npx skills add callstackincubator/agent-skills --skill react-navigation` |
+| Expo's own skill, [`eas-app-stores`](https://github.com/expo/skills/tree/main/plugins/expo/skills/eas-app-stores) | user | required | Release | It is among the project's skills or the user's, found by `name` | `npx skills add expo/skills --skill eas-app-stores` |
+| Expo account | user | required | Release | `npx eas-cli@latest whoami` names the account | Sign up at https://expo.dev/signup, then `npx eas-cli@latest login` |
 | GitHub CLI and repository | user | required | Release | `gh repo view` finds the repository | https://cli.github.com, then `gh auth login`; create the repository and push the project |
 
 ## Workflow
