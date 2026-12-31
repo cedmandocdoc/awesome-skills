@@ -1,7 +1,7 @@
 // design.md, drawn.
 import type { ReactNode } from "react";
 
-export const look = Object.values(import.meta.glob<string>("../../design.md", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
+export const look = Object.values(import.meta.glob<string>("/design.md", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
 
 // Enough Markdown for these files.
 export function draw(source: string): ReactNode[] {

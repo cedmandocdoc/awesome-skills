@@ -1,4 +1,4 @@
-// Writes system/tokens.css from the front matter of ../design.md: variables, and one class per type style.
+// Writes system/tokens.css from the front matter of design.md: variables, and one class per type style.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
@@ -10,7 +10,7 @@ const flat = (o, stop, path = []) => Object.entries(o ?? {}).flatMap(([k, v]) =>
 const family = (f) => (f.includes(",") ? f : `"${f}", system-ui, sans-serif`);
 
 export function writeTokens(root) {
-  const file = join(root, "../design.md");
+  const file = join(root, "design.md");
   const yaml = existsSync(file) && /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, "utf8"))?.[1];
   const d = yaml ? parse(yaml) : {};
   const vars = [
@@ -30,7 +30,7 @@ export const tokens = () => ({
   name: "design-tokens",
   configResolved: (c) => writeTokens(c.root),
   configureServer(s) {
-    const file = join(s.config.root, "../design.md");
+    const file = join(s.config.root, "design.md");
     s.watcher.add(file);
     s.watcher.on("change", (f) => { if (f === file) writeTokens(s.config.root); });
   },

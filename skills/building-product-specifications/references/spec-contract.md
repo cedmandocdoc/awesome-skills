@@ -14,14 +14,11 @@ Rules for every spec: where it lives, how its decisions get settled, what goes i
 | FRD | `<docs-root>/features/<slug>/frd.md` | One feature: requirements, access, statuses, screens |
 | TRD | `<docs-root>/trd.md` | The whole system: stack, data, external services, environments |
 | Feature TRD | `<docs-root>/features/<slug>/trd.md` | The hard technical core of one feature, such as a calculation engine or an AI assistant |
-| Design | `<docs-root>/design.md` | How the product looks and speaks: every value, and the wording rules |
-| Board | `<docs-root>/board/` | The drawings of the screens. It decides nothing |
 
 - `<slug>` is the feature's name in PRD **Features**, in lowercase with hyphens.
 - A fact lives in one document. The others point to it by name: a role, a feature, `FR-2`.
 - Each thing the product is about has one name, the one in PRD **Key entities**, in every document.
 - Web, mobile and API differences are a section inside the document, never a separate file.
-- **The words decide.** When the board shows something else, the words win. A change starts in the words, then goes to every document and every screen it reaches, in the same task.
 
 ### Docs root
 
@@ -80,7 +77,7 @@ Reply "ok" to take them all, or give the numbers to change.
 
 ## Check
 
-Read the finished document against the PRD, the TRD, and every FRD that shares an entity, a role or a dependency with it. Search all specs and the board for each name and number you changed, and for totals that contain a changed number.
+Read the finished document against the PRD, the TRD, and every FRD that shares an entity, a role or a dependency with it. Search all specs for each name and number you changed, and for totals that contain a changed number.
 
 - A number, limit, role or status has one value everywhere, and is told in one document.
 - Each key entity has one name everywhere.

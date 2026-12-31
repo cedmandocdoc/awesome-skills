@@ -5,6 +5,11 @@ import "../system/base.css";
 import "./frame.css";
 import { describe, resolve, type Target } from "./registry";
 
+// Every style, in the order of the pictures, so that a screen looks the same when it runs.
+import.meta.glob("/components/*/*.css", { eager: true });
+import.meta.glob("/screens/**/*.css", { eager: true });
+import.meta.glob("/drafts/*/*.css", { eager: true });
+
 const q = new URLSearchParams(location.search);
 const initial: Target | null = q.get("id") ? { id: q.get("id")!, view: q.get("view") ?? "" } : null;
 const post = (m: object) => { if (window.parent !== window) window.parent.postMessage(m, "*"); };

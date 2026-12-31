@@ -1,4 +1,4 @@
-// What a *.design.ts file, a *.draft.ts file and flows.ts hold. What a screen is for and what it does stands in the specs.
+// What a *.design.ts file, a *.draft.ts file and flows.ts hold.
 import type { ComponentType } from "react";
 
 export type Viewport = "desktop" | "tablet" | "mobile";
@@ -15,7 +15,7 @@ export interface ComponentDesign<P = any> {
 
 export interface View<P = any> {
   props?: Partial<P>; // merged over base
-  note?: string; // only what neither the picture nor the specs say
+  note?: string; // only what the picture doesn't show
 }
 
 export interface Move {
@@ -25,10 +25,11 @@ export interface Move {
   reduced: string; // what happens for people who asked their device for less motion
 }
 
-// Its name, place and job come from the Screens table of the specs, by the name of the file.
 export interface ScreenDesign<P = any> {
   kind: "screen";
   component: ComponentType<P>;
+  title?: string; // defaults to the file name
+  order: number; // its place in the app
   viewports: Viewport[]; // the first is the one it is designed for
   base?: Partial<P>;
   views: Record<string, View<P>>; // in the order people meet them
@@ -47,7 +48,7 @@ export interface DraftDesign {
 }
 
 export interface Flow {
-  title: string; // the name of the user journey in the PRD
+  title: string; // what the person gets done, such as "Book a repair"
   steps: {
     to: string; // "app/screen#View", reached by a click in the step before
     text: string; // one sentence: what the person does or sees here

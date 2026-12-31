@@ -29,7 +29,7 @@ components:
 
 ## Overview
 
-<What it is and for whom. How it should feel. What the user chose, and why.>
+<What it is and for whom, and how it should feel.>
 
 ## Colors
 
@@ -53,7 +53,7 @@ components:
 
 ## Motion & Micro-interaction
 
-<What the user asked to move, with values under `motion` above. Otherwise: "Nothing moves. Add no animation.">
+<What moves, with values under `motion` above.>
 
 ## Voice & Content Strategy
 
@@ -65,4 +65,4 @@ components:
 
 ## Do's and Don'ts
 
-<Only what a builder would get wrong without it.>
+<Only what an implementer would get wrong without it.>

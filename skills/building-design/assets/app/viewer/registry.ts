@@ -1,9 +1,8 @@
 // Reads every *.design.ts and flows.ts, renders each view once, and describes the whole design.
-// Which screens there are comes from the specs; the viewer and check.mjs use this description.
+// The viewer and check.mjs use this description.
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { parse } from "yaml";
-import { listed } from "./specs";
 import type { ComponentDesign, DraftDesign, Flow, Move, ScreenDesign, Viewport } from "../system/define";
 
 export interface ScreenInfo {
@@ -20,12 +19,12 @@ export interface ComponentInfo { id: string; title: string; purpose: string; var
 export interface Step { screen: string; view: string; text: string; by?: string; message?: string; click?: boolean } // by: the control used, or what happened
 export interface FlowInfo { title: string; steps: Step[] }
 export interface DraftInfo extends Pick<ScreenInfo, "id" | "title" | "viewports" | "main" | "area" | "views"> { question: string; about: string[] }
-export interface Registry { groups: GroupInfo[]; drafts: DraftInfo[]; components: ComponentInfo[]; flows: FlowInfo[]; errors: string[]; notes: string[]; missing: Record<string, string[]>; name: string; values: Record<string, unknown>; pictures: Record<string, string>; css: string[] }
+export interface Registry { groups: GroupInfo[]; drafts: DraftInfo[]; components: ComponentInfo[]; flows: FlowInfo[]; errors: string[]; notes: string[]; name: string; values: Record<string, unknown>; pictures: Record<string, string>; css: string[] }
 export interface Target { id: string; view: string }
 
 const designs = import.meta.glob<{ default?: ComponentDesign | ScreenDesign }>(["/components/*/*.design.ts", "/screens/**/*.design.ts"], { eager: true });
 const draftFiles = import.meta.glob<{ default?: DraftDesign }>("/drafts/*/*.draft.ts", { eager: true });
-const look = Object.values(import.meta.glob<string>("../../design.md", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
+const look = Object.values(import.meta.glob<string>("/design.md", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
 const styles = (o: Record<string, string>) => Object.entries(o).sort().map(([, css]) => css);
 const css = [
   ...styles(import.meta.glob<string>(["/system/tokens.css", "/system/base.css"], { eager: true, query: "?inline", import: "default" })).reverse(),
@@ -89,9 +88,7 @@ export function describe(): Registry {
   const links = new Map<string, { name: string; to: string }[]>();
   const reached = new Set<string>();
   const groups = new Map<string, GroupInfo>();
-  const row = (id: string) => listed.findIndex((l) => l.key === id || l.key === id.split("/")[1]); // where the specs name it
-  for (const [id, s] of [...screens].sort((a, b) => row(a[0]) - row(b[0]))) {
-    if (row(id) < 0) errors.push(`${id}: no spec has this screen. Add it to Screens in its FRD, or remove it here`);
+  for (const [id, s] of [...screens].sort((a, b) => a[1].order - b[1].order)) {
     if (!(mainOf(s) in s.views)) { errors.push(`${id}: main "${s.main}" isn't in views`); continue; }
     for (const view of Object.keys(s.views)) {
       const where = `${id} › ${view}`, html = render(id, view), here: { name: string; to: string }[] = [];
@@ -110,8 +107,10 @@ export function describe(): Registry {
     }
     const g = id.split("/")[0];
     if (!groups.has(g)) groups.set(g, { id: g, title: titleOf(g), screens: [] });
+    const title = s.title ?? titleOf(id);
+    if (groups.get(g)!.screens.some((x) => x.title === title)) errors.push(`${id}: another screen of ${g} is called "${title}" too`);
     groups.get(g)!.screens.push({
-      id, title: listed[row(id)]?.name ?? titleOf(id), area: areas.get(id), viewports: s.viewports, main: mainOf(s), moves: s.moves ?? {},
+      id, title, area: areas.get(id), viewports: s.viewports, main: mainOf(s), moves: s.moves ?? {},
       views: Object.entries(s.views).map(([v, x]) => ({ id: v, note: x.note })),
     });
   }
@@ -143,8 +142,6 @@ export function describe(): Registry {
     for (const x of d.about ?? []) if (!screens.has(x) && !components.has(x)) errors.push(`${id}: about "${x}", which doesn't exist`);
   }
 
-  for (const l of listed) if (![...screens.keys()].some((id) => l.key === id || l.key === id.split("/")[1])) notes.push(`Not drawn: ${l.name} (${l.feature})`);
-
   // The screens each component is on, also through another component.
   const uses = (source = "") => [...new Set([...source.matchAll(/["'](?:\.\.\/)+(?:components\/)?([\w-]+)\/[A-Z]/g)].map((m) => `components/${m[1]}`))].filter((c) => components.has(c));
   const inside = new Map([...components.keys()].map((c) => [c, Object.entries(code).filter(([path]) => path.startsWith(`/${c}/`)).flatMap(([, x]) => uses(x))]));
@@ -156,14 +153,10 @@ export function describe(): Registry {
     for (const c of new Set(uses(source).flatMap((x) => [...reach(x)]))) on.set(c, [...(on.get(c) ?? []), s.title]);
   }
 
-  // What stands in [brackets]: a fact that nobody has given yet.
-  const missing: Record<string, string[]> = {};
-  for (const g of groups.values()) for (const s of g.screens) for (const v of s.views) for (const [, m] of text(pictures[`${s.id}#${v.id}`] ?? "").matchAll(/\[([\p{L}\p{N}][^\]]*)\]/gu)) if (!(missing[m] ??= []).includes(s.title)) missing[m].push(s.title);
-
   const front = parse(/^---\n([\s\S]*?)\n---/.exec(look)?.[1] ?? "") ?? {};
 
   return {
-    pictures, css, notes: [...new Set(notes)], missing, name: front.name ?? "Design", values: front,
+    pictures, css, notes: [...new Set(notes)], name: front.name ?? "Design", values: front,
     drafts: [...drafts].map(([id, d]) => ({ id, title: d.title ?? titleOf(id), question: d.question, about: d.about ?? [], viewports: d.viewports, main: Object.keys(d.options)[0], views: Object.entries(d.options).map(([o, x]) => ({ id: o, note: x.note })) })),
     groups: [...groups.values()], flows, errors: [...new Set(errors)],
     components: [...components].map(([id, p]) => ({ id, title: p.title ?? titleOf(id), purpose: p.purpose, variants: Object.keys(p.variants), width: p.width, on: on.get(id) ?? [] })),

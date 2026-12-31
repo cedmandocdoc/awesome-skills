@@ -1,10 +1,10 @@
 {
-  "name": "board",
+  "name": "design",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --open",
-    "check": "tsc --noEmit && node viewer/check.mjs && design.md lint ../design.md"
+    "check": "tsc --noEmit && node viewer/check.mjs"
   },
   "dependencies": {
     "react": "^19.3.0",

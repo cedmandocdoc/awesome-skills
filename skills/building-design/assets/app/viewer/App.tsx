@@ -57,7 +57,7 @@ function Design({ reg, at }: { reg: Registry; at: string[] }) {
   const menus = [
     ...(!reg.groups.length && reg.drafts.length ? [] : [{ title: "Screens", to: only ? link(only.id) : path(reg.groups[0]?.id ?? ""), on: !task && !system && !trying }]),
     ...(reg.flows.length ? [{ title: "User flows", to: path("flows"), on: !!task }] : []),
-    { title: "Design system", to: path("system"), on: !!system },
+    ...(shared.length ? [{ title: "Design system", to: path("system"), on: !!system }] : []),
     ...(reg.drafts.length ? [{ title: "Drafts", to: path("drafts"), on: trying }] : []),
   ];
   const rows: Row[] = task ? (several && reg.flows.length > 8 ? byApp() : flows())
