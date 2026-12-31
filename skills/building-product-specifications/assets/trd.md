@@ -1,64 +1,56 @@
 ---
 doc_type: trd
-scope: {{product|feature}}
-feature: {{FEATURE_SLUG_OR_OMIT}}
-tier: standard
-spec_revision: 1
 generated_by: building-product-specifications
-depends_on:
-  - {{UPSTREAM_PATHS}}
 ---
 
-# {{TRD_TITLE}}
+# {{TITLE}}
 
 ## Overview
 
-{{SCOPE_AND_PURPOSE}}
+{{WHAT_THIS_COVERS}}
 
 ## Technology stack
 
-| Layer | Choice | Notes |
+| Layer | Choice | Reason |
 | --- | --- | --- |
-| {{LAYER_1}} | {{TECH_1}} | {{NOTES_1}} |
+| {{LAYER}} | {{CHOICE}} | {{REASON_AND_WHAT_WAS_TURNED_DOWN}} |
 
 ## Architecture
 
-{{MERMAID_ARCHITECTURE_DIAGRAM}}
+{{MERMAID_FLOWCHART}}
 
-## Data model and contracts
+{{A_FEW_LINES}}
 
-| Entity / endpoint | Description |
-| --- | --- |
-| {{ENTITY_1}} | {{DESCRIPTION_1}} |
+## Data model
 
-## Communication flows
-
-{{MERMAID_SEQUENCE_OR_FLOW_DIAGRAM}}
-
-## Infrastructure
-
-{{MERMAID_INFRA_DIAGRAM_OR_DESCRIPTION}}
-
-| Component | Platform | Origin or identifier | Shared with |
+| Entity | Key fields | Protected fields | Kept for |
 | --- | --- | --- | --- |
-| {{COMPONENT_PATH_1}} | {{PLATFORM_1}} | {{ORIGIN_OR_ID_1}} | {{SHARED_WITH_1}} |
+| {{ENTITY}} | {{FIELDS_WITH_A_RULE}} | {{FIELD_AND_WHO_MAY_NOT}} | {{HOW_LONG_AND_WHY}} |
+
+## Method
+
+{{INPUTS_STEPS_LIMITS_AND_WORKED_EXAMPLE}}
+
+## External services
+
+| Service | What it is for | What it receives |
+| --- | --- | --- |
+| {{SERVICE_AND_REASON}} | {{PURPOSE}} | {{DATA}} |
 
 ## Security and authentication
 
-- {{SECURITY_1}}
+- {{RULE_AND_WHERE_IT_IS_ENFORCED}}
 
 ## Environments and deployment
 
-| Environment | Trigger | Accounts | Notes |
+| Environment | What runs where | Address | Released by |
 | --- | --- | --- | --- |
-| {{ENV_1}} | {{TRIGGER_1}} | {{ACCOUNTS_1}} | {{NOTES_1}} |
-
-## Tradeoffs and risks
-
-| Decision | Rationale | Risk |
-| --- | --- | --- |
-| {{DECISION_1}} | {{RATIONALE_1}} | {{RISK_1}} |
+| {{ENVIRONMENT}} | {{COMPONENT_AND_PLATFORM}} | {{ADDRESS}} | {{TRIGGER}} |
 
 ## Open questions
 
-- {{QUESTION_1}}
+Until answered, the recommended answer holds.
+
+| Question | Recommended answer |
+| --- | --- |
+| {{QUESTION}} | {{ANSWER_AND_REASON}} |

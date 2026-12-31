@@ -2,58 +2,34 @@
 
 ## Overview
 
-**Docs only.** Creates or amends `<docs-root>/features/<slug>/frd.md`.
-
-## Prerequisites
-
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root**, **Feature slug**, **Create or amend**, **Hub sync**, **Tier**, **Roles and access**, **Platform differences**.
+Use to write or change `<docs-root>/features/<slug>/frd.md`: one feature, with its requirements and its screens.
 
 ## Guidelines
 
-### 1. Resolve docs root and slug
+### 1. Settle
 
-Per [spec-contract.md](./spec-contract.md) → **Resolve docs root** and **Feature slug**.
+Read `prd.md`, `trd.md`, and every FRD this feature depends on or that names it under **Dependencies**. Then [spec-contract.md](./spec-contract.md) → **Settle decisions first**.
 
-### 2. Gather context
+A role, a key entity or the feature itself is missing in the PRD → add it there before using it here. There is no PRD → recommend writing it first. Turned down → name the roles in **Access** and go on.
 
-| Source | What to extract |
+### 2. Write
+
+Template: [`../assets/frd.md`](../assets/frd.md). [spec-contract.md](./spec-contract.md) → **Write**.
+
+| Section | Rule |
 | --- | --- |
-| User input | Feature behavior, rules, acceptance criteria |
-| `prd.md` | Personas, roles, product scope, feature placement — read if present |
-| Existing `frd.md` | On amend: preserve structure; apply requested changes |
-| Related FRDs | Adjacent features for dependency notes |
+| **Functional requirements** | One heading per thing a person or the system does. Acceptance criteria are concrete cases with real values, not the rule again |
+| **States and edge cases** | Statuses of a record, not of a screen. Edge cases only where features meet, or for a mistake in an act that is hard to undo |
+| **Access** | One row per act, one column per PRD role that may do any of them. Each cell is `Allowed`, `Own <entity> only`, `Denied` or `Allowed when <condition>` |
+| **Screens** | One row per page, dialog or step. Several apps, such as phone and shop → a table for each, under a heading with its name. **Shows** holds the facts a person needs. **Inputs** holds each thing they fill in or choose, with the required ones marked `*`. Notes hold only exact words and layout the user gave, and what differs from the usual |
+| **Dependencies** | What this feature needs, and what it changes in others. A changed feature that has an FRD gets a line there that points back: `Checkout FR-3 limits this` |
 
-Missing `prd.md`: [spec-contract.md](./spec-contract.md) → **Upstream reading**. Ask **at most one** clarifying question if feature scope is ambiguous.
+### 3. Report
 
-### 3. Choose tier
+[spec-contract.md](./spec-contract.md) → **Check**, then **Report**.
 
-Per [spec-contract.md](./spec-contract.md) → **Tier**.
+## Check
 
-### 4. Write or amend `frd.md`
-
-Use [`../assets/frd.md`](../assets/frd.md) for new files. Required:
-
-- Frontmatter: `doc_type: frd`, `scope: feature`, `feature`, `depends_on` → `../../prd.md`
-- Initialize or sync `related` with sibling paths; mark missing siblings as TBD in **Related documents**
-- All template sections per tier
-- **Access** — one row per capability (a verb on a resource) the feature exposes, one column per PRD role; each cell `Allowed`, `Own only`, `Denied`, or `Allowed when <condition>`; **Requirement** names the FR ID. Notes below the table say whether a denied resource is hidden or visible but not actionable
-- **Acceptance criteria** — at least one denial per capability a role is denied (`Viewer cannot edit an invoice`)
-- Platform sections inside this file when needed
-
-On amend: [spec-contract.md](./spec-contract.md) → **Create or amend**.
-
-### 5. Sync hubs
-
-Per [spec-contract.md](./spec-contract.md) → **Hub sync** (PRD feature index).
-
-### 6. Confirm to the user
-
-Reply with:
-
-- Docs root path and path to `frd.md`
-- One-line summary; on amend include `spec_revision`
-- Suggested next docs in dependency order: `user-story.md` → `ui-specs.md` → `trd.md`
-
-## Examples
-
-**Create FRD:** Checkout FRD → resolve docs root → write `features/checkout/frd.md` → link from PRD feature index.
+- Each thing a person does under **Functional requirements** has a screen to do it on.
+- Each **Leads to** names a listed screen or a feature.
+- Each status can be reached, and can be left unless it is final. No edge case moves a record in a way the table doesn't.

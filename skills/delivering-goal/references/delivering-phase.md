@@ -2,79 +2,75 @@
 
 ## Overview
 
-**Execution mode.** One phase in one context: choose and size the phase, load its skills, write `phase.md` and its task files, implement the tasks in order with a commit each, then adjust the pending phases from the findings. Run by `phase-deliverer`, or inline when the harness has no subagents. Read each file once; reuse what is already in context.
-
-## Prerequisites
-
-Per [goal-contract.md](./goal-contract.md) → **Output layout**, **Living goal.md**, **Require clear goal**, **Discover skills**, **Phase sizing**, **Task rules**, **Commits**.
+Use to deliver **one** phase of a goal, then stop. The agent that runs this has nothing but the files to go by. It chooses the phase, follows the guide for that kind of phase, and leaves the plan ready for the next agent.
 
 ## Guidelines
 
-### 1. Resume or plan
+### 1. Choose the phase
 
-Read `goal.md`, then take the first matching branch:
+Read `goal.md`, and take the first row that fits:
 
-| Row state | Action |
+| `goal.md` says | Do |
 | --- | --- |
-| A row is `blocked` | The user or parent prompt says the blocker is resolved → clear the blocked task’s `blocked_reason`, set the row `ready`, go to §5. Otherwise return `Blocked phase: <phase-dir> — <task-id>: <reason>` |
-| A row is `ready` | Go to §5 for that phase |
-| Otherwise | Go to §2 |
+| A phase is `started` | Take it. An earlier agent was cut off in it |
+| Otherwise | Take the first `pending` row whose phases under **Depends on** are `done` or `dropped`, and set it to `started`. It breaks [goal-contract.md](./goal-contract.md) → **Size of a phase** → first split it into `pending` rows, each with the **Findings to read** that affect it |
 
-### 2. Choose the phase
+### 2. Look at what is there
 
-1. Candidate = first `pending` row whose dependencies are `done`.
-2. No pending rows → run `goal.md` → **Verification**. All pass → commit **Goal complete**, return `Goal complete: <goal.md>`. A check fails that the latest `done` row was added to fix → return `Blocked delivery: goal check still failing — <check>`. Other fails → add a pending row titled `Fix: <check>` and use it.
-3. Candidate breaks **Phase sizing** → split it into pending rows and use the first.
-4. Candidate needs invented detail → return per **Require clear goal**.
+Run `git status --short`, `git diff HEAD` and `git log -10 --oneline`.
 
-### 3. Brief
-
-1. Load the phase’s skills per **Discover skills**; read each one’s `SKILL.md` **Recipes** to choose task References.
-2. Survey the target area once: structure, conventions, what is built, specs under `docs/` that Sources point to.
-3. Copy [`../assets/phase.md`](../assets/phase.md) → `<goal-dir>/phases/<phase-id>/phase.md`; fill every section.
-
-### 4. Tasks
-
-1. Per **Task rules**, copy [`../assets/task.md`](../assets/task.md) → `<phase-dir>/<NN>-<slug>.md` for each task in run order, grounded in the §3 survey.
-2. Set the `goal.md` row: Status `ready`, Phase dir; bump `map_revision` and changelog when rows changed.
-3. Commit **Phase planned**.
-
-### 5. Implement each task
-
-For each task file in order whose status is not `done`. None left → finish the row per step 4, commit **Task done**, go to §7.
-
-1. **Start** — set `status: in-progress`. Load the `phase.md` → **Skills** not yet in context and the task’s **References** (`basename` → first `<skill-dir>/references/<basename>.md` among loaded skills; `skill/basename` → that skill only). Open the Sources its steps need; specs in `docs/` win over assumptions.
-2. **Steps** — each unchecked step in order: implement within Requirements and Constraints, run the checks it names, check it off. Keep diffs scoped to the task.
-3. **Verify** — run every Verification item, no new features. Fail → fix within scope and re-run. All pass → check off `verify`.
-4. **Findings** — write only what later phases must know: deviations, new dependencies, deferred work, wrong assumptions; else `none`. Set `status: done`. On the last task, run §6 and set the row `done`.
-5. **Commit** — **Task done**. Tasks remain and context is running low → return `Phase partial: <phase-dir>`.
-
-**Blocked:** when a blocker stops a step or verify, set the task `status: blocked` and `blocked_reason`, set the `goal.md` row `blocked`, and return `Blocked phase: <phase-dir> — <task-id>: <reason>`.
-
-### 6. Adjust
-
-Compare this phase’s **Findings** with the pending rows and edit them per **Living goal.md**; the changelog line names the task behind each change.
-
-| Finding | Change |
+| Found | Do |
 | --- | --- |
-| Work no row covers | Add a row ahead of the rows that depend on it |
-| A pending outcome breaks **Phase sizing** | Split it |
-| A pending outcome rests on a wrong assumption | Rewrite it |
-| A pending outcome is done or no longer needed | Drop it |
-| A dependency between rows | Reorder them |
-| Work outside the goal’s scope, or detail nobody gave | Change nothing; after the commit return `Blocked delivery: <reason>` |
+| The phase has a file | Finish the file when it isn't complete. An open task whose result is already true → write its missing findings and tick it. Go on with the first task that is left |
+| Unsaved changes that fit this phase | Keep what is right, and go on from there |
+| Other unsaved changes | They aren't yours. Leave them, and keep them out of every commit. The phase must change the same lines → it is blocked |
 
-Then map every `goal.md` → **Verification** item to a `done` or pending row; add a row for each gap.
+### 3. Do the work
 
-### 7. Confirm to the user
+Load every installed skill whose description covers part of the work, and those named in `goal.md` or `AGENTS.md`. Then follow one guide:
 
-Reply with one line:
-
-| Outcome | Reply |
+| Phase | Guide |
 | --- | --- |
-| Phase delivered | `Phase done: <phase-dir>` |
-| Context ran low | `Phase partial: <phase-dir>` |
-| Goal met | `Goal complete: <goal.md>` |
-| Task blocked | `Blocked phase: <phase-dir> — <task-id>: <reason>` |
-| Cannot plan | `Blocked delivery: <reason>` |
-| Write error | `Failed phase: <reason>` |
+| Its title starts with "Verify" | [verifying-phase.md](./verifying-phase.md) |
+| Any other | [building-phase.md](./building-phase.md) |
+
+Both write a phase file, from [`../assets/phase.md`](../assets/phase.md) to `phases/<phase>.md`:
+
+| Part | Holds |
+| --- | --- |
+| **Sources** | Every source from the goal that this phase needs, word for word |
+| Result | What is true when the task is done: "A member cancels a booking", not "the cancel button" |
+| Files | The main ones the task touches. Left out when it changes none |
+| Limit | Only what the outcome, the sources and the skills don't say: something to reuse, avoid or leave out. Otherwise left out |
+| **Findings** | What a later phase would get wrong without it: a changed decision, a wrong assumption, a new dependency, work put off. In full, with the names of files and terms, so that a search finds it. Nothing → left out. A lasting rule goes in the project's specs, and the finding names the place |
+
+In both:
+
+| When | Do |
+| --- | --- |
+| Something works | Commit it: only your own changes, on the current branch, in the repository's style. Never push unless the user asked |
+| A task is finished | Write its findings, then tick it |
+| Only the user can decide, judge or give something | Write it under **Open questions** in `goal.md`, set the phase to `blocked`, leave the unfinished work uncommitted, and stop |
+| Little room is left in this chat | Stop after a finished task. The next agent continues the phase |
+
+### 4. Adjust the plan
+
+Compare what you found with the `pending` rows:
+
+| Found | Do |
+| --- | --- |
+| It matters to a later phase | Name it in that row's **Findings to read** |
+| Part of the goal that no phase brings | Add a phase |
+| A phase is too big, in the wrong place, or rests on a wrong assumption | Split, move or rewrite it |
+| A phase isn't needed any more | Set it to `dropped`, with the reason |
+| Work that no later verify phase covers | Add one, or widen one, per [goal-contract.md](./goal-contract.md) → **Verify phases** |
+| Work outside the goal, or something nobody decided | Write it under **Open questions** |
+
+### 5. Stop
+
+Set the phase to `done`, and stop, also when other phases are left.
+
+## Check
+
+- Every task is ticked, and `git status` shows none of your changes left over.
+- An agent that reads only the files knows everything you know that matters later.

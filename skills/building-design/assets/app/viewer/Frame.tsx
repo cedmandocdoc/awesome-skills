@@ -1,93 +1,78 @@
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+// Runs design code, apart from the viewer: one screen or component, or the description of everything.
+import { Component, useEffect, useState, type ReactNode } from "react";
 import "../system/tokens.css";
-import "../system/type.css";
-import "../system/motion.css";
+import "../system/base.css";
 import "./frame.css";
-import { registry, resolve } from "./registry";
-import type { Target } from "./meta";
+import { describe, resolve, type Target } from "./registry";
+
+// Every style, in the order of the pictures, so that a screen looks the same when it runs.
+import.meta.glob("/components/*/*.css", { eager: true });
+import.meta.glob("/screens/**/*.css", { eager: true });
+import.meta.glob("/drafts/*/*.css", { eager: true });
 
 const q = new URLSearchParams(location.search);
-const initial: Target | null = q.get("id")
-  ? { id: q.get("id")!, state: q.get("state") ?? undefined, preset: q.get("preset") ?? undefined, key: 0 }
-  : null;
+const initial: Target | null = q.get("id") ? { id: q.get("id")!, view: q.get("view") ?? "" } : null;
+const post = (m: object) => { if (window.parent !== window) window.parent.postMessage(m, "*"); };
+if (q.has("all")) {
+  post({ type: "all", registry: describe() });
+  import.meta.hot?.on("vite:afterUpdate", () => location.reload());
+}
 
 class Boundary extends Component<{ children: ReactNode }, { error?: Error }> {
   state: { error?: Error } = {};
   static getDerivedStateFromError(error: Error) { return { error }; }
   render() {
-    return this.state.error ? <pre className="dv-frame-error">{this.state.error.stack ?? String(this.state.error)}</pre> : this.props.children;
+    return this.state.error ? <pre className="dv-error">{this.state.error.stack ?? String(this.state.error)}</pre> : this.props.children;
+  }
+}
+
+// A click where nothing happens shows what does something here.
+function hint() {
+  document.querySelectorAll(".dv-hint").forEach((x) => x.remove());
+  for (const el of document.querySelectorAll("[data-goto]:not(:disabled), label:has(input, textarea, select)")) {
+    const { left, top, width, height } = el.getBoundingClientRect(), box = document.createElement("i");
+    box.className = "dv-hint";
+    Object.assign(box.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+    box.onanimationend = () => box.remove();
+    document.body.append(box);
   }
 }
 
 export function Frame() {
   const [target, setTarget] = useState(initial);
-  const fit = useRef<HTMLDivElement>(null);
 
+  // The open screen gets its next view as a message, so what changes between two views can move.
   useEffect(() => {
-    if (window.parent === window) return;
-    const on = (e: MessageEvent) => { if (e.source === window.parent && e.data?.type === "render") setTarget(e.data.target); };
+    const on = (e: MessageEvent) => { if (e.source !== window.parent) return; if (e.data?.type === "show") setTarget(e.data.target); };
     window.addEventListener("message", on);
-    window.parent.postMessage({ type: "ready", registry: q.has("stage") ? registry : undefined }, "*");
+    if (q.has("live")) post({ type: "ready" });
     return () => window.removeEventListener("message", on);
   }, []);
 
-  // The live stage stays interactive: it hands the viewer zoom gestures, shortcuts, and space-to-pan the screen leaves unused.
+  // A control with data-goto opens another screen or view. Links and forms never load a page.
   useEffect(() => {
-    if (window.parent === window || !q.has("stage")) return;
-    const post = (m: object) => window.parent.postMessage(m, "*");
-    const editable = (t: EventTarget | null) => (t as HTMLElement | null)?.closest?.("input, select, textarea, [contenteditable='true']");
-    const wheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      post({ type: "zoom", x: e.clientX, y: e.clientY, deltaY: e.deltaY });
+    const click = (e: MouseEvent) => {
+      const el = e.target as HTMLElement;
+      if (el.closest("a")) e.preventDefault();
+      const to = el.closest<HTMLElement>("[data-goto]")?.dataset.goto;
+      if (to) post({ type: "goto", to });
+      else if (!el.closest("label, input, textarea, select")) hint();
     };
-    const key = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-      if (e.key === " ") {
-        if (e.type === "keydown" && !(e.target as HTMLElement).closest("button, a, summary, [role='button']")) e.preventDefault();
-        post({ type: "space", down: e.type === "keydown" });
-      } else if (e.type === "keydown" && /^(\\|[bprtf123]|ArrowLeft|ArrowRight)$/i.test(e.key)) post({ type: "key", key: e.key });
-    };
-    const blur = () => post({ type: "space", down: false });
-    window.addEventListener("wheel", wheel, { passive: false });
-    window.addEventListener("keydown", key);
-    window.addEventListener("keyup", key);
-    window.addEventListener("blur", blur);
-    return () => {
-      window.removeEventListener("wheel", wheel);
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("keyup", key);
-      window.removeEventListener("blur", blur);
-    };
+    const submit = (e: SubmitEvent) => e.preventDefault();
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") post({ type: "escape" }); };
+    const wheel = (e: WheelEvent) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); post({ type: "zoom", x: e.clientX, y: e.clientY, by: e.deltaY }); } };
+    document.addEventListener("wheel", wheel, { passive: false });
+    document.addEventListener("keydown", key);
+    document.addEventListener("click", click);
+    document.addEventListener("submit", submit);
+    return () => { document.removeEventListener("wheel", wheel); document.removeEventListener("keydown", key); document.removeEventListener("click", click); document.removeEventListener("submit", submit); };
   }, []);
 
-  // Board frames size themselves to a UI block's content.
-  useEffect(() => {
-    const el = fit.current;
-    if (!el || window.parent === window) return;
-    const ro = new ResizeObserver(() => window.parent.postMessage({ type: "size", height: el.offsetHeight + 64 }, "*"));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [target?.id]);
+  useEffect(() => { if (target) post({ type: "shown" }); }, [target]);
 
+  if (q.has("all")) return null;
   const r = target && resolve(target);
-
-  // A state below the first viewport opens scrolled to where it happens; stepping in Play glides there.
-  const mounted = useRef("");
-  useEffect(() => {
-    const at = r?.at;
-    const instance = target ? `${target.id}:${target.key}` : "";
-    const fresh = mounted.current !== instance;
-    mounted.current = instance;
-    if (!at) return;
-    const id = requestAnimationFrame(() =>
-      document.querySelector(`[data-slot="${at}"], [data-motion="${at}"]`)?.scrollIntoView({ block: "start", behavior: fresh ? "instant" : "smooth" }));
-    return () => cancelAnimationFrame(id);
-  }, [target, r?.at]);
-
-  if (!target || !r) return <p className="dv-frame-empty">Nothing to render{target ? ` for ${target.id}` : ""}.</p>;
-  const node = <Boundary key={`${target.id}:${target.key}`}><r.Component {...r.props} /></Boundary>;
-  return target.id.startsWith("ui/")
-    ? <div className="dv-frame-ui"><div ref={fit} className="dv-frame-fit">{node}</div></div>
-    : node;
+  if (!target || !r) return target || !q.has("live") ? <p className="dv-error">Nothing to show for {target?.id}.</p> : null;
+  const node = <Boundary key={target.id.startsWith("drafts/") ? `${target.id}#${target.view}` : target.id}><r.Component {...r.props} /></Boundary>;
+  return target.id.startsWith("components/") ? <div className="dv-component" style={{ width: r.width ?? "max-content" }}>{node}</div> : node;
 }

@@ -2,100 +2,40 @@
 
 ## Overview
 
-Place packages, add a package, or initialize a pnpm + Turborepo TypeScript workspace.
-
-## Prerequisites
-
-- [monorepo-contract.md](./monorepo-contract.md) — toolchain, folder roles, scoped names, private root
-- [managing-scripts.md](./managing-scripts.md) when writing root `turbo.json` or package runners
+Use when starting a repository for several apps, or when adding an app, a shared package, or a script. A repository comes out that follows the official docs, with one root command per app.
 
 ## Guidelines
 
-### Decision tree
+In each row, learn the part from the official docs, then do it our way. Once `turbo` is installed, read its docs in `node_modules/turbo/docs/README.md` instead of the website, because they match the installed version.
 
-| Situation | Go to |
+| Part | Official docs | Our way |
+| --- | --- | --- |
+| Root files | [Structuring a repository](https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository.md), [pnpm workspaces](https://pnpm.io/workspaces) | Write them yourself. `create-turbo` adds sample apps |
+| Folders | [Package types](https://turborepo.dev/docs/core-concepts/package-types.md) | Apps in `apps/`, shared code in `packages/`. A package anywhere else, such as `e2e/`, gets its own line in `pnpm-workspace.yaml` |
+| Shared package | [Internal packages](https://turborepo.dev/docs/core-concepts/internal-packages.md) | Its name ends in its folder: `packages/money` is `@shop/money` |
+| Root commands | [Running tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks.md) | One per app and script, as below, instead of one `dev` or `build` for everything |
+| `AGENTS.md` | None | Add the line in **Examples** to the one at the root |
+
+### Root commands
+
+A root command is named `<folder>:<script>`. When a script is added, renamed, or removed, change its root command too.
+
+| The script | Root command |
 | --- | --- |
-| Add or move a package | **Add package** |
-| Where does this live? | Contract **Folder roles**, then **Tree** |
-| Root `.gitignore` missing or incomplete | **Gitignore** |
+| Its result can be cached, or another package must be built first: build, type check, lint, tests | `"web:build": "turbo run build --filter=@shop/web"` |
+| Anything else: a dev server, a database, a phone simulator | `"web:dev": "pnpm --filter @shop/web dev"` |
 
-### Tree
+To run one task in every package, use `pnpm turbo run <task>`.
 
-```
-.
-├── apps/
-│   └── <app>/
-├── packages/
-│   └── <lib>/
-├── package.json
-├── pnpm-workspace.yaml
-├── pnpm-lock.yaml
-├── turbo.json
-└── .gitignore
+## Examples
+
+The line for `AGENTS.md`:
+
+```md
+- pnpm and Turborepo. Read `node_modules/turbo/docs/README.md` before changing the setup. Root commands are named per app: `pnpm web:dev`.
 ```
 
-### Workspace membership
+## Check
 
-```yaml
-packages:
-  - "apps/*"
-  - "packages/*"
-```
-
-When nesting (`packages/config/*`), add that glob.
-
-### Gitignore
-
-No file → write the template below. File exists → add missing template patterns; keep extra lines.
-
-`.env` does not match `.env.example`. Framework patterns (`.expo`, `.vite`, `.next`) belong in stack skills; merge them into this file.
-
-```gitignore
-node_modules
-.turbo
-dist
-*.tsbuildinfo
-coverage
-.env
-.env*.local
-.DS_Store
-```
-
-Report whether `.gitignore` was created or merged, and which patterns were added.
-
-### Dependency direction
-
-`apps/` → `packages/` → `packages/`. Apps are leaves. A runnable product that other packages import is a library under `packages/`.
-
-### Add package
-
-1. Pick the role from the contract → directory under `apps/` or `packages/`.
-2. Name the package `@scope/<dir>`.
-3. Set `"private": true`. Consumers depend with `"workspace:*"`.
-4. Public surface via `exports` — [managing-imports.md](./managing-imports.md).
-5. Package runners — [managing-scripts.md](./managing-scripts.md).
-6. Confirm `pnpm-workspace.yaml` covers the folder.
-
-### Confirm to the user
-
-Report the package path, scoped name, and role.
-
-## Setup
-
-### Initialize workspace
-
-1. Private root `package.json` — `scripts` empty until packages exist; then runners ([managing-scripts.md](./managing-scripts.md)).
-2. `pnpm-workspace.yaml` with `apps/*` and `packages/*`.
-3. `turbo.json` with a task per Turbo task the packages define ([managing-scripts.md](./managing-scripts.md) → **Graph**).
-4. Create `apps/` and `packages/`.
-5. Pin `packageManager` to the repo’s pnpm version.
-6. Root `.gitignore` (**Gitignore**).
-
-### Confirm to the user
-
-Report the workspace root, the files created, and the instruction files changed.
-
-## References
-
-- [pnpm workspaces](https://pnpm.io/workspaces)
-- [Turborepo — Structuring a repository](https://turbo.build/repo/docs/crafting-your-repository/structuring-a-repository)
+- `pnpm -r list --depth -1` shows every package of the repository.
+- Every root command starts.

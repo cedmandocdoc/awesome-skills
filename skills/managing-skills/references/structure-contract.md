@@ -42,7 +42,7 @@ Start from [`../assets/skill-template.md`](../assets/skill-template.md).
 
 | Part | Holds |
 | --- | --- |
-| `description` | What the skill does, then when to use it, in the third person. An agent loads the skill by this text alone, so name the words and files a request would contain. At most 1,024 characters. For a skill that must wait to be called: "Use only when the user names this skill." |
+| `description` | What the skill does, then when to use it, in the third person. An agent loads the skill by this text alone, so name the words and files a request would contain. At most 1,024 characters. A skill that only shapes the work the user asked for loads by itself. One that starts something bigger, such as hours of work, [waits to be called](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill): "Use only when the user names this skill." |
 | `metadata.version` | Raise the first number when users must change something, the second for a new ability, the third for the rest |
 | **Setup** | Only when someone must install, sign in, or answer something first, per [adding-setup.md](./adding-setup.md). Otherwise left out |
 | **Workflow** | The steps of the template that the skill needs. Below them, only limits that hold for every task |

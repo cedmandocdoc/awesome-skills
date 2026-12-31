@@ -1,0 +1,45 @@
+name: Check Supabase
+
+on:
+  pull_request:
+    paths: ["{{SUPABASE_ROOT}}/**", "{{LOCKFILE}}", ".github/workflows/check-supabase.yml"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: "{{WORKING_DIRECTORY}}"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
+      - name: Check the config
+        run: supabase config validate
+      - name: Rebuild the database from the migrations
+        run: supabase db start
+      - name: Compare the migrations with the schema files
+        run: supabase db schema declarative sync --exit-code
+      - name: Run the database tests
+        run: supabase test db
+      - name: Look for mistakes inside database functions
+        run: supabase db lint --schema public,private --fail-on error
+      - name: Look for issues
+        run: supabase issues --fail-on warning
+      - name: Compare the generated types
+        run: |
+          supabase gen types typescript > supabase/functions/_shared/database.types.ts
+          git add --intent-to-add .
+          git diff --exit-code
+      - uses: denoland/setup-deno@v2
+      - name: Check and test the Edge Functions
+        run: |
+          for config in supabase/functions/*/deno.json; do
+            name=$(basename "$(dirname "$config")")
+            deno check --config "$config" "supabase/functions/$name/index.ts"
+            deno test --allow-env --config "$config" "supabase/functions/tests/$name"
+          done

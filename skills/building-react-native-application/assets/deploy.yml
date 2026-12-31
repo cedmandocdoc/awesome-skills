@@ -1,0 +1,48 @@
+name: Deploy {{NAME}}
+
+on:
+  push:
+    branches: ["{{PRODUCTION_BRANCH}}"]
+    paths:
+      - "{{APP_FOLDER}}/**"
+      - "{{LOCKFILE}}"
+      - ".github/workflows/deploy-{{NAME}}.yml"
+      - "!{{APP_FOLDER}}/DEPLOYMENT.md"
+      - "!{{APP_FOLDER}}/store.config.json"
+  workflow_dispatch:
+
+concurrency: deploy-{{NAME}}
+
+permissions:
+  contents: read
+
+jobs:
+  # One job like this for every workflow that checks pull requests.
+  check:
+    uses: ./.github/workflows/{{CHECK_WORKFLOW}}
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/{{PRODUCTION_BRANCH}}'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secret
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Set EXPO_TOKEN in Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "{{NODE_VERSION}}"
+      - uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Build and submit
+        working-directory: "{{APP_FOLDER}}"
+        run: eas build --platform all --profile production --auto-submit --non-interactive --no-wait

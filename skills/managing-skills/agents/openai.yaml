@@ -1,4 +1,0 @@
-interface:
-  display_name: "Managing Skills"
-  short_description: "Create, update, and maintain any agent skill with one simple structure"
-  default_prompt: "Use $managing-skills to create, update, simplify, review, or maintain an agent skill or a SKILL.md."

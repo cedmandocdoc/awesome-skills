@@ -2,191 +2,87 @@
 
 ## Overview
 
-Shared layout, frontmatter, resolve rules, and hub sync for all `building-product-specifications` workflows. Recipe bodies cover doc-type content only.
+Rules for every spec: where it lives, how its decisions get settled, what goes in, and what the user hears at the end.
 
 ## Guidelines
 
-### Model
+### Documents
 
-| Level | Scope document | Companion documents |
+| Document | Path | Holds |
 | --- | --- | --- |
-| **Product** | `prd.md` | `trd.md`, `user-story.md`, `ui-specs.md` |
-| **Feature** | `frd.md` | `trd.md`, `user-story.md`, `ui-specs.md` |
+| PRD | `<docs-root>/prd.md` | The product: why, for whom, constraints, key entities, roles, business rules, journeys, expected scale, features in build order |
+| FRD | `<docs-root>/features/<slug>/frd.md` | One feature: requirements, access, statuses, screens |
+| TRD | `<docs-root>/trd.md` | The whole system: stack, data, external services, environments |
+| Feature TRD | `<docs-root>/features/<slug>/trd.md` | The hard technical core of one feature, such as a calculation engine or an AI assistant |
 
-One file per doc type per scope. Platform differences (web, mobile, API) live as sections inside that file — not as separate `*-<app>.md` files.
+- `<slug>` is the feature's name in PRD **Features**, in lowercase with hyphens.
+- A fact lives in one document. The others point to it by name: a role, a feature, `FR-2`.
+- Each thing the product is about has one name, the one in PRD **Key entities**, in every document.
+- Web, mobile and API differences are a section inside the document, never a separate file.
 
-### Author signature
+### Docs root
 
-Static UUID identifying docs roots created by this skill:
+Search the repository for an `index.md` whose frontmatter has `doc_type: docs-root-index` and this `author`:
 
 ```text
 7f3a9c2e-1b4d-5e8f-a6c3-2d9e8f1b4c5a
 ```
 
-Every `<docs-root>/index.md` must include this value in frontmatter `author`. Search the repository for that field to locate the docs root — do not infer the root from `prd.md`, `frd.md`, or other spec paths alone.
+Its folder is the docs root.
 
-### Output layout
+### Settle decisions first
 
-Only this skill creates or replaces `<docs-root>/index.md`, the docs root marker.
+1. Read what the guide lists. Collect every answer the document needs that the user, the specs and the project don't give.
+2. Sort each one:
 
-```text
-<docs-root>/
-  index.md                 # docs root marker
-  prd.md
-  trd.md                   # optional: system / platform architecture
-  user-story.md            # optional: product-level journeys
-  ui-specs.md              # optional: shared chrome, product navigation, cross-cutting states
-  features/
-    <feature-slug>/
-      frd.md               # feature hub — behavior + links to siblings
-      trd.md
-      user-story.md
-      ui-specs.md           # flow, screen structure, view states for the feature
-```
-
-Templates: [`../assets/`](../assets/).
-
-### Resolve docs root
-
-1. Search per **Finding docs root**.
-2. **Decide location:**
-   - **One match** → use that folder.
-   - **Multiple matches** → ask which root (list full paths to each `index.md`).
-   - **No match** → `SKILL.md` → **Setup** creates one.
-3. Write specs only under the resolved root.
-
-### Finding docs root
-
-Search the repository for `index.md` files whose YAML frontmatter contains **all** of:
-
-| Field | Value |
+| Kind | Do |
 | --- | --- |
-| `doc_type` | `docs-root-index` |
-| `author` | `7f3a9c2e-1b4d-5e8f-a6c3-2d9e8f1b4c5a` (see **Author signature**) |
-| `generated_by` | `building-product-specifications` **or** legacy `managing-product-specifications` |
+| Costly to change once built: key entities and how they relate, who or what comes first, money, access, statuses, what is kept or deleted, external services, scope | Put it in the table |
+| Anything smaller | Decide it, and list it in the final report |
 
-The docs root is the parent directory of each matching `index.md` (e.g. `docs/index.md` → `docs/`). After resolving, list and read spec files only under that directory.
-
-### Feature slug
-
-Build from the feature title:
-
-- lowercase, hyphens only, max ~40 chars
-- drop filler words when helpful (`implement`, `the`, `a`)
-- example: `User profile settings` → `user-profile-settings`
-
-Folder: `<docs-root>/features/<feature-slug>/`.
-
-### Path resolution
-
-| Target | Path |
-| --- | --- |
-| PRD | `<docs-root>/prd.md` |
-| Product TRD | `<docs-root>/trd.md` |
-| Product user story | `<docs-root>/user-story.md` |
-| Product UI specs | `<docs-root>/ui-specs.md` |
-| FRD | `<docs-root>/features/<feature-slug>/frd.md` |
-| Feature companion | `<docs-root>/features/<feature-slug>/<type>.md` |
-
-`<type>` is one of: `trd`, `user-story`, `ui-specs`.
-
-### Create or amend
-
-Every create recipe handles both intents:
-
-| Target file | Action |
-| --- | --- |
-| Missing | Write from the matching template; set `spec_revision: 1` |
-| Exists | Read full file; apply requested changes; bump `spec_revision`; append **Spec changelog** |
-
-Ask once before overwrite when the user said "create" and a file already exists with conflicting content the amend would replace wholesale.
-
-### Upstream reading
-
-| Doc | Read before drafting |
-| --- | --- |
-| PRD | User brief; optional project README / AGENTS.md |
-| FRD | `prd.md` when present |
-| Product `trd.md` / `user-story.md` / `ui-specs.md` | `prd.md` |
-| Feature `trd.md` / `user-story.md` / `ui-specs.md` | `frd.md`; product companion of the same type when present |
-
-Missing upstream: ask once whether to proceed with TBD sections or create upstream first. Facts only from user input and upstream docs.
-
-### Frontmatter (all generated specs)
-
-| Field | Required | Purpose |
-| --- | --- | --- |
-| `doc_type` | yes | `docs-root-index`, `prd`, `frd`, `trd`, `user-story`, `ui-specs` |
-| `scope` | yes | `product` or `feature` |
-| `feature` | feature scope | Feature slug |
-| `tier` | on create | `minimal`, `standard`, or `comprehensive` |
-| `spec_revision` | yes | Integer; start at `1`, bump on each amend |
-| `generated_by` | yes | `building-product-specifications` |
-| `author` | `docs-root-index` only | **Author signature** UUID |
-| `depends_on` | when applicable | Relative paths to upstream scope docs |
-| `related` | FRD hub | Map of sibling doc paths |
-
-### Tier (depth)
-
-| Tier | When | Behavior |
-| --- | --- | --- |
-| **minimal** | Spike, early idea, user says "keep it short" | Abbreviated sections from template |
-| **standard** | Default | Full template sections |
-| **comprehensive** | Enterprise, multi-team, user says "full spec" | Standard + appendices, extra diagrams, glossary |
-
-Infer tier from user phrasing; if unclear, default to **standard**. On amend, keep the existing tier unless the user asks to change depth.
-
-### Roles and access
-
-- PRD **Roles** is the only place roles are defined; every other spec uses its role names. A role the PRD lacks → ask the user to add it to the PRD before using it.
-- **Roles** lists Anonymous and every system actor (scheduled job, webhook) the product has.
-- PRD **Roles** and FRD **Access** appear at every tier; minimal tier may collapse each to one line (`Signed-in user: all; Anonymous: denied`).
-- Specs state what each role may do; how it is enforced belongs in TRD **Security and authentication**.
-
-### Platform differences
-
-When web, mobile, or API diverge, add a short section inside the same file (e.g. `## Web`, `## Mobile`). Omit sections that do not apply.
-
-### Hub sync
-
-| When | Sync |
-| --- | --- |
-| Feature companion created/amended and `frd.md` exists | Update `related` in FRD frontmatter and **Related documents** body |
-| FRD created/amended and `prd.md` exists | Update PRD **Features** table row linking to this FRD |
-
-```yaml
-related:
-  user_story: user-story.md
-  ui_specs: ui-specs.md
-  trd: trd.md
-```
-
-Omit keys for files that do not exist yet; add them when those files are created. If the user did not ask to update the PRD, note the suggested PRD edit in the confirmation message.
-
-### Spec changelog
-
-Every amend bumps `spec_revision` and appends a row to **Spec changelog** (add section if missing):
+3. Show the table in one message, costliest first, with one recommended answer per row, then wait:
 
 ```markdown
-### Spec changelog
+| # | Decision | Recommended | Why |
+| --- | --- | --- | --- |
+| 1 | Two members want the same tool on Saturday. Who gets it? | Whoever asked first | Everyone can see why, and nobody has to choose |
+| 2 | Who pays for a broken tool? | The borrower, up to the price the owner listed | Owners stop lending without it |
 
-| Rev | Date | Summary |
-| --- | --- | --- |
-| 2 | YYYY-MM-DD | Added API error handling to acceptance criteria |
+Reply "ok" to take them all, or give the numbers to change.
 ```
 
-### No auto-spawn
+- No open decision → write straight away.
+- The user leaves a row open, says to go ahead without asking, or nobody can answer → write with the recommended answer, and put the row in **Open questions**.
+- A fact that only the user knows, such as a price or an address, is never invented: it goes in **Open questions**.
+- The request goes against a spec → add a row that names both sides.
 
-Creating or amending one spec writes **only** that file (plus required hub syncs). Suggest next docs in the confirmation; create siblings only when the user requests them.
+### Write
 
-### Separate repositories
-
-Same layout per repo. Cross-repo links use full URLs or paths the user provides in `depends_on` / `related`.
-
-### Diagrams
-
-| Doc | Format |
+| File | Do |
 | --- | --- |
-| TRD | Mermaid `flowchart`, `sequenceDiagram`, `C4Context` for architecture and flows |
-| Feature `ui-specs.md` | Mermaid `flowchart` for screen navigation; `stateDiagram-v2` when in-screen transitions are multi-branch; transition tables alone when the in-screen path is linear and short |
-| Product `ui-specs.md` | Mermaid `flowchart` when documenting shared shell navigation |
+| Missing | Fill the guide's template |
+| Exists | Read it whole and change it in place, keeping its headings and IDs |
+
+- Facts, not code: say what is true, not how the code does it. Files, functions, components, column names, queries and endpoints stay out.
+- Only what differs from the usual. How an app usually loads, fails or checks a form stays out, unless this product does it in its own way.
+- Write a settled decision where it applies, with its reason: `A loan lasts 7 days, because that covers one weekend project.` An option that was turned down goes in the same reason. The user gave none → `decided by the product owner`, never an invented one. A changed decision replaces the old one and its reason.
+- Leave out a section with nothing to say, except **Roles and access rules** and **Access**.
+- Write only the document the user asked for. In the others, change only the lines it makes untrue, and add what the user agreed to add.
+
+### Report
+
+- **Decided alone:** each decision the user didn't make, with its reason
+- Contradictions found, and how each ended
+- Open questions
+
+## Check
+
+Read the finished document against the PRD, the TRD, and every FRD that shares an entity, a role or a dependency with it. Search all specs for each name and number you changed, and for totals that contain a changed number.
+
+- A number, limit, role or status has one value everywhere, and is told in one document.
+- Each key entity has one name everywhere.
+- Nothing here is out of scope in the PRD, and every feature it depends on is built before it.
+- Nothing is deleted while a record that is kept still needs it.
+- Every line passes **Write**, and no `{{placeholder}}` is left.
+
+Fix a contradiction that the user's answers already settle, in every file it touches. Ask about any other.

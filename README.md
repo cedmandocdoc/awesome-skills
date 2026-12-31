@@ -32,8 +32,8 @@ Examples:
 # Install only the goal-delivery skill
 npx skills add cedmandocdoc/awesome-skills --skill delivering-goal
 
-# Install a skill and a required skill dependency
-npx skills add cedmandocdoc/awesome-skills --skill composing-react-native-application --skill managing-monorepo
+# Install several skills
+npx skills add cedmandocdoc/awesome-skills --skill building-react-web-application --skill managing-monorepo
 
 # Install to Cursor globally, non-interactive
 npx skills add cedmandocdoc/awesome-skills -g -a cursor -y
@@ -44,70 +44,48 @@ npx skills use cedmandocdoc/awesome-skills@delivering-goal --agent cursor
 
 Source formats also work: full GitHub URL, a path to a single skill, or a local clone (`npx skills add ./awesome-skills`). See the [skills package README](https://www.npmjs.com/package/skills) for the full CLI reference.
 
+## Update
+
+In a project, update the skills of this catalog, and remove the ones that it no longer has:
+
+```bash
+npx skills update -p --source cedmandocdoc/awesome-skills --prune
+```
+
+Skills from other sources stay as they are. New skills in this catalog aren't installed; add them with `npx skills add`. Then ask your agent to read what changed in the skills and bring the project in line.
+
 ## Available skills
 
 | Skill | What it does |
 | --- | --- |
-| [`managing-context-sessions`](skills/managing-context-sessions/) | Carry focused context for one piece of work across agent sessions — create, continue, update, and close a session file that declares what is agreed, ruled out, and open, with pointers to where each part lives. Invoke explicitly. |
-| [`delivering-goal`](skills/delivering-goal/) | Plan `goal.md`, then deliver it phase by phase — one subagent plans each phase into task files, implements them, and commits each. |
-| [`managing-monorepo`](skills/managing-monorepo/) | TypeScript pnpm + Turborepo workspace: `apps/` vs `packages/`, imports (`exports`, `workspace:*`), and package runners (`<dir>:<script>`). |
-| [`building-mvp`](skills/building-mvp/) | Take an app idea to a deployed MVP with few prompts — settle the idea, install the stage skills, answer every setup question up front, probe each credential one at a time, then deliver from specs to production on Vite + React, Cloudflare Workers, and Supabase. Invoke explicitly. |
-| [`building-idea`](skills/building-idea/) | Build out an app or feature idea through a steered conversation — asks, suggests, or looks up one decision per turn from problem to MVP scope, flows, data, and stack. Invoke explicitly. |
-| [`consulting-experts`](skills/consulting-experts/) | Assemble the experts any goal needs — declare the goal, the output, and the team, confirm them, run the team, and deliver the output in the form and place you asked for. Invoke explicitly. |
-| [`building-product-specifications`](skills/building-product-specifications/) | Create and amend product specs (PRD, FRD, TRD, user stories, UI specs with view states) with consistent layout and frontmatter — docs only, no implementation. |
-| [`building-design`](skills/building-design/) | Build and amend runnable designs: a DESIGN.md with motion, voice, implementation rules, and decisions, plus HTML/CSS/JS component and page previews with switchable states, spec files, and final copy. |
-| [`building-walkthroughs`](skills/building-walkthroughs/) | Build and maintain hands-on walkthroughs of a whole app — one guide per task with exact steps and expected results, grouped by area and chained into journeys, every screen covered or listed as a gap — shown on a full-screen map viewer. Invoke explicitly. |
-| [`building-tests`](skills/building-tests/) | Build and run committed tests from user expectations — segments (one actor, one surface, state to state), journeys chained across actors and surfaces, and route-wide properties — Markdown definitions with one implementation per surface, run by a bundled runner. Invoke explicitly. |
-| [`building-react-web-application`](skills/building-react-web-application/) | Build Vite + React SPAs on a fixed stack (Tailwind v4, TanStack Router, Query, and Form, Zod) with strategies for structure, data and errors, async states, forms, auth guards, and porting a supplied design. |
-| [`building-react-native-application`](skills/building-react-native-application/) | Build Expo/React Native apps on a fixed stack (NativeWind, React Navigation, TanStack Query and Form, Zod) with strategies for structure, data and errors, async states, forms, auth guards, and porting a supplied design. |
-| [`composing-react-native-application`](skills/composing-react-native-application/) | Extends one Expo core app into product variants through declared slots. Requires [`managing-monorepo`](https://github.com/cedmandocdoc/awesome-skills/tree/main/skills/managing-monorepo). |
-| [`deploying-cloudflare-web-application`](skills/deploying-cloudflare-web-application/) | Deploy web apps to Cloudflare Workers through GitHub Actions — discovery, `wrangler.toml`, the deploy workflow, and a deploy-only CI token beside the local `wrangler login`. |
-| [`deploying-supabase-application`](skills/deploying-supabase-application/) | Deploy Supabase through GitHub Actions — validate migrations and Edge Functions, the deploy workflow, a project-scoped CI token, and Auth settings from `config.toml`. |
-| [`deploying-expo-native-application`](skills/deploying-expo-native-application/) | Deploy Expo iOS/Android apps through GitHub Actions and EAS — `eas.json`, signing and store credentials without an Apple sign-in, TestFlight and Play submissions, and a `DEPLOYMENT.md` of the store steps the user still owns. |
-| [`finding-idea`](skills/finding-idea/) | Find the software system a trade needs from real problems — collect the trade's own words from public pages, check every quote against its saved page, admit a problem only with enough quotes, size the market, rank the problems, and turn the top ones into systems (the loop, the core record, the modules, the wedge, the hero flow). Invoke explicitly. |
-| [`shaping-product`](skills/shaping-product/) | Shape the right product for a system before any mockup — benchmark the best software of its kind, design a core view that isn't a list of cards, map the system and its hero flow, and give it an identity, with three directions to pick from by looking. Invoke explicitly. |
-| [`building-mockup`](skills/building-mockup/) | Mock up one app's or website's hero flow under `mockup/` (one per root) in the form its users do it on — a phone app (390×844 screens), a desktop web app (1440×900 in a browser frame), or a website (responsive pages) — static HTML screens with sample data, a `flow.md` and a compact `design.md`, or a shaped product's design followed and checked. Invoke explicitly. |
-| [`building-promotion`](skills/building-promotion/) | Make promotion videos for any product (an app, a website, a physical product, a service) under `promotions/`, driven through HyperFrames as written: it studies the product from the hard copies you give (code, screenshots, photos, your words) into one study sheet, asks once for what's missing (never fetching or making a resource), and copies them into a kit, a software UI as code; your request (words, your own storyboard, a reference video) becomes a direction of set, lean and open slots; while the idea is open, artist subagents each build a concept trailer from a random HyperFrames seed and you work a versioned pitch board, or with story, look and motion set you approve a HyperFrames storyboard; the film is grown in HyperFrames with its own check and review, you as the judge. Invoke explicitly. |
-| [`posting-facebook-page`](skills/posting-facebook-page/) | Post finished content to a Facebook Page through the Meta Graph API with the Page's own permanent token — a Reel, photos, or a text or link post, now or scheduled up to 29 days ahead, each approved by you; list, check and cancel scheduled posts. Invoke explicitly. |
+| [`managing-discussions`](skills/managing-discussions/) | Keep any discussion in files while it goes on, so that a new chat can continue it and knows what you think now — what you agreed to, what is only proposed, what is open, and what was dropped and why. Files live in `~/.awesome-skills/`, never in the repository. Invoke explicitly. |
+| [`delivering-goal`](skills/delivering-goal/) | Deliver a goal that is too big for one chat until it is really done — phases you confirm, a fresh agent for each one, findings passed on, and phases that verify the work, by an agent that didn't build it. Stop at any moment and continue in a new chat. Goals live in `~/.awesome-skills/`, never in the repository. Invoke explicitly. |
+| [`managing-monorepo`](skills/managing-monorepo/) | Set up a repository for several apps with pnpm and Turborepo, the official way — apps in `apps/`, shared code in `packages/`, and one root command per app, such as `pnpm web:dev`. |
+| [`building-product-specifications`](skills/building-product-specifications/) | Write a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Asks you only what is costly to change, decides the rest, and lists it. |
+| [`building-design`](skills/building-design/) | Give a design one structure, from any input, even one sentence — a `design.md` with the colors, type, spacing, and wording rules, and a board in the browser with the components, screens, user flows, and drafts to compare. You and your agent do the designing; an implementer sees exactly what it looks like. Invoke explicitly. |
+| [`defining-application-behavior`](skills/defining-application-behavior/) | Proven patterns for how an application works, on the screen and behind it, on any stack — loading data, errors, navigation, page layout, lists, search, forms, saving, sign-in, access, payments, notices, background work, files, first use, and more. No code; use it to specify, design, build, or review. |
+| [`building-end-to-end-tests`](skills/building-end-to-end-tests/) | Write and maintain end-to-end tests that use the apps as a person would, and prove that people can finish the main things a product is for — also when a path crosses web and phone apps. Playwright runs every test, Maestro does the steps on a phone. Requires [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli). |
+| [`building-react-web-application`](skills/building-react-web-application/) | Make every Vite + React app come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, pages, data, forms, errors, UI parts, styling, and tests, on one fixed stack (TypeScript, TanStack Router, Query, and Form, Zod, Base UI, Tailwind CSS 4, Zustand). |
+| [`building-react-native-application`](skills/building-react-native-application/) | Make every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests, and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). Requires [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation`, and [expo/skills](https://github.com/expo/skills) — `eas-app-stores` for releases. |
+| [`building-supabase-application`](skills/building-supabase-application/) | Build Supabase backends that all have the same structure — folders, names, access closed by default, database and Edge Functions, sign-in settings, tests on every pull request, and releases through GitHub Actions on every merge, after your checks pass. Requires [supabase/agent-skills](https://github.com/supabase/agent-skills). |
+| [`managing-cloudflare-application`](skills/managing-cloudflare-application/) | Put web apps on Cloudflare and keep them there, all with the same structure — the app is set up with Cloudflare's `cf` tool, and GitHub Actions releases it on every merge, after your checks pass. Requires [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli`. |
 | [`managing-skills`](skills/managing-skills/) | Create, update, and maintain any agent skill so that it is consistent, simple, and straightforward. You bring the content or ask for research; it brings the structure, the wording, and the method. |
-| [`syncing-awesome-skills`](skills/syncing-awesome-skills/) | Sync your project repos to the latest skills in this catalog — one subagent per repo copies the updated skills, makes the changes they require, hands complex changes to `delivering-goal` when you choose, and opens a PR. Install globally (`-g`). Invoke explicitly. |
 
 After installation, your agent loads skills from its configured skills directory (for example `.cursor/skills/` or `~/.cursor/skills/`). Invoke a skill by describing the task in natural language; the agent reads `SKILL.md` and follows the linked recipes.
 
-## Complementary skills
+Using Claude Code with a `CLAUDE.md`? Add the line `@AGENTS.md` to it, so that Claude reads what the skills write there.
 
-These external skill collections pair well with skills in this catalog. Most install with the [skills CLI](https://www.npmjs.com/package/skills); HyperFrames uses its own CLI:
+## Skills that these need
 
-| Collection | Install | Pairs with |
+Some skills in this catalog build on a skill from someone else. Install it too:
+
+| Skill | Install | Needed by |
 | --- | --- | --- |
-| [antfu/skills](https://github.com/antfu/skills) — `pnpm` | `npx skills add antfu/skills --skill pnpm` | [`managing-monorepo`](skills/managing-monorepo/), [`building-react-web-application`](skills/building-react-web-application/), [`building-react-native-application`](skills/building-react-native-application/) |
-| [vercel/turborepo](https://github.com/vercel/turborepo) — `turborepo` | `npx skills add vercel/turborepo --skill turborepo` | [`managing-monorepo`](skills/managing-monorepo/), [`composing-react-native-application`](skills/composing-react-native-application/) |
-| [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`deploying-supabase-application`](skills/deploying-supabase-application/) |
-| [expo/skills](https://github.com/expo/skills) — `expo-dev-client` | `npx skills add expo/skills --skill expo-dev-client` | [`building-react-native-application`](skills/building-react-native-application/), [`composing-react-native-application`](skills/composing-react-native-application/) |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — `hyperframes`, `hyperframes-registry`, `media-use` | `npx hyperframes skills update` (installs user-level, never into a project) | [`building-promotion`](skills/building-promotion/) |
-| [elevenlabs/skills](https://github.com/elevenlabs/skills) — `text-to-speech`, `setup-api-key` | `npx skills add elevenlabs/skills --skill text-to-speech --skill setup-api-key` | [`building-promotion`](skills/building-promotion/) |
-
-Examples:
-
-```bash
-# pnpm conventions for Vite and Expo projects
-npx skills add antfu/skills --skill pnpm
-
-# Turborepo tasks, caching, and filtering for pnpm monorepos
-npx skills add vercel/turborepo --skill turborepo
-
-# Supabase development and Postgres best practices
-npx skills add supabase/agent-skills
-
-# Dev-client builds for Expo apps
-npx skills add expo/skills --skill expo-dev-client
-
-# HyperFrames videos and media for marketing promotions
-npx hyperframes skills update
-
-# ElevenLabs voiceover for marketing promotions
-npx skills add elevenlabs/skills --skill text-to-speech --skill setup-api-key
-```
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`building-supabase-application`](skills/building-supabase-application/) |
+| [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli` | `npx skills add cloudflare/skills --skill cf-cli` | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) |
+| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation` | `npx skills add callstackincubator/agent-skills --skill react-navigation` | [`building-react-native-application`](skills/building-react-native-application/) |
+| [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
+| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) — `playwright-cli` | `npx skills add microsoft/playwright-cli --skill playwright-cli` | [`building-end-to-end-tests`](skills/building-end-to-end-tests/) |
 
 ## Contributing
 

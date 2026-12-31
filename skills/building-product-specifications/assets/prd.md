@@ -1,8 +1,5 @@
 ---
 doc_type: prd
-scope: product
-tier: standard
-spec_revision: 1
 generated_by: building-product-specifications
 ---
 
@@ -10,67 +7,78 @@ generated_by: building-product-specifications
 
 ## Executive summary
 
-{{ONE_PARAGRAPH_OVERVIEW}}
+{{WHAT_IT_IS_AND_FOR_WHOM}}
 
 ## Problem statement
 
-{{PROBLEM_AND_CONTEXT}}
+{{PROBLEM_TODAY}}
 
 ## Goals and success metrics
 
 | Goal | Metric | Target |
 | --- | --- | --- |
-| {{GOAL_1}} | {{METRIC_1}} | {{TARGET_1}} |
+| {{GOAL}} | {{METRIC}} | {{TARGET}} |
 
 ## Personas
 
-| Persona | Roles | Primary needs |
+| Persona | Roles | Needs |
 | --- | --- | --- |
-| {{PERSONA_1}} | {{ROLE_NAMES_1}} | {{NEEDS_1}} |
+| {{PERSONA}} | {{ROLE_NAMES}} | {{NEEDS}} |
 
-## Roles
+## Constraints
 
-| Role | Scope | Granted by | Description |
+- **Runs on:** {{WEB_PHONE_OR_BOTH}}
+- **Language, currency, country:** {{LANGUAGE_CURRENCY_COUNTRY}}
+- **Can't change:** {{SERVICE_LAW_DATE_OR_BUDGET_AND_WHY}}
+- **Comes over from today:** {{WHAT_HOW_MUCH_AND_FROM_WHERE}}
+
+## Key entities
+
+| Entity | What it is | Belongs to, and how many |
+| --- | --- | --- |
+| {{ENTITY}} | {{MEANING}} | {{ENTITIES_AND_HOW_MANY}} |
+
+## Roles and access rules
+
+| Role | Scope | Granted by | May do |
 | --- | --- | --- | --- |
-| Anonymous | — | Signed out | {{ANONYMOUS_DESCRIPTION}} |
-| {{ROLE_1}} | {{SCOPE_1}} | {{GRANTED_BY_1}} | {{ROLE_DESCRIPTION_1}} |
+| Anonymous | global | Signed out | {{WHAT_ANONYMOUS_MAY_DO}} |
+| {{ROLE}} | {{SCOPE}} | {{GRANTED_BY}} | {{WHAT_IT_MAY_DO}} |
 
-### Access rules
+- {{ACCESS_RULE_FOR_EVERY_FEATURE}}
 
-- {{ACCESS_RULE_1}}
+## Business rules
+
+- {{WHAT_MUST_ALWAYS_BE_TRUE_AND_WHY}}
+
+## User journeys
+
+### {{PERSONA}} {{DOES_WHAT}}
+
+1. {{ACTION_AND_RESULT}}
 
 ## Product scope
 
-### In scope
-
-- {{IN_SCOPE_1}}
-
-### Out of scope
-
-- {{OUT_OF_SCOPE_1}}
+- **In:** {{IN_FIRST_VERSION}}
+- **Later:** {{LATER}}
+- **Out:** {{NEVER_AND_WHY}}
 
 ## Features
 
-| Feature | Description | FRD |
+| # | Feature | What it does |
 | --- | --- | --- |
-| {{FEATURE_1}} | {{DESCRIPTION_1}} | [frd.md](features/{{FEATURE_SLUG_1}}/frd.md) |
+| 1 | {{FEATURE}} | {{WHAT_IT_DOES}} |
 
-## Non-functional requirements
+## Expected scale
 
-- {{NFR_1}}
-
-## Assumptions and constraints
-
-- {{ASSUMPTION_1}}
+| What | At launch | After 3 years |
+| --- | --- | --- |
+| {{PEOPLE_OR_RECORDS}} | {{NUMBER}} | {{NUMBER}} |
 
 ## Open questions
 
-- {{QUESTION_1}}
+Until answered, the recommended answer holds.
 
-## Related documents
-
-| Document | Path |
+| Question | Recommended answer |
 | --- | --- |
-| TRD | {{trd.md or "TBD"}} |
-| User story | {{user-story.md or "TBD"}} |
-| UI specs | {{ui-specs.md or "TBD"}} |
+| {{QUESTION}} | {{ANSWER_AND_REASON}} |

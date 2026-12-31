@@ -1,0 +1,55 @@
+name: Deploy {{APP}}
+
+on:
+  push:
+    branches: ["{{PRODUCTION_BRANCH}}"]
+  workflow_dispatch:
+
+concurrency: deploy-{{APP}}
+
+permissions:
+  contents: read
+
+jobs:
+  # One job like this for every workflow that checks pull requests.
+  check:
+    uses: ./.github/workflows/{{CHECK_WORKFLOW}}
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/{{PRODUCTION_BRANCH}}'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: "{{APP_FOLDER}}"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Build
+        env:
+          CF_SEND_TELEMETRY: "false"
+          # One line for every public value that the build needs.
+        run: npx cf build
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # One line for every secret in the config, and its name in the loop and the secrets file below.
+          {{SECRET}}: ${{ secrets.{{SECRET}} }}
+        run: |
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN {{SECRET}}; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Set $name in Settings → Secrets and variables → Actions"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+          npx cf d1 migrations apply {{DATABASE_ID}}
+
+          jq -n '$ENV | { {{SECRET}} }' > "$RUNNER_TEMP/secrets.json"
+          npx cf deploy --prebuilt --no-provision --secrets-file "$RUNNER_TEMP/secrets.json"
