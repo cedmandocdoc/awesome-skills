@@ -12,7 +12,7 @@ Run the tests of the changed path first, then all of them. For `@phone` tests, s
 
 ### 2. Find the cause
 
-Look at the step that failed, the [trace](https://playwright.dev/docs/trace-viewer-intro) and the screenshots.
+Look at the step that failed. For a step on the web, find the cause the way Playwright's own skill, `playwright-cli`, explains under healing. For a step on a phone, read Maestro's output in the report. Then act by this table, not by the skill's:
 
 | Cause | Do |
 | --- | --- |
