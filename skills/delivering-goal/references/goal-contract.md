@@ -45,15 +45,15 @@ The only place that holds the state of a phase:
 | Status | Means |
 | --- | --- |
 | `pending` | Not started. The only rows that may be rewritten, split, moved or dropped |
-| `started` | Its phase file is being written or built |
+| `started` | An agent is working on it, or was cut off |
 | `blocked` | It waits for an answer under **Open questions** |
-| `done` | Every task is checked and committed |
+| `done` | Every task is ticked, and the work is committed |
 | `dropped` | No longer needed. The row stays, with the reason in **Outcome** |
 
 - **Outcome** is one sentence, also after a change.
 - **Findings to read** names the findings a phase needs, as `<phase> <task numbers>`: `02-orders 3, 5`. A row that was added or changed because of a finding names it here.
-- **Verification** is what the user confirmed. A line is ticked by a checking agent, or when the user says it works, with "confirmed by the user" behind it. Only the user can change or remove a line.
-- **Open questions** holds everything only the user can answer, each with the phase it concerns. Agents that build or check can't ask; they write the question here and stop.
+- **Verification** says when the work is verified, as the user agreed. Only the user can change it.
+- **Open questions** holds everything only the user can answer, each with the phase it concerns. Agents that deliver a phase can't ask; they write the question here and stop.
 
 ### Size of a phase
 
@@ -64,6 +64,15 @@ The only place that holds the state of a phase:
 | Leaves things working | Afterwards the project builds and its checks pass |
 | Fits one agent | At most 7 tasks |
 | Ends at unknowns | Later work depends on what this phase finds out → end it there |
+
+### Verify phases
+
+Agents judge [their own work too kindly](https://www.anthropic.com/engineering/harness-design-long-running-apps), so verifying is a phase of its own, with a new agent.
+
+- Its title starts with "Verify" and names the part it covers: "Verify booking". **Depends on** names the phases it covers.
+- The plan says no more than that. The agent that delivers it decides what to verify and how, within what the user settled under **Verification**.
+- Every other phase has a later verify phase that covers it, unless **Verification** is `None`.
+- Verify phases can be added, moved, split and widened like any other. One is dropped only when all the work it covers is dropped.
 
 ## Check
 

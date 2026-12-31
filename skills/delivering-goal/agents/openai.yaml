@@ -1,4 +1,4 @@
 interface:
   display_name: "Delivering Goal"
-  short_description: "Deliver a goal too big for one chat: phases you confirm, a fresh agent for each, and a final check"
+  short_description: "Deliver a goal too big for one chat: phases you confirm, with a fresh agent to build or verify each"
   default_prompt: "Use $delivering-goal only when the user names this skill or references a goal file (~/.awesome-skills/delivering-goal/<project>/01-mvp/goal.md)."

@@ -12,9 +12,8 @@ The first row that fits gives the state:
 
 | `goal.md` | State |
 | --- | --- |
-| Every line of **Verification** is ticked | complete |
 | A question is under **Open questions** | needs an answer, with the question |
-| Every phase is `done` or `dropped` | waits for the final check |
+| Every phase is `done` or `dropped` | complete. **Verification** is `None` → complete, not verified |
 | A phase is `started` or `done` | in progress |
 | Otherwise | planned |
 

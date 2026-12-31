@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use to write a new `goal.md`, or to change the plan of one that exists. The user agrees to it before anything is built.
+Use to write a new `goal.md`, or to change the plan of one that exists. The user agrees to it before the work starts.
 
 ## Guidelines
 
@@ -20,11 +20,11 @@ Copy [`../assets/goal.md`](../assets/goal.md) to `<project folder>/<goal>/goal.m
 
 | Part | Rule |
 | --- | --- |
-| **Goal**, **Not included** | Everything the chat settled, in full. The agents that build never see the chat |
+| **Goal**, **Not included** | Everything the chat settled, in full. The agents never see the chat |
 | **Sources** | Every link, ticket, design and path the user gave, word for word |
 | **Skills** | Skills that run only when named, and that this goal needs, such as one for tests. The other skills are found by each phase itself |
-| **Phases** | Results in the order they are needed, per [goal-contract.md](./goal-contract.md) → **Size of a phase**. Not technical steps, and no tasks yet |
-| **Verification** | One line for each thing the goal promises, which someone can try: "A member books a tool, and nobody else can book it for that day". Specs exist → name them: "Every acceptance criterion in `docs/features/loans/frd.md`" |
+| **Phases** | The whole goal, as results in the order they are needed, per [goal-contract.md](./goal-contract.md) → **Size of a phase**. Not technical steps, and no tasks: the agent that delivers a phase writes those |
+| **Verification** | When to verify, as you recommend it for this goal: only at the end, or also after some phases, so that a long goal isn't built on a mistake. Then add those phases, per [goal-contract.md](./goal-contract.md) → **Verify phases**. The user wants none → `None` |
 
 Changing the plan of an existing goal → only `pending` rows. Finished work that must change becomes a new phase.
 
@@ -36,5 +36,6 @@ Changing the plan of an existing goal → only `pending` rows. Finished work tha
 
 ## Check
 
-- Each promise under **Goal** has a line under **Verification**, and a phase that brings it.
+- Each promise under **Goal** has a phase that brings it.
+- Every other phase has a later verify phase that covers it, or **Verification** is `None`.
 - Nothing under **Not included** is part of a phase.

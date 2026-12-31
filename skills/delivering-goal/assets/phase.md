@@ -17,12 +17,10 @@
 - [ ] **1. {{TITLE}}**
   - Result: {{WHAT_IS_TRUE_WHEN_DONE}}
   - Files: {{MAIN_PATHS}}
-  - Check: {{COMMAND_OR_TEST}}
   - Limit: {{SPECIAL_LIMIT}}
 - [ ] **2. {{TITLE}}**
   - Result: {{WHAT_IS_TRUE_WHEN_DONE}}
   - Files: {{MAIN_PATHS}}
-  - Check: {{COMMAND_OR_TEST}}
 
 ## Findings
 

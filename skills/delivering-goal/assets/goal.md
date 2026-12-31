@@ -23,11 +23,11 @@ branch: "{{BRANCH}}"
 | Phase | Title | Status | Depends on | Findings to read | Outcome |
 | --- | --- | --- | --- | --- | --- |
 | 01-{{NAME}} | {{TITLE}} | pending | none | none | {{ONE_SENTENCE}} |
-| 02-{{NAME}} | {{TITLE}} | pending | 01-{{NAME}} | none | {{ONE_SENTENCE}} |
+| 02-{{NAME}} | Verify {{PART}} | pending | 01-{{NAME}} | none | {{ONE_SENTENCE}} |
 
 ## Verification
 
-- [ ] {{WHAT_SOMEONE_CAN_TRY_AND_WHAT_THEY_SEE}}
+{{WHEN_TO_VERIFY}}
 
 ## Open questions
 
