@@ -1,0 +1,4 @@
+interface:
+  display_name: "Managing Cloudflare Application"
+  short_description: "Put web apps on Cloudflare with cf, and release them through GitHub Actions on every merge"
+  default_prompt: "Use $managing-cloudflare-application when putting a web app online on Cloudflare, when adding or changing its database, storage, secrets or domain, or when setting up, repairing or undoing its release."

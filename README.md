@@ -58,7 +58,7 @@ Source formats also work: full GitHub URL, a path to a single skill, or a local 
 | [`building-react-web-application`](skills/building-react-web-application/) | Make every Vite + React app come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, pages, data, forms, errors, UI parts, styling, and tests, on one fixed stack (TypeScript, TanStack Router, Query, and Form, Zod, Base UI, Tailwind CSS 4, Zustand). |
 | [`building-react-native-application`](skills/building-react-native-application/) | Make every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests, and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). |
 | [`building-supabase-application`](skills/building-supabase-application/) | Build Supabase backends that all have the same structure — folders, names, access closed by default, database and Edge Functions, sign-in settings, tests on every pull request, and releases through GitHub Actions with a `DEPLOYMENT.md` for the manual steps. Requires [supabase/agent-skills](https://github.com/supabase/agent-skills). |
-| [`deploying-cloudflare-web-application`](skills/deploying-cloudflare-web-application/) | Deploy web apps to Cloudflare Workers through GitHub Actions — discovery, `wrangler.toml`, the deploy workflow, and a deploy-only CI token beside the local `wrangler login`. |
+| [`managing-cloudflare-application`](skills/managing-cloudflare-application/) | Put web apps on Cloudflare and keep them there, all with the same structure — the app is set up with Cloudflare's `cf` tool, and GitHub Actions releases it on every merge, after your checks pass. Requires [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli`. |
 | [`managing-skills`](skills/managing-skills/) | Create, update, and maintain any agent skill so that it is consistent, simple, and straightforward. You bring the content or ask for research; it brings the structure, the wording, and the method. |
 | [`syncing-awesome-skills`](skills/syncing-awesome-skills/) | Sync your project repos to the latest skills in this catalog — one subagent per repo copies the updated skills, makes the changes they require, hands complex changes to `delivering-goal` when you choose, and opens a PR. Install globally (`-g`). Invoke explicitly. |
 
@@ -73,6 +73,7 @@ These external skill collections pair well with skills in this catalog. Install 
 | [antfu/skills](https://github.com/antfu/skills) — `pnpm` | `npx skills add antfu/skills --skill pnpm` | [`managing-monorepo`](skills/managing-monorepo/), [`building-react-web-application`](skills/building-react-web-application/), [`building-react-native-application`](skills/building-react-native-application/) |
 | [vercel/turborepo](https://github.com/vercel/turborepo) — `turborepo` | `npx skills add vercel/turborepo --skill turborepo` | [`managing-monorepo`](skills/managing-monorepo/) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`building-supabase-application`](skills/building-supabase-application/) |
+| [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli` | `npx skills add cloudflare/skills --skill cf-cli` | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) |
 | [expo/skills](https://github.com/expo/skills) — `expo-dev-client` | `npx skills add expo/skills --skill expo-dev-client` | [`building-react-native-application`](skills/building-react-native-application/) |
 
 Examples:
@@ -86,6 +87,9 @@ npx skills add vercel/turborepo --skill turborepo
 
 # Supabase development and Postgres best practices
 npx skills add supabase/agent-skills
+
+# Cloudflare's own command-line tool, cf
+npx skills add cloudflare/skills --skill cf-cli
 
 # Dev-client builds for Expo apps
 npx skills add expo/skills --skill expo-dev-client
