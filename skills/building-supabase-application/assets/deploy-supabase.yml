@@ -6,7 +6,6 @@ on:
     paths:
       - "{{SUPABASE_ROOT}}/**"
       - ".github/workflows/*-supabase.yml"
-      - "!{{SUPABASE_ROOT}}/DEPLOYMENT.md"
   workflow_dispatch:
 
 concurrency: deploy-supabase

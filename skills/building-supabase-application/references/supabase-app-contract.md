@@ -91,7 +91,7 @@ The release sends only what its files name. Without these changes it can stay gr
 
 | Added | Also change |
 | --- | --- |
-| A secret | Its name in `deploy-supabase.yml`, in `env` and in the loop, and a row in `DEPLOYMENT.md` |
+| A secret | Its name in `deploy-supabase.yml`, in `env` and in the loop |
 | The first secret, Edge Function or bucket | Its line in `deploy-supabase.yml`: `secrets set`, `functions deploy` or `seed buckets` |
 | The first Edge Function | The steps for types and functions in `check-supabase.yml` |
 

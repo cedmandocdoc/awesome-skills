@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use to set up releases, to repair them, or to say what is left. A workflow that releases on every merge comes out, and a `DEPLOYMENT.md` that guides the user through what can't be automated.
+Use to set up releases, to repair them, or to say what is left. A workflow that releases on every merge comes out, and a list of what only the user can do.
 
 ## Prerequisites
 
@@ -12,72 +12,62 @@ Use to set up releases, to repair them, or to say what is left. A workflow that 
 
 ### How a release works
 
-| Who | Does |
-| --- | --- |
-| GitHub Actions, on a merge to the production branch that touches the Supabase folder | Runs the check, then sends the migrations, settings, secrets, Edge Functions and buckets |
-| The user | Creates the token, sets the secrets, and does the other steps of `DEPLOYMENT.md` |
+On a merge to the production branch that touches the Supabase folder, GitHub Actions runs the check. Then it sends the migrations, settings, secrets, Edge Functions and buckets.
 
 - There is one online project, production.
-- GitHub Actions is used, not [Supabase's GitHub integration](https://supabase.com/docs/guides/deployment/branching/github-integration.md). That one can't wait for our other jobs, and can't run some changes.
+- GitHub Actions is used, not [Supabase's GitHub integration](https://supabase.com/docs/guides/deployment/branching/github-integration.md). That one can't wait for our check, and [can't run some changes](https://supabase.com/docs/guides/deployment/branching/github-integration.md#migrations).
 - The order is: the database, then the Edge Functions, then the apps.
 - A removal waits for a later release, when no installed app uses the old part any more. Every database change must work with the apps people have now.
 
-### Files
+### 1. Confirm the values
 
-| File | Our way |
-| --- | --- |
-| `.github/workflows/deploy-supabase.yml` | Copy [`../assets/deploy-supabase.yml`](../assets/deploy-supabase.yml). Leave out the lines for secrets, functions or buckets while the config has none. Pin each action that isn't GitHub's own to a commit, with its version in a comment |
-| `<supabase folder>/DEPLOYMENT.md` | Copy [`../assets/deployment.md`](../assets/deployment.md), with one row for each secret and only the steps this app needs. When another tool wrote a file with this name, ask where ours goes |
+Find each value in the repo, and make one assumption where it is missing. Show one table: value, assumption, where it came from. Wait for the user's answer.
+
+- The production branch.
+- The online project: `remotes.production` in the config, else one from `supabase projects list`, else a new one with a name, an organization, its plan and a region.
+- The addresses of the released apps, and the mail server.
+- The secrets: every `env(NAME)` in the config, and every `Deno.env.get` in `functions/` except `SUPABASE_*`.
+- The database version: `db.major_version` in the config must match the online project.
+
+For an existing project, first write its own settings into the config with `supabase config pull --remote=<ref> --remote-label production`. Then add to the table what `supabase config diff --remote=<ref>` says will change.
+
+### 2. Set up
+
+1. Create the project when there is none, with `supabase projects create`. Keep no copy of the database password: the release works with the token alone.
+2. Write the production block, per [changing-settings.md](./changing-settings.md).
+3. Copy [`../assets/deploy-supabase.yml`](../assets/deploy-supabase.yml) to `.github/workflows/`, and fill in every `{{…}}`. Leave out the lines for secrets, functions or buckets while the config has none. Pin each action that isn't GitHub's own to a commit, with its version in a comment.
 
 Every command that reaches the online project carries `--remote=<ref>`, and `--yes` when it changes something. Without `--remote`, a database command changes the local copy, and still passes.
 
-### The access token
+### 3. Say what the user must do
 
-`SUPABASE_ACCESS_TOKEN` is the token the release works with. The database password isn't needed.
+In the chat, with a link for each step. Leave out what is done already, or what this app doesn't need:
 
-1. Show the user the permissions in [`../assets/ci-token-permissions.tsv`](../assets/ci-token-permissions.tsv) as a table. Rows marked `always` apply. The others apply when the config has that section: `db` for `db.settings`, `network` for `db.network_restrictions`, `ssl` for `db.ssl_enforcement`. When a name appears twice, show the higher level.
-2. The user creates it at https://supabase.com/dashboard/account/tokens and sets it as a secret of the GitHub repository. It must reach the production project. What else it reaches is the user's choice.
-3. From the repo's root, run `bash <this skill>/scripts/probe-ci-token.sh <ref>`, followed by the other marks that apply. It tries each permission on a throwaway branch, changes nothing online, and deletes the branch.
+- Create a [token](https://supabase.com/dashboard/account/tokens) that reaches the production project, with the permissions below. Set it as the GitHub secret `SUPABASE_ACCESS_TOKEN`. What else it reaches is the user's choice.
+- Set each other secret that `gh secret list` doesn't show, and say where its value comes from.
+- Verify the sending domain at the mail provider.
+- Decide on [backups](https://supabase.com/docs/guides/platform/backups.md): which ones there are depends on the plan, and uploaded files aren't in them.
+- Merge.
+- Make the first administrator: sign up in the app, then run the SQL you give them in the project's SQL editor.
 
-| Exit | Meaning |
+The token's permissions:
+
+| Level | Permissions |
 | --- | --- |
-| 0 | The token is ready |
-| 1 | The secret or a permission is missing. Show which |
-| 2 | The check itself didn't run |
+| Read and write | Project settings, Database, Auth config, Data API config, Storage config, Edge Functions, Edge function secrets |
+| Read only | API keys, API key secrets, Connection pooling, Add-ons, Database config, SSL enforcement, Network restrictions, Realtime config |
 
-### 1. Find the values
+Database config, Network restrictions and SSL enforcement need **Read and write** when the config has `db.settings`, `db.network_restrictions` or `db.ssl_enforcement`.
 
-Read the repo, and make one assumption for each value.
+### 4. After the merge
 
-| Value | Where to look |
-| --- | --- |
-| Production branch | The remote's default branch |
-| Online project | `remotes.production` in the config, else `supabase projects list`, else a new one with a name, an organization and a region |
-| Addresses of the released apps | The hosts and schemes in the apps' own configs |
-| Mail server | The provider the repo already uses, else unknown |
-| Secrets | Every `env(NAME)` in the config, and every `Deno.env.get` in `functions/` except `SUPABASE_*` |
-| Database version | `db.major_version` in the config must match the online project |
+Wait for the release. Then `supabase migration list --remote=<ref>` and `supabase functions list --remote=<ref>` show what is online. Tell the user.
 
-### 2. Confirm
-
-Show one table: value, assumption, where it came from. For an existing project, first write its own settings into the config with `supabase config pull --remote=<ref> --remote-label production`. Then add what `supabase config diff --remote=<ref>` says will change. Wait for the user's answer.
-
-### 3. Set up
-
-1. Create the project when there is none, with `supabase projects create`. Keep no copy of the database password.
-2. Write the production block, per [changing-settings.md](./changing-settings.md).
-3. Write the two files. Fill in every `{{…}}`.
-
-### 4. Tell the user
-
-- The files to commit and merge, and that a release fails while a secret is missing, and names it.
-- Every step of `DEPLOYMENT.md` still open, with its How.
-- After the merge: whether the run passed. Then `supabase migration list --remote=<ref>` and `supabase functions list --remote=<ref>` show what is online.
-
-When a step is finished, set its Status.
+When it fails, read its log, repair what is in the repo, and tell the user what only they can repair, such as a missing permission. Then run it again: changes that are already online are skipped.
 
 ## Check
 
 - `supabase config validate` passes.
-- A search for `{{` in the two files finds only GitHub's own `${{`.
-- Every `env(NAME)` in the config is in the workflow, in `env` and in the loop, and has a row in `DEPLOYMENT.md`.
+- A search for `{{` in the workflow finds only GitHub's own `${{`.
+- Every `env(NAME)` in the config is in the workflow, in `env` and in the loop.
+- The user has the list of what only they can do.
