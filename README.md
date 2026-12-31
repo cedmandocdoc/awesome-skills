@@ -50,7 +50,7 @@ Source formats also work: full GitHub URL, a path to a single skill, or a local 
 | --- | --- |
 | [`managing-discussions`](skills/managing-discussions/) | Keep any discussion in files while it goes on, so that a new chat can continue it and knows what you think now — what you agreed to, what is only proposed, what is open, and what was dropped and why. Files live in `~/.awesome-skills/`, never in the repository. Invoke explicitly. |
 | [`delivering-goal`](skills/delivering-goal/) | Deliver a goal that is too big for one chat until it is really done — phases you confirm, a fresh agent for each one, findings passed on, and phases that verify the work, by an agent that didn't build it. Stop at any moment and continue in a new chat. Goals live in `~/.awesome-skills/`, never in the repository. Invoke explicitly. |
-| [`managing-monorepo`](skills/managing-monorepo/) | TypeScript pnpm + Turborepo workspace: `apps/` vs `packages/`, imports (`exports`, `workspace:*`), and package runners (`<dir>:<script>`). |
+| [`managing-monorepo`](skills/managing-monorepo/) | Set up a repository for several apps with pnpm and Turborepo, the official way — apps in `apps/`, shared code in `packages/`, and one root command per app, such as `pnpm web:dev`. |
 | [`building-product-specifications`](skills/building-product-specifications/) | Write a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Asks you only what is costly to change, decides the rest, and lists it. Invoke explicitly. |
 | [`building-design`](skills/building-design/) | Give a design one structure, from any input, even one sentence — a `design.md` with the colors, type, spacing, and wording rules, and a board in the browser with the components, screens, user flows, and drafts to compare. You and your agent do the designing; an implementer sees exactly what it looks like. Invoke explicitly. |
 | [`building-better-applications`](skills/building-better-applications/) | Proven patterns for how an application works, on the screen and behind it, on any stack — loading data, errors, navigation, page layout, lists, search, forms, saving, sign-in, access, payments, notices, background work, files, first use, and more. No code; use it to specify, design, build, or review. |
@@ -70,8 +70,7 @@ These external skill collections pair well with skills in this catalog. Install 
 
 | Collection | Install | Pairs with |
 | --- | --- | --- |
-| [antfu/skills](https://github.com/antfu/skills) — `pnpm` | `npx skills add antfu/skills --skill pnpm` | [`managing-monorepo`](skills/managing-monorepo/), [`building-react-web-application`](skills/building-react-web-application/), [`building-react-native-application`](skills/building-react-native-application/) |
-| [vercel/turborepo](https://github.com/vercel/turborepo) — `turborepo` | `npx skills add vercel/turborepo --skill turborepo` | [`managing-monorepo`](skills/managing-monorepo/) |
+| [antfu/skills](https://github.com/antfu/skills) — `pnpm` | `npx skills add antfu/skills --skill pnpm` | [`building-react-web-application`](skills/building-react-web-application/), [`building-react-native-application`](skills/building-react-native-application/) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`building-supabase-application`](skills/building-supabase-application/) |
 | [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli` | `npx skills add cloudflare/skills --skill cf-cli` | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) |
 | [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
@@ -83,9 +82,6 @@ Examples:
 ```bash
 # pnpm conventions for Vite and Expo projects
 npx skills add antfu/skills --skill pnpm
-
-# Turborepo tasks, caching, and filtering for pnpm monorepos
-npx skills add vercel/turborepo --skill turborepo
 
 # Supabase development and Postgres best practices
 npx skills add supabase/agent-skills
