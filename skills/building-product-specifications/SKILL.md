@@ -1,9 +1,8 @@
 ---
 name: building-product-specifications
-id: c4912b84-e88f-4515-8c83-e99288abca07
 description: Guides writing a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Use when the user asks for a PRD, FRD, TRD, or the product specs of an app or a feature, or before changing a spec file under a marked docs root (`docs/prd.md`, `docs/features/checkout/frd.md`).
 metadata:
-  version: "5.1.0"
+  version: "5.1.1"
 ---
 
 # Building Product Specifications

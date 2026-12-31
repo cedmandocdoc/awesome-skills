@@ -1,9 +1,8 @@
 ---
 name: managing-cloudflare-application
-id: 6e2a1b93-e04d-42be-a25d-b839dde4fc57
 description: Puts web apps on Cloudflare Workers and keeps them there, all with the same structure — the app is set up with Cloudflare's `cf` tool, and GitHub Actions releases it on every merge, after the project's checks. Use when putting a web app online on Cloudflare, when adding or changing its database, storage, secrets or domain (`cloudflare.config.ts`), or when setting up, repairing or undoing its release.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Managing Cloudflare Application

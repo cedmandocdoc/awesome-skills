@@ -32,7 +32,7 @@ The file enforces the folders, the private files, and the types. Change it only 
 
 ### 4. Tell later agents
 
-Add this line to the repo's root `AGENTS.md`, and to a root `CLAUDE.md` that doesn't import it. Create `AGENTS.md` when it is missing.
+Add this line to the repo's root `AGENTS.md`. Create the file when it is missing.
 
 ```text
 - `<path of the app>` follows building-react-native-application; load it before changing code there.

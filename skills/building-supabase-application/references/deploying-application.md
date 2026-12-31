@@ -16,7 +16,7 @@ On a merge to the production branch that touches the Supabase folder, GitHub Act
 
 - There is one online project, production.
 - GitHub Actions is used, not [Supabase's GitHub integration](https://supabase.com/docs/guides/deployment/branching/github-integration.md). That one can't wait for our check, and [can't run some changes](https://supabase.com/docs/guides/deployment/branching/github-integration.md#migrations).
-- The order is: the database, then the Edge Functions, then the apps.
+- The order is: the database, then the Edge Functions, then the apps. The apps' releases don't wait for this one, so merge an app change that needs something new here after this release has finished.
 - A removal waits for a later release, when no installed app uses the old part any more. Every database change must work with the apps people have now.
 
 ### 1. Confirm the values

@@ -17,7 +17,7 @@ Use when the app calls a service it doesn't own (payments, email, maps), receive
 | When they are down, the rest of the app still works and says what is delayed | Most screens don't need them |
 | Keep their id for everything you create there | It is the only way to match the two later |
 | For money and access, compare your records with theirs regularly | Sooner or later one call is lost |
-| A call from them is checked for its sender, stored by its id, answered at once, and handled afterwards | They resend when the answer is slow, and in any order ([Stripe](https://docs.stripe.com/webhooks)) |
+| A call from them is checked for its sender, stored by its id, and answered at once. Work that takes long follows afterwards | They resend when the answer is slow, and in any order ([Stripe](https://docs.stripe.com/webhooks)) |
 | Anything open to the public or costly per use has a limit per person and per address | Someone will send ten thousand |
 | A test copy never writes to real people or charges real cards | One mistake reaches every customer |
 

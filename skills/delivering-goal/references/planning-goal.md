@@ -22,7 +22,7 @@ Copy [`../assets/goal.md`](../assets/goal.md) to `<project folder>/<goal>/goal.m
 | --- | --- |
 | **Goal**, **Not included** | Everything the chat settled, in full. The agents never see the chat |
 | **Sources** | Every link, ticket, design and path the user gave, word for word |
-| **Skills** | Skills that run only when named, and that this goal needs, such as one for tests. The other skills are found by each phase itself |
+| **Skills** | Every installed skill that this goal is expected to need, and what for. Mark the ones that run only when named. A phase also loads any other skill that fits its work |
 | **Phases** | The whole goal, as results in the order they are needed, per [goal-contract.md](./goal-contract.md) → **Size of a phase**. Not technical steps, and no tasks: the agent that delivers a phase writes those |
 | **Verification** | When to verify, as you recommend it for this goal: only at the end, or also after some phases, so that a long goal isn't built on a mistake. Then add those phases, per [goal-contract.md](./goal-contract.md) → **Verify phases**. The user wants none → `None` |
 

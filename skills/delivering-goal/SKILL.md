@@ -1,9 +1,8 @@
 ---
 name: delivering-goal
-id: 317e7227-bf0b-42d4-a288-4650802eace5
 description: Delivers a goal that is too big for one chat until it is really done — an app, a feature, or a large fix. Plans the goal as phases the user confirms, has a fresh agent deliver each phase, passes on what each one learned, and adjusts the plan on the way. Verifying is a phase too, done by an agent that didn't build the work. The work can stop at any moment and continue in a new chat; goals are kept outside the repository and can be listed. Use only when the user names this skill (`/delivering-goal`, `$delivering-goal`, or "delivering-goal"), or references a goal file (`~/.awesome-skills/delivering-goal/<project>/01-mvp/goal.md`).
 metadata:
-  version: "5.1.1"
+  version: "5.1.2"
 ---
 
 # Delivering Goal

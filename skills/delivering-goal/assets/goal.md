@@ -16,7 +16,7 @@ branch: "{{BRANCH}}"
 
 ## Skills
 
-- {{SKILL_THAT_RUNS_ONLY_WHEN_NAMED}}
+- {{SKILL_AND_WHAT_FOR}}
 
 ## Phases
 

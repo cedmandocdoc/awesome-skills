@@ -1,9 +1,8 @@
 ---
 name: building-react-native-application
-id: ddfed93c-f419-4c5f-8832-85acc8f85f00
 description: Makes every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). Use when creating an Expo app, when adding, changing, moving or reviewing code in an app whose `package.json` has `expo`, `@react-navigation/native`, and `nativewind`, or when releasing that app to TestFlight, the App Store, or Google Play.
 metadata:
-  version: "5.0.1"
+  version: "5.0.2"
 ---
 
 # Building React Native Application

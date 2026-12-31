@@ -1,9 +1,8 @@
 ---
 name: managing-discussions
-id: 079a2482-a229-4f1f-8085-1850410ff1de
 description: Keeps a discussion in files while it goes on, whatever it is about, so that a new chat can continue it without losing details and knows what the user thinks now, also after they changed their mind. Records what the user agreed to, what is only proposed, what is open, and what was dropped and why. Use only when the user names this skill, asks to save or keep a discussion ("save this discussion", "keep track of this discussion"), asks to continue a saved one ("continue the pricing discussion"), or references a discussion file (`~/.awesome-skills/managing-discussions/<project>/<discussion>/discussion.md`). A long chat alone is no reason to load it.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Managing Discussions

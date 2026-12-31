@@ -59,6 +59,7 @@ src/features/orders/
 | What | Place |
 | --- | --- |
 | Settings, checked with Zod. Other files read `env`, never `import.meta.env` | `src/libs/env.ts` |
+| Settings of the released app | Where it is built for release, such as the deploy workflow. Add every new name there too, or the released app stops at the start |
 | Dates, numbers and money as text | `src/libs/format.ts` |
 | The one error type | `src/libs/ApiError.ts` |
 | The class merger | `src/libs/cn.ts` |

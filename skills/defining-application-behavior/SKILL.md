@@ -1,12 +1,11 @@
 ---
-name: building-better-applications
-id: 4e63dfa8-3a62-4a1e-b85c-224dcee42d5e
+name: defining-application-behavior
 description: Makes every application work well, on the screen and behind it, by giving a proven pattern for each common situation that the requirements and the design leave open, on any stack and without code. Covers loading, showing and refreshing data, errors, retries and empty screens, opening the app, page layout, navigation, dialogs, lists, search, dashboards, calendars, chat and comments, forms, saving, deleting and undo, labels, sign-in, access and sharing, settings, approvals, payments, refunds, bookings, notices, history, background work, files, imports, first use, and accessibility. Use when specifying, designing, building, or reviewing how any screen, action, or process of an application should work.
 metadata:
-  version: "1.0.1"
+  version: "2.0.0"
 ---
 
-# Building Better Applications
+# Defining Application Behavior
 
 ## Workflow
 

@@ -1,9 +1,8 @@
 ---
 name: building-supabase-application
-id: 35def0a6-93b1-4d12-9c9d-c32fdaab2773
 description: Makes every Supabase backend, and its release to production, come out with the same structure, by settling the choices the official docs leave open — folders, names, tables and who may reach them, database functions, Edge Functions, files, sign-in settings, tests, a check on every pull request, and a release through GitHub Actions. Use when creating a Supabase backend, when adding, changing or reviewing anything in a Supabase folder (`config.jsonc` or `config.toml` beside `migrations/`), or when releasing Supabase to production or fixing that release.
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Building Supabase Application

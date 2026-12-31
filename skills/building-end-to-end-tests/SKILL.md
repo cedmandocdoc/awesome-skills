@@ -1,12 +1,11 @@
 ---
-name: building-tests
-id: b315ad43-eba0-4d22-9784-9b8765b42360
+name: building-end-to-end-tests
 description: Writes and maintains end-to-end tests that sit outside the apps, use them as a person would, and prove that people can finish the main things a product is for, in every app that is needed for it — with Playwright, and Maestro for the steps on a phone. Use when the user asks for end-to-end or E2E tests, or a test of a whole flow, user journey, or path across apps, or when setting up, writing, changing, running, or fixing tests in an `e2e/` folder.
 metadata:
-  version: "2.1.1"
+  version: "3.0.0"
 ---
 
-# Building Tests
+# Building End-to-End Tests
 
 ## Setup
 
@@ -29,6 +28,6 @@ metadata:
 
 | Task | Example phrasing | Read |
 | --- | --- | --- |
-| Set up | "Set up building-tests", "Is building-tests ready?" | **Setup** — run Workflow step 1 for every row, then report each row's state |
+| Set up | "Set up building-end-to-end-tests", "Is building-end-to-end-tests ready?" | **Setup** — run Workflow step 1 for every row, then report each row's state |
 | Write | "Test that a customer can book and the shop can approve", "Which flows need a test?", "Update the tests for this feature" | [writing-test.md](references/writing-test.md) |
 | Run | "Run the end-to-end tests", "Why does this test fail?", "This test fails only sometimes" | [running-tests.md](references/running-tests.md) |

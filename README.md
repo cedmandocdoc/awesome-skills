@@ -63,8 +63,8 @@ Skills from other sources stay as they are. New skills in this catalog aren't in
 | [`managing-monorepo`](skills/managing-monorepo/) | Set up a repository for several apps with pnpm and Turborepo, the official way — apps in `apps/`, shared code in `packages/`, and one root command per app, such as `pnpm web:dev`. |
 | [`building-product-specifications`](skills/building-product-specifications/) | Write a complete product spec in short markdown — a PRD for the product, an FRD per feature, and a TRD for the system. Asks you only what is costly to change, decides the rest, and lists it. |
 | [`building-design`](skills/building-design/) | Give a design one structure, from any input, even one sentence — a `design.md` with the colors, type, spacing, and wording rules, and a board in the browser with the components, screens, user flows, and drafts to compare. You and your agent do the designing; an implementer sees exactly what it looks like. Invoke explicitly. |
-| [`building-better-applications`](skills/building-better-applications/) | Proven patterns for how an application works, on the screen and behind it, on any stack — loading data, errors, navigation, page layout, lists, search, forms, saving, sign-in, access, payments, notices, background work, files, first use, and more. No code; use it to specify, design, build, or review. |
-| [`building-tests`](skills/building-tests/) | Write and maintain end-to-end tests that use the apps as a person would, and prove that people can finish the main things a product is for — also when a path crosses web and phone apps. Playwright runs every test, Maestro does the steps on a phone. |
+| [`defining-application-behavior`](skills/defining-application-behavior/) | Proven patterns for how an application works, on the screen and behind it, on any stack — loading data, errors, navigation, page layout, lists, search, forms, saving, sign-in, access, payments, notices, background work, files, first use, and more. No code; use it to specify, design, build, or review. |
+| [`building-end-to-end-tests`](skills/building-end-to-end-tests/) | Write and maintain end-to-end tests that use the apps as a person would, and prove that people can finish the main things a product is for — also when a path crosses web and phone apps. Playwright runs every test, Maestro does the steps on a phone. Requires [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli). |
 | [`building-react-web-application`](skills/building-react-web-application/) | Make every Vite + React app come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, pages, data, forms, errors, UI parts, styling, and tests, on one fixed stack (TypeScript, TanStack Router, Query, and Form, Zod, Base UI, Tailwind CSS 4, Zustand). |
 | [`building-react-native-application`](skills/building-react-native-application/) | Make every Expo app, and its release to the App Store and Google Play, come out with the same structure, by settling the choices the official docs leave open — folders, names, shared code, screens, links, data, forms, errors, UI parts, styling, tests, and releases, on one fixed stack (TypeScript, React Navigation, TanStack Query and Form, Zod, `@rn-primitives`, NativeWind, Zustand). Requires [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation`, and [expo/skills](https://github.com/expo/skills) — `eas-app-stores` for releases. |
 | [`building-supabase-application`](skills/building-supabase-application/) | Build Supabase backends that all have the same structure — folders, names, access closed by default, database and Edge Functions, sign-in settings, tests on every pull request, and releases through GitHub Actions on every merge, after your checks pass. Requires [supabase/agent-skills](https://github.com/supabase/agent-skills). |
@@ -73,40 +73,19 @@ Skills from other sources stay as they are. New skills in this catalog aren't in
 
 After installation, your agent loads skills from its configured skills directory (for example `.cursor/skills/` or `~/.cursor/skills/`). Invoke a skill by describing the task in natural language; the agent reads `SKILL.md` and follows the linked recipes.
 
-## Complementary skills
+Using Claude Code with a `CLAUDE.md`? Add the line `@AGENTS.md` to it, so that Claude reads what the skills write there.
 
-These external skill collections pair well with skills in this catalog. Install them with the [skills CLI](https://www.npmjs.com/package/skills):
+## Skills that these need
 
-| Collection | Install | Pairs with |
+Some skills in this catalog build on a skill from someone else. Install it too:
+
+| Skill | Install | Needed by |
 | --- | --- | --- |
-| [antfu/skills](https://github.com/antfu/skills) — `pnpm` | `npx skills add antfu/skills --skill pnpm` | [`building-react-web-application`](skills/building-react-web-application/), [`building-react-native-application`](skills/building-react-native-application/) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | `npx skills add supabase/agent-skills` | [`building-supabase-application`](skills/building-supabase-application/) |
 | [cloudflare/skills](https://github.com/cloudflare/skills) — `cf-cli` | `npx skills add cloudflare/skills --skill cf-cli` | [`managing-cloudflare-application`](skills/managing-cloudflare-application/) |
-| [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
 | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) — `react-navigation` | `npx skills add callstackincubator/agent-skills --skill react-navigation` | [`building-react-native-application`](skills/building-react-native-application/) |
-| [expo/skills](https://github.com/expo/skills) — `expo-dev-client` | `npx skills add expo/skills --skill expo-dev-client` | [`building-react-native-application`](skills/building-react-native-application/) |
-
-Examples:
-
-```bash
-# pnpm conventions for Vite and Expo projects
-npx skills add antfu/skills --skill pnpm
-
-# Supabase development and Postgres best practices
-npx skills add supabase/agent-skills
-
-# Cloudflare's own command-line tool, cf
-npx skills add cloudflare/skills --skill cf-cli
-
-# Store releases of Expo apps
-npx skills add expo/skills --skill eas-app-stores
-
-# React Navigation: stacks, tabs, drawers, headers
-npx skills add callstackincubator/agent-skills --skill react-navigation
-
-# Dev-client builds for Expo apps
-npx skills add expo/skills --skill expo-dev-client
-```
+| [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
+| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) — `playwright-cli` | `npx skills add microsoft/playwright-cli --skill playwright-cli` | [`building-end-to-end-tests`](skills/building-end-to-end-tests/) |
 
 ## Contributing
 

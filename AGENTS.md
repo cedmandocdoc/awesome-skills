@@ -6,11 +6,8 @@ When creating, updating, or reviewing a skill under `skills/`, follow [managing-
 
 ## Catalog rules
 
-- **Each skill installs on its own.** Links stay inside the skill's folder. Name another skill by its GitHub URL, and find an installed one by `name` and `id`.
-- **`id` in the frontmatter:** a UUID v4, made once with `uuidgen | tr A-Z a-z`. Never reuse or change it.
+- **Each skill installs and works alone.** It works from a rough input, links only inside its own folder, and names no other skill of this catalog. An outside skill that it needs is a **Setup** row with its GitHub URL.
 - **`README.md`:** one row per skill.
-
-A skill written before managing-skills 5.0.0 has older sections. Keep them in a small change; use the new structure when the skill is reworked.
 
 ## What goes in a skill
 
@@ -32,4 +29,4 @@ A review judges every line, and every line it wants to add, by this section. It 
 
 Read every edited file again with the three questions above.
 
-Run `python3 scripts/lint-skills.py <skill-name>` on every edited skill and fix its errors. For a skill in the new structure, also run `python3 skills/managing-skills/scripts/check-skill.py skills/<skill-name>`.
+Run `python3 scripts/lint-skills.py <skill-name>` on every edited skill and fix its errors.
