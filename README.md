@@ -87,6 +87,14 @@ Some skills in this catalog build on a skill from someone else. Install it too:
 | [expo/skills](https://github.com/expo/skills) — `eas-app-stores` | `npx skills add expo/skills --skill eas-app-stores` | [`building-react-native-application`](skills/building-react-native-application/) |
 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) — `playwright-cli` | `npx skills add microsoft/playwright-cli --skill playwright-cli` | [`building-end-to-end-tests`](skills/building-end-to-end-tests/) |
 
+## Claude Code plugins
+
+These work in Claude Code only, and install from inside it:
+
+| Plugin | What it does | Install |
+| --- | --- | --- |
+| [`awesome-agents`](plugins/awesome-agents/) | See all your background agents beside the chat, switch between them with one click, and start them by command or from a plan you made with Claude. | `/plugin install awesome-agents --marketplace cedmandocdoc/awesome-skills` |
+
 ## Contributing
 
 See [`AGENTS.md`](AGENTS.md) — it routes to [`managing-skills`](skills/managing-skills/) for how skills in this catalog are structured and written.

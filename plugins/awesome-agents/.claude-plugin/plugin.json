@@ -1,0 +1,9 @@
+{
+  "name": "awesome-agents",
+  "version": "0.1.0",
+  "description": "See all your background agents beside the chat, switch between them with one click, and start them by command or from a plan you made with Claude",
+  "author": { "name": "cedmandocdoc" },
+  "repository": "https://github.com/cedmandocdoc/awesome-skills",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

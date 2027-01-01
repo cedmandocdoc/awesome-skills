@@ -1,0 +1,12 @@
+{
+  "name": "awesome-skills",
+  "description": "Claude Code plugins from awesome-skills",
+  "owner": { "name": "cedmandocdoc" },
+  "plugins": [
+    {
+      "name": "awesome-agents",
+      "source": "./plugins/awesome-agents",
+      "description": "See all your background agents beside the chat, switch between them with one click, and start them by command or from a plan you made with Claude"
+    }
+  ]
+}

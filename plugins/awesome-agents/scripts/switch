@@ -1,0 +1,37 @@
+#!/bin/sh
+# Shows a background agent in this terminal, and another one when the sidebar
+# asks for it, or takes the one shown off the list. The sidebar runs this; ctrl+z goes back to the chat it was in.
+#   switch <agent id> <session id of the chat to go back to>
+desks="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/awesome-agents/desks"
+# What is on screen now, and beside it what the sidebar asks for.
+desk="$desks/$$"
+mkdir -p "$desks"
+
+is_id() { case "$1" in *[!0-9a-f]*|'') return 1;; *) [ ${#1} -eq 8 ];; esac; }
+
+# An agent that was switched away from had no chance to hand the screen back.
+free_screen() {
+  printf '\033[<u\033[>4m\033[?1000l\033[?1002l\033[?1003l\033[?1004l\033[?1006l\033[?2004l\033[?2026l\033[?1049l\033[?25h\033[0m'
+  stty sane 2>/dev/null
+}
+leave() {
+  [ -n "$watcher" ] && kill "$watcher" 2>/dev/null
+  rm -f "$desk" "$desk.to" "$desk.pid"
+  free_screen
+}
+trap leave EXIT
+trap 'exit 1' HUP TERM
+
+now="$1"
+while is_id "$now"; do
+  rm -f "$desk.to" "$desk.pid"
+  printf '%s\n%s\n' "$now" "$2" > "$desk"
+  ( while [ ! -s "$desk.to" ]; do sleep 0.1; [ -e "$desk" ] || exit; done
+    kill -TERM "$(cat "$desk.pid")" 2>/dev/null ) 2>/dev/null &
+  watcher=$!
+  { sh -c 'printf %s $$ > "$1"; exec claude attach "$2" 2>/dev/tty' _ "$desk.pid" "$now"; } 2>/dev/null
+  shown="$now"
+  now=$(cat "$desk.to" 2>/dev/null)
+  kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null; watcher=
+  if [ "$now" = finish ] && ! claude rm "$shown" > "$desks/../refused" 2>&1; then exit 3; fi
+done

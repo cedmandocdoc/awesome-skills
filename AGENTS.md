@@ -4,6 +4,8 @@ This repository is a **catalog of installable agent skills** under `skills/`. Us
 
 When creating, updating, or reviewing a skill under `skills/`, follow [managing-skills](skills/managing-skills/SKILL.md). It works for any skill; the rules below are extra and hold for this catalog only.
 
+`plugins/` holds plugins for Claude Code only. The rules below are for skills; a plugin follows its own `README.md`.
+
 ## Catalog rules
 
 - **Each skill installs and works alone.** It works from a rough input, links only inside its own folder, and names no other skill of this catalog. An outside skill that it needs is a **Setup** row with its GitHub URL.
